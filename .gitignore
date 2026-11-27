@@ -1,0 +1,10 @@
+.ipynb_checkpoints/
+.venv/
+venv/
+__pycache__/
+
+adult.data
+adult.test
+adult.names
+old.adult.names
+Index
