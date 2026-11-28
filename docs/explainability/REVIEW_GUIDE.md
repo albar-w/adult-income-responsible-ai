@@ -95,3 +95,30 @@ exact historical comparison without pretending a fresh run is identical.
 Do not rerun or refit official models merely to read these notebooks. Existing
 local artifacts are already available. After an approved Age change, use new
 versioned paths and the integration rerun checklist instead of overwriting57c0b28.
+
+## Focused pre-push review
+
+Read `pre_push_review.txt` for the assignment coverage matrix, exact Q3 discrepancy,
+publication-history scope and current blockers. The three clean-kernel walkthroughs
+were checked for actual outputs, including seven restoration cases and all22 language
+records. Missing optional individual evidence now produces explicit messages.
+
+To recreate the full22-case language comparison in a fresh checkout, first build the
+real bundles and analysis as above. With local Gemma available, use separate output
+paths to preserve any previous evidence:
+
+```sh
+python -m explainability.language_comparison \
+  --output results/language_replay18 --evidence results/language_replay18_aggregate
+python -m explainability.language_comparison \
+  --bounded-only-from-records results/language_replay18/comparison_records.json \
+  --add-reserved-four --output results/language_replay22 \
+  --evidence results/language_replay22_aggregate
+```
+
+The second command reuses A/B for the first18, regenerates C and adds four reserved
+examples. It does not recreate historical pilot failures or promise byte-identical
+model text. Compare saved generations and repeat semantic review; independent human
+review remains pending. A first `pytest` before creating local model/case artifacts
+will explicitly skip the two artifact-replay tests; run it again afterward for full
+coverage. All49 tests pass with the existing local evidence in the reviewed environment.

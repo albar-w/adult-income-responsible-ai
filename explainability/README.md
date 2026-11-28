@@ -1,5 +1,11 @@
 # Exercises 6 and 7
 
+The focused [pre-push review](../docs/explainability/pre_push_review.txt) records
+assignment coverage, clean-kernel walkthrough checks, scientific-claim replay,
+unresolved Q3 reproduction and the exact scope of publication safety. Free-prose
+Gemma remains available with `--llm-mode prose`; bounded selection is a distinct
+demonstration. Independent human review and final team decisions remain pending.
+
 Start with [the VS Code review guide](../docs/explainability/REVIEW_GUIDE.md) and
 the three source-only notebooks in `notebooks/`, in numeric order. They use real
 saved results and generate auditor details locally. The [Age summary](../docs/explainability/evidence/age_57c0b28/TEAM_AGE_SUMMARY.md)

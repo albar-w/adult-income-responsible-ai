@@ -1,0 +1,17 @@
+{
+  "commits": [
+    "8d52a66f3cb28a9d4d500b769bbe7fc183b720f1",
+    "48f738b826431b2074f800e6e1d359c94c7c2c59",
+    "87dffe68fff82cc9ee83f9ae2ad7fd60b37b22fc",
+    "e6727e4a25afb25313df790f5721858723689936"
+  ],
+  "own_history_blob_count": 119,
+  "text_blobs": 110,
+  "credential_or_binary_flags": [],
+  "raw_json_flags": [],
+  "executed_notebook_flags": [],
+  "png_count": 9,
+  "png_visual_review": "All9 own-history PNGs inspected as aggregate charts; no local individual waterfalls included.",
+  "scope": "Own branch objects not already reachable from origin refs. Upstream notebooks already contain execution outputs and source-row previews; unchanged by this contribution.",
+  "limits": "Pattern scans are not a mathematical secrecy guarantee; structured artifacts and all changed paths also reviewed."
+}

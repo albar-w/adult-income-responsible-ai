@@ -3,7 +3,7 @@ Source tree 57c0b28; provisional pending the shared Age decision.
 
 Exercise 6: questions and method
 We study whether sensitive-input noise contributes to confident errors of the
-actual Exercise4 private classifier. Its fitted decision trees at epsilon 1/2/3/5
+actual Exercise 4 private classifier. Its fitted decision trees at epsilon 1/2/3/5
 are extracted from the executed team notebook without replacing them. Source-row
 IDs, labels and all unchanged input features align with the ordinary classifier
 on 6513 test individuals. The original notebooks remain unchanged. The test results
@@ -34,7 +34,7 @@ and remain auditor-only; aggregate findings use every eligible error.
 
 The official ordinary classifier already makes 118/119 of these errors;59/119 are
 high-confidence errors in both models. Across all 934 private errors, restoring
-both corrects 62 but creates57 errors among 5579 previously correct predictions,
+both corrects 62 but creates 57 errors among 5579 previously correct predictions,
 a net reduction of five. Baseline/private comparisons also change training data,
 Age definitions and tuning. Only within-private restoration controls the fitted
 model; it cannot isolate training-time privacy effects.
@@ -43,6 +43,9 @@ Exercise 7: interface and evaluation
 Structured evidence describes prediction, confidence, positive-class contributions
 and, for auditors, truth and sensitive-input restorations. User payloads omit IDs,
 truth/error flags, perturbation flags, restorations and direct Age/Sex contributions.
+Q7 asks for a natural-language interface and suggests small local LLMs; it does
+not explicitly mandate LLM-authored wording. Both actual free prose and bounded
+selection are retained; bounded wording alone is not a prose-generation demonstration.
 Local Gemma is used through a loopback endpoint; no individual records go to an
 external LLM API. The interface also demonstrates the ordinary classifier. No
 component-tree SHAP is presented as a final randomized Fairlearn-mixture explanation.
@@ -50,17 +53,17 @@ component-tree SHAP is presented as a final randomized Fairlearn-mixture explana
 We compare deterministic templates, the original free-prose configuration, and
 bounded Gemma fact selection with deterministic rendering. The last is explicitly
 not unrestricted LLM-authored prose. It validates fact IDs, signs, targets and
-probabilities and falls back conservatively. On12 fixed development cases, original
-prose passes 6/12 checks; bounded selection passes 12/12. On6 extension cases used
-in schema work, original prose passes 3/6 automatically but only2/6 after review;
-bounded selection passes 6/6. On4 language cases reserved after final schema freeze,
-original prose passes 3/4 and bounded selection4/4. Templates are valid throughout.
+probabilities and falls back conservatively. On 12 fixed development cases, original
+prose passes 6/12 checks; bounded selection passes 12/12. On 6 extension cases used
+in schema work, original prose passes 3/6 automatically but only 2/6 after coding-assistant semantic review;
+bounded selection passes 6/6. On 4 language cases reserved after final schema freeze,
+original prose passes 3/4 and bounded selection 4/4. Templates are valid throughout.
 
 The review finds ambiguous signed decreases, wrong attribution direction/target,
 and confusion between restored inputs and model outputs. One strict-token rejection
 is a semantically faithful magnitude paraphrase, not a hallucination; another
 accepted prose output contains an unsupported restoration claim missed by the
-regex. Bounded rendering is more formulaic and often longer. No independent reader
+regex. Bounded rendering is more formulaic and often longer. No independent human reader
 study or formal privacy attack evaluation was performed. Valid catalog facts do
 not prove upstream truth, and local execution alone is no formal privacy guarantee.
 
@@ -76,9 +79,14 @@ upstream refits/private data, fairness groups, affected sustainability measureme
 and new versioned explainability/language evaluation.
 
 Validation and evidence
-45 tests pass. An isolated source-only tree without Git/cached models reproduces
+49 tests pass in the focused pre-push review; the earlier isolated replay ran 45. An isolated source-only tree without Git/cached models reproduces
 full original fits, Age comparison, diagnostics and all three educational notebooks;
 metrics match at 1e-12. It reuses the locked environment, not a new dependency install.
 Only aggregate evidence and output-free notebooks are committed; detailed auditor
-records stay local. Independent scientific/language review and deadline confirmation
-remain necessary before final submission.
+records stay local. Independent human scientific/language review and deadline confirmation remain
+necessary. Q3 fairness reproduction is unresolved (intersection DPD .109416 versus
+stored .093954); no specific dependency/solver cause is proven. It does not enter
+these private/baseline Q6/Q7 conclusions. Coordinate with Albar for exact Q3
+reproduction, and with Umer for pending Q5 integration. Professor interpretation,
+a common Age decision and any resulting upstream refits/renewed Q6/Q7 evaluation
+remain finalization blockers; this version is ready only for a transparent draft review.
