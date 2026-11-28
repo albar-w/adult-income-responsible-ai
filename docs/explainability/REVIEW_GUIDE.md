@@ -1,5 +1,10 @@
 # What to open in VS Code
 
+Start with [TEAM_HANDOVER.md](TEAM_HANDOVER.md) for current clean-install commands,
+no-LLM structured evidence preparation, upstream-change adapters and known limits.
+The independent fresh-install/reproduction check is linked there. Historical test
+counts below describe their original review, not the latest handover suite.
+
 For **online reading without setup**, open the executed review editions:
 [01 Project/Age](../../notebooks/review/01_Project_and_Age_executed.ipynb),
 [02 Exercise6/SHAP](../../notebooks/review/02_Exercise6_Results_executed.ipynb),
@@ -37,7 +42,7 @@ Then inspect these files:
 - `language_quality_review.md`: before/after rates, taxonomy, validator misses,
   false positives and readability limits.
 - `integration.txt`: minimal requests to Albar, Jaycie and Umer; rerun matrix.
-- `PR_DESCRIPTION.md`: prepared description only; no PR has been opened.
+- `PR_DESCRIPTION.md`: description of [draft PR #2](https://github.com/albar-w/adult-income-responsible-ai/pull/2).
 
 ## Code reading order
 

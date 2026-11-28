@@ -87,7 +87,10 @@ def answer_quote(text):
 
 
 def language_examples(root):
-    records=load_json(Path(root)/'results/language_refinement_57c0b28/comparison_records_reviewed.json')
+    path=Path(root)/'results/language_refinement_57c0b28/comparison_records_reviewed.json'
+    if not path.exists():
+        raise FileNotFoundError('Historical reviewed language records are intentionally absent from Git. Read the committed review notebook for saved excerpts. For a new edition, generate/review new records and explicitly update the example selection and source paths; see docs/explainability/TEAM_HANDOVER.md. Structured evidence or deterministic fallback cannot recreate historical Gemma prose.')
+    records=load_json(path)
     # Selected excerpts, not raw request/response logs or complete case payloads.
     # User-view examples never contain truth, source IDs or sensitive restorations.
     specs=[(9,'Readable actual Gemma prose','Retained user-view answer; fixed development set.'),

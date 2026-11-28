@@ -4,6 +4,9 @@ This project studies an end-to-end machine-learning pipeline using the UCI Adult
 
 ## Read the Q6/Q7 results online
 
+For installation, independent reproduction and rerunning after team changes, start
+with the [Q6/Q7 team handover](docs/explainability/TEAM_HANDOVER.md).
+
 These separate executed review editions include saved tables, plots and limited
 explanation excerpts. They can be read on GitHub without installing dependencies,
 retraining models or starting LM Studio:

@@ -1,0 +1,218 @@
+{
+  "checkout_base": "d18b7036c2baf70b6538fae4bfeaa71e1308d96d",
+  "tested_code_commit": "da60a67af1b200f01f80c6680b95ff98aeb0da0d",
+  "upstream_source": "57c0b28e6a82600b78bc67f40c6718ef6ebbdf0b",
+  "dataset_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+  "fresh_environment": true,
+  "pip_no_cache_dir": true,
+  "fresh_public_dataset_download": true,
+  "existing_private_results_models_transcripts_used": false,
+  "commands": [
+    {
+      "command": "python -m pytest -q",
+      "exit_code": 0,
+      "seconds": 34.42
+    },
+    {
+      "command": "python -m explainability.team_inputs --source-commit 57c0b28e6a82600b78bc67f40c6718ef6ebbdf0b",
+      "exit_code": 0,
+      "seconds": 100.11
+    },
+    {
+      "command": "python -m explainability.team_experiments --evidence results/independent_check/aggregate/team",
+      "exit_code": 0,
+      "seconds": 3.81
+    },
+    {
+      "command": "python -m explainability.walkthrough_data --evidence results/independent_check/aggregate/walkthrough",
+      "exit_code": 0,
+      "seconds": 2.39
+    },
+    {
+      "command": "python -m explainability.language_comparison --prepare-only --add-reserved-four --output results/independent_check/language --evidence results/independent_check/aggregate/language",
+      "exit_code": 0,
+      "seconds": 1.05
+    },
+    {
+      "command": "python -m explainability.age_experiment --source-commit 57c0b28e6a82600b78bc67f40c6718ef6ebbdf0b --output results/independent_check/aggregate/age",
+      "exit_code": 0,
+      "seconds": 1.56
+    },
+    {
+      "command": "python -m explainability.build_walkthroughs --execute",
+      "exit_code": 0,
+      "seconds": 2.4
+    },
+    {
+      "command": "python -m pytest -q",
+      "exit_code": 0,
+      "seconds": 1.69
+    }
+  ],
+  "numeric_comparisons": [
+    {
+      "file": "team/five_condition_metrics.csv",
+      "rows": 20,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/private_thresholds_and_restorations.csv",
+      "rows": 64,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/baseline_private_comparison.csv",
+      "rows": 80,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_1_shap_importance.csv",
+      "rows": 12,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_1_summary.csv",
+      "rows": 16,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_1_stratified_summary.csv",
+      "rows": 24,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_2_shap_importance.csv",
+      "rows": 12,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_2_summary.csv",
+      "rows": 16,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_2_stratified_summary.csv",
+      "rows": 32,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_3_shap_importance.csv",
+      "rows": 12,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_3_summary.csv",
+      "rows": 16,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_3_stratified_summary.csv",
+      "rows": 28,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_5_shap_importance.csv",
+      "rows": 12,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_5_summary.csv",
+      "rows": 16,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "team/epsilon_5_stratified_summary.csv",
+      "rows": 28,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "age/validation_metrics.csv",
+      "rows": 4,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "age/paired_bootstrap_vs_A.csv",
+      "rows": 8,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "age/common_audit_group_support.csv",
+      "rows": 16,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "age/native_group_support.csv",
+      "rows": 80,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "age/privacy_domain_probabilities.csv",
+      "rows": 8,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "walkthrough/private_diagnostics.csv",
+      "rows": 4,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "walkthrough/confusion_counts.csv",
+      "rows": 4,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "walkthrough/sample_global_shap.csv",
+      "rows": 48,
+      "numeric_match_at_1e_12": true
+    },
+    {
+      "file": "walkthrough/reliability_bins.csv",
+      "rows": 32,
+      "numeric_match_at_1e_12": true
+    }
+  ],
+  "restoration_illustrations": 7,
+  "structured_language_cases": 22,
+  "historical_full_language_transcripts_available": false,
+  "limits": [
+    "Same macOS ARM64 host and installed Python base; not an independent machine or cross-platform test.",
+    "LM Studio checkpoint/server installation on a teammate machine is not tested.",
+    "Frozen canonical notebook aggregate cells read committed evidence; numerical replay verified separately.",
+    "Exact historical LLM outputs/review annotations cannot be recovered from public branch."
+  ],
+  "installation": {
+    "python": "3.12.14",
+    "platform": "macOS ARM64",
+    "python3_12_command_on_path": false,
+    "initial_python3_12_venv_exit_code": 127,
+    "resolution": "Selected an installed Python 3.12 interpreter to create a fresh venv; no personal interpreter path is required by the repository.",
+    "clone_exit_code": 0,
+    "pip_install_no_cache_dir_exit_code": 0,
+    "pip_check_exit_code": 0,
+    "public_dataset_download_exit_code": 0
+  },
+  "tests": {
+    "before_private_artifacts": "57 passed, 2 skipped",
+    "after_private_artifacts": "59 passed",
+    "working_project": "59 passed"
+  },
+  "synthetic_live_model_check": {
+    "fixture": "synthetic; no individual evidence or scientific evaluation",
+    "model_available": true,
+    "B_source": "local_llm",
+    "B_actual_raw_text_present": true,
+    "B_issues": [],
+    "C_source": "local_llm_fact_selection",
+    "C_issues": [],
+    "human_review": false
+  },
+  "review_regeneration": {
+    "command": "python -m explainability.review_notebooks --output results/independent_check/review_attempt",
+    "exit_code": 1,
+    "review_01_regenerated": true,
+    "review_02_regenerated": true,
+    "review_03_regenerated": false,
+    "reason": "Historical reviewed language transcripts deliberately unavailable in Git; requires new generations and independent review plus explicit new-edition projection configuration."
+  },
+  "official_notebooks_canonical_notebooks_frozen_evidence_unchanged": true
+}

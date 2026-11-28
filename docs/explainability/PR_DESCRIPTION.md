@@ -11,7 +11,7 @@ editions for reading directly on GitHub, versioned aggregate evidence, and an is
 validation-only Age comparison. Evidence is pinned to upstream `57c0b28`. Teammate
 notebooks remain unchanged; models, raw payloads and individual audit records stay local.
 
-Validation: 53 tests; all three walkthroughs executed from separate clean kernels
+Validation: 59 tests; all three walkthroughs executed from separate clean kernels
 with expected tables/plots, seven local cases and 22 language records verified.
 Saved numerical claims, SHAP additivity and four reserved language cases were
 rechecked without training, new generations or tuning. Prior source-only reproduction
@@ -40,6 +40,16 @@ The presentation additions execute existing frozen evidence only, with no new mo
 training, SHAP estimation, LLM calls or reserved-case tuning. Embedded PNG, HTML, text,
 metadata and execution diagnostics were checked; unknown streams fail publication.
 Latest remote main remains `57c0b28`; no new visible Q5 branch was found.
+
+Adds a [self-contained team handover](https://github.com/albar-w/adult-income-responsible-ai/blob/yuki/explainability-llm/docs/explainability/TEAM_HANDOVER.md)
+with installation, no-LLM reproduction, local model setup, explicit Age/model adapter
+boundaries, Q5 compatibility limits and independent human-review instructions.
+Focused safeguards add 22-case structured preparation without generation, LM Studio
+preflight checks, actionable extraction errors and source-derived language provenance.
+Synthetic fixtures verify two/eight Age categories and reject unsupported model families.
+The [independent reproduction record](https://github.com/albar-w/adult-income-responsible-ai/blob/yuki/explainability-llm/docs/explainability/independent_reproduction_check.md)
+distinguishes fresh installation/scientific replay from unrecoverable historical LLM
+transcripts and the existing local-server smoke test.
 
 This is a **draft for team review**, with these explicit finalization blockers:
 
