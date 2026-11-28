@@ -12,3 +12,4 @@ results/
 .pytest_cache/
 *.joblib
 *.pkl
+.DS_Store

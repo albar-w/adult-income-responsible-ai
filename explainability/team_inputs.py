@@ -66,8 +66,8 @@ def execute_privacy(output):
         if cell.cell_type != "code":
             continue
         if "private_model.fit(X.loc[fit_rows], fit_labels)" in cell.source:
-            cell.source += "\n_captured_models[3] = private_model\n_captured_searches[3] = private_search\n_captured_features[3] = X.copy()\n"
-        if "for budget in [1, 2, 5]:" in cell.source:
+            cell.source += "\n_captured_models[epsilon] = private_model\n_captured_searches[epsilon] = private_search\n_captured_features[epsilon] = X.copy()\n"
+        if "reports_by_epsilon[budget]" in cell.source and "search.fit" in cell.source:
             tree = ast.parse(cell.source)
             loop = next(node for node in tree.body if isinstance(node, ast.For))
             loop.body.extend(ast.parse("_captured_models[budget] = model\n_captured_searches[budget] = search\n_captured_features[budget] = features.copy()").body)
@@ -124,7 +124,7 @@ def execute_baseline(output):
     return result
 
 
-def build_bundles(privacy, baseline, output):
+def build_bundles(privacy, baseline, output, source_commit=None):
     """Prove identity/order using source IDs, labels, source features and bins."""
     source_hash = sha256("adult.data")
     ids = privacy["y_test"].index
@@ -144,18 +144,24 @@ def build_bundles(privacy, baseline, output):
     pd.testing.assert_frame_equal(baseline_input.drop(columns="age_bin"), expected)
     np.testing.assert_array_equal(baseline_input.age_bin,
         pd.cut(source.loc[ids, "age"], bins=baseline["bins"], include_lowest=True))
-    commit = subprocess.check_output(["git", "rev-parse", "origin/main"], text=True).strip()
-    for name in ["ProjectNotebook.ipynb", "Question04_Privacy.ipynb"]:
-        remote_blob = subprocess.check_output(["git", "show", f"{commit}:{name}"])
-        if hashlib.sha256(remote_blob).hexdigest() != sha256(name):
-            raise ValueError("Local notebook does not match the recorded source commit; synchronize or record a new source ref")
+    commit = source_commit or subprocess.check_output(["git", "rev-parse", "origin/main"], text=True).strip()
+    git_available = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], capture_output=True).returncode == 0
+    if git_available:
+        for name in ["ProjectNotebook.ipynb", "Question04_Privacy.ipynb"]:
+            remote_blob = subprocess.check_output(["git", "show", f"{commit}:{name}"])
+            if hashlib.sha256(remote_blob).hexdigest() != sha256(name):
+                raise ValueError("Local notebook does not match the recorded source commit; synchronize or record a new source ref")
     common = {"team_commit": commit, "dataset_sha256": source_hash,
         "privacy_notebook_sha256": sha256("Question04_Privacy.ipynb"),
         "baseline_notebook_sha256": sha256("ProjectNotebook.ipynb"),
-        "status": "provisional real-team methods; Age is not binary",
+        "status": "provisional team Age definitions; professor interpretation awaiting confirmation",
+        "source_verification": "git blobs plus notebook hashes" if git_available else "declared source commit; notebook hashes recorded; no git object verification",
         "sample_id": "zero-based source adult.data row index",
-        "split_seed": 42, "split_sizes": [20838, 5210, 6513],
+        "split_seed": 42, "split_sizes": [len(privacy[f"X_{s}"]) for s in ["train", "val", "test"]],
         "test_id_order_sha256": hashlib.sha256(np.asarray(ids, dtype='<i8').tobytes()).hexdigest()}
+    if set(privacy["_captured_models"]) != set(privacy["reports_by_epsilon"]):
+        raise ValueError("Some privatized configurations lack a captured fitted model; inspect notebook extraction hooks")
+    joint_categories = len(privacy["pairs"])
     for epsilon, pipeline in sorted(privacy["_captured_models"].items()):
         pre, model = pipeline.named_steps["encode"], pipeline.named_steps["tree"]
         noisy = privacy["_captured_features"][epsilon].loc[ids]
@@ -164,12 +170,13 @@ def build_bundles(privacy, baseline, output):
         np.testing.assert_array_equal(view.predict(noisy).prediction, pipeline.predict(noisy))
         reports = privacy["reports_by_epsilon"][epsilon].iloc[ids]
         np.testing.assert_array_equal(noisy[["age_band", "sex"]].astype(str), reports.astype(str))
-        metadata = dict(common, provenance=f"Team {commit[:7]} / epsilon {epsilon}; provisional 8-band Age", model_role="private",
+        metadata = dict(common, provenance=f"Team {commit[:7]} / epsilon {epsilon}; {len(privacy['age_bands'])} Age categories", model_role="private",
             sensitive_columns=["age_band", "sex"], epsilon_total=epsilon,
-            mechanism="16-category joint-pair generalized randomized response; one epsilon for pair",
-            p=float(np.exp(epsilon)/(np.exp(epsilon)+15)), q=float(1/(np.exp(epsilon)+15)),
-            rng_seed=42, rng_draw_order=[3, 1, 2, 5],
-            age_definition={"edges": ["-inf", 25, 30, 35, 40, 50, 60, 70, "inf"], "right": False, "bands": privacy["age_bands"]},
+            mechanism=f"{joint_categories}-category joint-pair generalized randomized response; one epsilon for pair",
+            joint_categories=joint_categories,
+            p=float(np.exp(epsilon)/(np.exp(epsilon)+joint_categories-1)), q=float(1/(np.exp(epsilon)+joint_categories-1)),
+            rng_seed=42, rng_draw_order=list(privacy["reports_by_epsilon"]),
+            age_definition={"edges": ["-inf" if x == -np.inf else "inf" if x == np.inf else x for x in privacy["age_edges"]], "right": False, "bands": privacy["age_bands"]},
             search_best_params=privacy["_captured_searches"][epsilon].best_params_,
             search_cv_f1=float(privacy["_captured_searches"][epsilon].best_score_), model_params=model.get_params())
         joblib.dump({"view": view, "noisy": noisy, "original": clean, "labels": privacy["y_test"], "metadata": metadata},
@@ -197,6 +204,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("results/team_57c0b28/inputs"))
     parser.add_argument("--reuse-executed", action="store_true", help="Rebuild adapters from trusted local runtime snapshots")
+    parser.add_argument("--source-commit", help="Source tree ref; required for a source-only export without git")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     manifest = {name: sha256(name) for name in ["adult.data", "ProjectNotebook.ipynb", "Question04_Privacy.ipynb"]}
@@ -211,7 +219,7 @@ def main():
         print("Privacy notebook complete; reproducing official baseline/fairness", flush=True)
         baseline = execute_baseline(args.output)
         manifest_path.write_text(json.dumps(manifest, indent=2)+"\n")
-    build_bundles(privacy, baseline, args.output)
+    build_bundles(privacy, baseline, args.output, args.source_commit)
 
 
 if __name__ == "__main__":

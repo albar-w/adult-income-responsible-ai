@@ -25,7 +25,7 @@ def baseline_cases(bundle):
     ids = case_ids(pred, per_type=1)
     reference, _, grouped = tree_shap(bundle["view"], bundle["original"].loc[ids])
     return [payload_for(i, pred, grouped, reference, bundle["metadata"]["provenance"],
-                        sensitive_columns=["age_bin", "sex"], model_role="baseline",
+                        sensitive_columns=bundle["metadata"].get("sensitive_columns", ["age_bin", "sex"]), model_role="baseline",
                         include_restorations=False) for i in ids]
 
 
@@ -34,8 +34,14 @@ def run_team(inputs, output, evidence):
     evidence.mkdir(parents=True, exist_ok=True)
     baseline = joblib.load(inputs / "baseline.joblib")
     summaries, comparisons, invariants, metrics = [], [], [], []
-    for epsilon in [1, 2, 3, 5]:
-        bundle = joblib.load(inputs / f"private_epsilon_{epsilon}.joblib")
+    private_paths = sorted(inputs.glob("private_epsilon_*.joblib"), key=lambda p: float(p.stem.split('_')[-1]))
+    if not private_paths:
+        raise ValueError("No real private bundles found; execute the teammate notebook first")
+    epsilons = []
+    for bundle_path in private_paths:
+        bundle = joblib.load(bundle_path)
+        epsilon = bundle["metadata"]["epsilon_total"]
+        epsilons.append(epsilon)
         view = bundle["view"]
         frozen = joblib.hash((view.model, view.preprocess))
         folder = output / f"epsilon_{epsilon}"
@@ -78,13 +84,14 @@ def run_team(inputs, output, evidence):
     for name in ["alignment.json", "privacy_test_summary.csv", "privacy_count_results.csv", "privacy_true_counts.csv",
                  "privacy_reported_counts.csv", "privacy_estimated_counts.csv", "baseline_fairness_test_summary.csv", "baseline_fairness_validation.csv"]:
         shutil.copyfile(inputs / name, evidence / name)
-    write_json(evidence / "private_model_provenance.json", [joblib.load(inputs / f"private_epsilon_{e}.joblib")["metadata"] for e in [1, 2, 3, 5]])
+    write_json(evidence / "private_model_provenance.json", [joblib.load(p)["metadata"] for p in private_paths])
     # Natural-language evaluation: six preselected primary private cases, two
     # nonzero-effect cases (largest absolute both-restoration delta per FP/FN),
     # two baseline cases, and user versions of the two effect cases. No case IDs
     # or individual evidence are copied to the tracked aggregate directory.
-    bundle = joblib.load(inputs / "private_epsilon_3.joblib")
-    folder = output / "epsilon_3"
+    primary_epsilon = 3 if 3 in epsilons else epsilons[0]
+    bundle = next(joblib.load(p) for p in private_paths if joblib.load(p)["metadata"]["epsilon_total"] == primary_epsilon)
+    folder = output / f"epsilon_{primary_epsilon}"
     existing = json.loads((folder / "auditor_explanations.json").read_text())
     cases = [{"payload": dict(x["payload"], model_role="private"), "selection": "primary_top3_per_FP_FN"} for x in existing]
     table = pd.read_csv(folder / "auditor_interventions.csv")
@@ -96,7 +103,7 @@ def run_team(inputs, output, evidence):
     for audience in ["auditor", "user"]:
         for i in ids:
             p = payload_for(i, table, grouped, reference, bundle["metadata"]["provenance"], audience,
-                            ["age_band", "sex"], model_role="private")
+                            bundle["metadata"].get("sensitive_columns", ["age_band", "sex"]), model_role="private")
             cases.append({"payload": p, "selection": "largest_absolute_both_effect_per_FP_FN"})
     cases.extend({"payload": p, "selection": "baseline_top1_per_FP_FN"} for p in baseline_cases(baseline))
     write_json(output / "language_cases.json", cases)
@@ -104,7 +111,7 @@ def run_team(inputs, output, evidence):
         "n_language_cases": len(cases), "real_team_only": True, "development_module_used": False})
     make_comparison_figure(full, comparison, evidence, baseline["metadata"]["team_commit"][:7])
     for name in ["sensitivity.png", "shap_importance.png"]:
-        shutil.copyfile(output / "epsilon_3" / name, evidence / f"epsilon_3_{name}")
+        shutil.copyfile(folder / name, evidence / f"epsilon_{primary_epsilon}_{name}")
     print(full.query("threshold == .9").to_string(index=False))
     print(comparison.query("cohort == 'private_error_confidence_ge_0.9' and condition == 'both'").to_string(index=False))
 
@@ -117,7 +124,7 @@ def make_comparison_figure(summary, comparison, output, source_commit):
     noisy = summary[(summary.threshold == .9) & (summary.condition == "noisy")]
     axes[0].bar(noisy.epsilon_total, noisy.false_negatives, label="FN")
     axes[0].bar(noisy.epsilon_total, noisy.false_positives, bottom=noisy.false_negatives, label="FP")
-    axes[0].set_ylabel("High-confidence errors (>=0.90), n_test=6513")
+    axes[0].set_ylabel(f"High-confidence errors (>=0.90), n_test={int(noisy.n_test.iloc[0])}")
     axes[0].legend()
     for name in ["age", "sex", "both"]:
         part = summary[(summary.threshold == .9) & (summary.condition == name)]
@@ -130,8 +137,8 @@ def make_comparison_figure(summary, comparison, output, source_commit):
     axes[2].set_ylabel("Private high-confidence errors (count)")
     axes[2].legend()
     for ax in axes:
-        ax.set_xticks([1, 2, 3, 5]); ax.set_xlabel("Joint-pair epsilon")
-    fig.suptitle(f"Team {source_commit}: provisional original eight-band methods", fontsize=11)
+        ax.set_xticks(sorted(summary.epsilon_total.unique())); ax.set_xlabel("Joint-pair epsilon")
+    fig.suptitle(f"Team {source_commit}: current versioned Age representations", fontsize=11)
     fig.tight_layout(); fig.savefig(output / "epsilon_baseline_comparison.png", dpi=160); plt.close(fig)
 
 

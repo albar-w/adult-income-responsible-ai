@@ -1,0 +1,10 @@
+evaluation_set,method,n,accepted_without_fallback,fallbacks,mean_words,semantics
+fixed12_development,A_template,12,12,0,75.91666666666667,verified catalog facts; deterministic wording; selection does not establish independent semantic truth
+fixed12_development,B_original_prose,12,6,6,61.5,free-prose lexical checks; manual review needed
+fixed12_development,C_bounded_selection,12,12,0,74.25,verified catalog facts; deterministic wording; selection does not establish independent semantic truth
+extension6_schema_development,A_template,6,6,0,76.0,verified catalog facts; deterministic wording; selection does not establish independent semantic truth
+extension6_schema_development,B_original_prose,6,3,3,60.0,free-prose lexical checks; manual review needed
+extension6_schema_development,C_bounded_selection,6,6,0,76.0,verified catalog facts; deterministic wording; selection does not establish independent semantic truth
+reserved4_after_schema_freeze,A_template,4,4,0,73.0,verified catalog facts; deterministic wording; selection does not establish independent semantic truth
+reserved4_after_schema_freeze,B_original_prose,4,3,1,52.5,free-prose lexical checks; manual review needed
+reserved4_after_schema_freeze,C_bounded_selection,4,4,0,63.25,verified catalog facts; deterministic wording; selection does not establish independent semantic truth

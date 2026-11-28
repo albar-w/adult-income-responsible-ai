@@ -1,3 +1,9 @@
+CURRENT DISCUSSION UPDATE: professor interpretation is unresolved. The earlier
+wording below is superseded by AGE_METHOD_AUDIT.md and the new Age comparison.
+A two-category Age variable and multi-band one-hot columns are distinct; the
+current methods are not declared a confirmed assignment violation. Umer is
+working on Q5 per the team; no Q5 branch/PR is visible remotely.
+
 UPDATED TEAM AUDIT - 2026-11-28, source tree 57c0b28
 
 Remote main: 57c0b28e6a82600b78bc67f40c6718ef6ebbdf0b; PR#1 merged
@@ -42,10 +48,10 @@ are refitted on training+validation. Baseline uses different learned Age groups
 and a larger grid. Each pipeline must receive its OWN input representation.
 
 Concerns, classified
-BLOCKING A CLAIM OF FULL ASSIGNMENT COMPLIANCE, NOT VERSIONED EXECUTION:
+BLOCKING HARMONIZED TEAM-WIDE COMPARISONS, NOT CURRENT VERSIONED EXECUTION:
 1. Neither notebook uses binary Age. Privacy and baseline also use different
-   eight-group definitions. A team decision is required, then a synchronized
-   rerun of Q1/Q3/Q4 and6/7. No methodology was silently altered.
+   eight-group definitions. A shared definition and professor clarification are required. If it changes,
+   rerun Q1/Q3/Q4 and6/7; current scores remain model-specific evidence. No methodology was silently altered.
 
 IMPORTANT BUT NON-BLOCKING:
 2. Baseline supervised Age grouping precedes CV, exposing fold-validation labels
@@ -71,7 +77,7 @@ Fairlearn's randomized final mixture is not faithfully explained by an oracle
 TreeSHAP; no such claim is made. Exercise 5 is absent and does not block6/7.
 
 Remaining requests (draft, not sent)
-Albar/Jaycie: agree binary Age or obtain explicit course approval for groups;
+Albar/Jaycie/Umer: clarify the professor interpretation and agree one Age definition;
 confirm the different boundaries/grids, preserve split IDs on updates, and share
 original baseline dependency versions. Confirm the due date and Exercises 2/5/8
 owners. No further artifact export from Jaycie is needed for this snapshot.

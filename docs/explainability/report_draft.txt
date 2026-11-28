@@ -1,6 +1,8 @@
 EXERCISES 6 AND 7 - REAL TEAM EXPERIMENTS, VERSION 57c0b28
-November 28, 2026. Provisional: preserves the team's current eight-group Age
-methods, which do not satisfy the assignment's explicit binary-Age requirement.
+November 28, 2026. Provisional: preserves the current eight-group Age methods.
+The professor has not confirmed whether binarize means two categories or
+multi-band discretization followed by one-hot binary columns. No definitive
+assignment violation is asserted; a common team definition is still needed.
 The previous development-only draft is archived as development_report_draft.txt.
 
 Research objects and reproducibility
@@ -171,7 +173,7 @@ LM Studio serves gemma-4-e2b-it (Q4_K_M, 4096-token context) on loopback port 12
 Temperature is 0; output budget 1800; structured JSON is requested. No individual
 records go to external LLM APIs. Model/endpoint checks, prompt and payload hashes
 are retained. The evaluation has 12 generations:6 primary private cases,2 effect
-cases, user-facing versions of those2, and2 baseline cases. They are not 12
+cases, user-facing versions of those2, and 2 baseline cases. They are not 12
 independent people. The same evaluation set informed checks/prompt improvements;
 acceptance rates therefore are development diagnostics, not held-out estimates.
 
@@ -183,10 +185,10 @@ as restoration of all features. All six were well-formed JSON; neither rejected
 case was a JSON-format or numerical-token failure. The initial lexical checks
 missed both. Full findings are in language_review.txt; raw old outputs stay local.
 
-The first real-team batch passes8/12 initial automated checks, but semantic review
+The first real-team batch passes 8/12 initial automated checks, but semantic review
 finds extra restoration-scope and attribution problems. A revised concise prompt
 and expanded checks were tested once more. Under the final reviewed policy,
-6/12 texts are delivered as local_llm and6/12 receive deterministic_fallback.
+6/12 texts are delivered as local_llm and 6/12 receive deterministic_fallback.
 Five have semantic/wording problems: ambiguous decreases by signed negative
 amounts (2), restoration of a model output (1, also ambiguous signed wording),
 incorrect feature direction (1), and confusing P(>50K) with the negative predicted
@@ -216,8 +218,9 @@ The actual team models support complete reproducible Exercises 6/7 experiments.
 Most highly confident private errors already exist in Q1, while noisy inputs
 change confidence on a smaller subset. Restoration seldom corrects HC errors;
 across all errors it can both help and hurt. These conclusions are provisional
-for commit 57c0b28 and the current Age encodings. Binary Age agreement is necessary
-before claiming full assignment compliance; then rerun Q1/Q3/Q4 and this analysis.
+for commit 57c0b28 and the current Age encodings. Professor clarification and a shared Age definition are still needed. If the
+representation changes, rerun Q1/Q3/Q4 and this analysis; the current results
+remain valid descriptions of the versioned models, not a team-wide decision.
 Baseline CV preprocessing leakage and stored-versus-rerun fairness discrepancies
 remain important non-blocking caveats, detailed in team_audit.txt. Confirm the
 actual submission date, obtain an independent report/language review, and review
@@ -244,3 +247,101 @@ local auditor_casebook.txt, not in tracked artifacts.
 Primary references
 SHAP TreeExplainer: https://shap.readthedocs.io/en/stable/generated/shap.TreeExplainer.html
 LM Studio compatibility API: https://lmstudio.ai/docs/developer/openai-compat
+
+FOLLOW-UP: AGE HARMONIZATION AND EXPLANATION QUALITY
+
+These are additional exploratory/educational contributions, not replacements for
+required Q6/Q7. The model source remains57c0b28; the earlier report is preserved
+in reports/report_draft_87dffe6.txt. The team has agreed that Age definitions should
+be harmonized, but has not chosen a rule or obtained the professor's interpretation.
+Multi-band discretization followed by one-hot columns and a two-category Age
+variable are distinct possibilities, not a confirmed assignment violation.
+
+Controlled Age question: does binary Age necessarily severely harm utility?
+Use the same20838 training/5210 validation individuals, cleanup, OHE procedure,
+entropy-tree architecture, unlimited depth, min leaf 20 and seed42 for all options.
+No per-representation tuning or test evaluation. A uses Albar's training-learned
+seven cuts with infinite outer bounds; B uses Jaycie's fixed seven cuts; C learns
+one training-only cut 28.5; D predeclares 35. The official test has already been seen
+by the team; this comparison uses validation only and does not call it blind.
+
+Option                  Acc      Precision  Recall   F1       ROC-AUC
+A learned8              .851440  .750260    .574502  .650722  .890585
+B fixed8                .850096  .737952    .585657  .653043  .895414
+C learned2, cut 28.5      .854319  .751012    .591235  .661614  .896285
+D fixed2, cut 35          .850864  .728927    .606375  .662027  .891699
+
+C-A accuracy changes+.29 percentage points and F1+1.09 points. D-A changes-.06
+accuracy points and+1.13 F1 points. Paired1000-resample95% intervals include zero:
+C-A accuracy[-.42,+.96], F1[-.48,+2.73]; D-A accuracy[-.61,+.48], F1[-.18,+2.47]
+percentage points. They condition on fitted models and exclude training variability.
+There is no severe degradation here, no equivalence proof and no clear universal
+winner. A/B native Age×Sex validation minima are 81/42 versus623/862 for C/D.
+Full group counts and exact inclusivity are supplied in the Age evidence folder.
+
+Native-group DPD is not cross-comparable. On COMMON true Jaycie8-band×Sex audit
+cells (minimum42), intersection DPD for A/B/C/D is .401947/.412262/.379498/.429054.
+This prevents mistaking coarser protected groups for equivalent fairness gains.
+At epsilon 3, changing the joint response domain from16 to4 gives true-pair
+retention .572473→.870049 and inversion p-q .543972→.826731; the formal guarantee
+remains epsilon-LDP on the chosen domain. Statistical errors depend on cell shares
+and N, and prediction utility depends on training; smaller k does not prove stronger
+formal privacy or higher classifier utility. No new privacy classifier was adopted.
+
+Conditional recommendation: if two categories are required, C adapts to training
+but needs saved/fold-fitted thresholds; D is easier to explain but35 is not universal.
+If multiple one-hot bands are accepted, B is practical and reproducible while A is
+adaptive with supervised-fitting requirements. Team/professor decisions remain open.
+A change requires coordinated Q1/Q3/Q4/Q5 refits, regenerated private responses,
+updated true audit groups, repeated affected sustainability measurements, and new
+versioned Q6/Q7 results. Umer's Q5 is not implemented on his behalf.
+
+Exercise 6 refinements reuse frozen models without training. Brier diagnostics for
+epsilon 1/2/3/5 are .101142/.099984/.099763/.100560; reliability curves are diagnostics,
+not fitted calibration. A fixed random 256-row sample per model adds approximate
+global SHAP separately from the all-high-confidence-error aggregates. At epsilon 3,
+global mean absolute grouped Age/Sex contributions are .012212/.005609, versus
+.012829/.005131 within the119 high-confidence errors. This comparison remains
+reference-dependent and descriptive, with no population or causal claim.
+
+Seven deterministic local illustrations include high-confidence FP/FN and five
+restoration outcomes: corrected error, newly introduced error, reduced confidence
+without a flip, increased confidence in a wrong prediction, and no effect. Exact
+inputs, probability pairs and waterfall plots stay in the local auditor casebook.
+Outcome-selected examples illustrate possibilities, not rates; aggregate conclusions
+continue to use all eligible individuals. No new individual case records are tracked.
+
+Exercise 7 refinement compares A deterministic catalogs, B original Gemma prose,
+and C Gemma fact selection plus deterministic rendering. All prior records remain.
+An initial list-ID schema omitted required facts, yielding only3/12 and 2/6 valid
+selections. The final schema requires prediction/probability fields and validates
+all IDs; no missing model selection is silently filled or validator loosened.
+
+Final comparison             A valid   B auto   B manual delivery   C valid
+Fixed12 development          12/12     6/12     6/12                12/12
+Extension6 schema work        6/6      3/6      2/6                  6/6
+Reserved4 after final freeze  4/4      3/4      3/4                  4/4
+
+C is labeled local_llm_fact_selection with deterministic_verified_facts rendering.
+It is not unrestricted LLM-authored prose: higher acceptance demonstrates bounded
+selection/rendering, not improved free-form model ability. One B accepted extension
+response claims restorations for model outputs; the unchanged control regex misses
+'for'. One fixed-case signed-magnitude paraphrase is semantically faithful but
+rejected by strict token policy. Rejected outputs are not all hallucinations.
+C rendering matches catalog associations under review, but cannot establish upstream
+truth or formal privacy. No unsupported causal claim, invented sensitive value or
+user-auditor disclosure was observed in this small coding-assistant review.
+
+C mean rendered words are 74.3/76.0/63.3 versus B raw means53.3/48.2/44.5 by set.
+More explicit wording is also more formulaic and often longer; no readability study
+was performed. The fixed/extension sets informed development; only4 language cases
+were reserved after final schema freeze. All confidence/test data are already part
+of the observed course dataset, not a new independent model-performance evaluation.
+
+Three source-only VS Code notebooks execute successfully and inspect all actual
+records locally. Committed notebooks have no outputs.45 tests pass. An isolated
+source-only tree without Git or fitted caches reproduces all four Age options,
+full real-team fits and analysis, diagnostics, educational execution and 45 tests;
+Age and official baseline/private metrics agree at 1e-12. This reuses the locked
+Python environment rather than testing a fresh package installation. No external network or LLM generation
+request occurs in that check. A concise submission candidate is report_short.txt.

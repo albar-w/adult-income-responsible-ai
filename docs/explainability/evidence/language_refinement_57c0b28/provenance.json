@@ -1,0 +1,12 @@
+{
+  "source_commit": "57c0b28",
+  "implementation_base": "87dffe6",
+  "model": "gemma-4-e2b-it",
+  "endpoint": "loopback only",
+  "temperature": 0,
+  "max_tokens": 1800,
+  "original_prompt_sha256": "1c3f71f40e7ef6423ce13d4eb6072adfb5775325a33500c17ab36cba0a76aeab",
+  "bounded_prompt_sha256": "8e477d47299fdbe40871770078e59525cae32fa37757be700dbec70bdf6649a3",
+  "comparison_caveat": "C changes from free prose to bounded fact selection with deterministic rendering; acceptance is not an estimate of improved unrestricted prose ability",
+  "unseen_caveat": "Previously unused language cases, deterministic selection, small n; model test set was previously inspected; no independent annotation"
+}

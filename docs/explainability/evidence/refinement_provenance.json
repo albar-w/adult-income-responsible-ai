@@ -1,0 +1,58 @@
+{
+  "source_commit": "57c0b28e6a82600b78bc67f40c6718ef6ebbdf0b",
+  "preserved_implementation_commits": [
+    "8d52a66",
+    "87dffe6"
+  ],
+  "data_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+  "original_notebook_hashes": {
+    "ProjectNotebook.ipynb": "a1beb344f741f608e1cb21e4cafc5c6fe39beda5a6c507adebb7b551c318470e",
+    "Question04_Privacy.ipynb": "32ff6d5c69f531b4553a7ab077d1358738689eaee6701f4c7c601e46dcaaa74c"
+  },
+  "original_notebooks_unchanged": true,
+  "old_reports_archived_byte_identically": true,
+  "age_split_ids_match_real_team": true,
+  "age_validation_id_checksum": "0f70940721417bbf25540d9d2650fff10c7433a85766851528c7b10ca9506bb9",
+  "source_files_sha256": {
+    "explainability/walkthrough_data.py": "708339e7947983af5d74c05653b3d209d67fa0e18feb6e59b7c4092ad158716d",
+    "explainability/analysis.py": "af85ab9effd2a3773f492a9d46bf8facd58354b72782575e21e31bc4eb774b36",
+    "explainability/language_comparison.py": "570b6828a0da892fa8af345a4c59f8d89eabaeefbeeef906686abb8dda166f08",
+    "explainability/reproduce.py": "1399fec5cbde2cb3efa00bfd559b184ec988dab242e497aff7bc50ecea4eaecf",
+    "explainability/build_walkthroughs.py": "ef46c0e413d2bc5f8237151143543ec9936ced1164b7efdc9a549b6ae437b5a8",
+    "explainability/__init__.py": "8aa71efc4f9cb07efaf019cb1de693289ffcd1c0fb9d1f01e98f1b92008da42e",
+    "explainability/source_only_check.py": "11b96c77125fac39a9178a99c7f54b364fbc686739acb48ff23b9885fe9765c1",
+    "explainability/development.py": "bcb72c1e15acaa73fa09cc45e0a0f09e67545f0a4d89b61514823432598e86b6",
+    "explainability/team_experiments.py": "35d7a608e8df75db9c4d52e9efccfefe295e623c87e7e672243a0efed7fb3cda",
+    "explainability/evaluate_language.py": "06627338bbc8bb4eb97c2b1ea9c05f34d68bd98c7b93a5265e515333fc0f5e42",
+    "explainability/cli.py": "c068509cfb01210dc006b67c2b15ce4e7a3082c2837bfe3738e044abf1f4dac9",
+    "explainability/language.py": "56b5e97fcbd1b59a86b7a8ccb2db16bd0afb462b4c5ba04a60af45e7aa23ef9b",
+    "explainability/grounded_language.py": "d5056fb59e60c1849d83dea0ceb15c6df0a050fc50f6d082b305194548751274",
+    "explainability/age_experiment.py": "77902ad0c79a97264fd083db8fed8b016748e927d9eba4bb245567697d0bc96d",
+    "explainability/team_inputs.py": "cb864b450c3ebaf30e3690e9968dc786ba6328321ba3fd04868bb59efb20e51d",
+    "tests/test_explainability.py": "669ac74cd1a618db8caca3dddb502742c10859f424fc4365ffcfada1145c6cbd",
+    "tests/test_age_and_grounding.py": "cc48202bbb78a290dc03ef3f333e568544e034cc145276d531d37e6b4cd7cb86",
+    "tests/test_team_integration.py": "f3e61fe29a13c8a5202ae2b5bcc48bf1667b36aa0341746ff850a505601eac16",
+    "notebooks/03_Exercise7_Language.ipynb": "51f4867bca3b014d91d88009cf9fa2685132acdda17914c3edfedee68bca3a03",
+    "notebooks/01_Project_and_Age.ipynb": "8c22408ae9f89460916533d7cb26e0f5ea87aa7654b918ea09ead32831100579",
+    "notebooks/02_Exercise6_Results.ipynb": "8a72f623fad7296602a37950798f0e8f0da9d3fbb9d27c4f490d3714eec9f71b"
+  },
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "fairlearn": "0.15.0",
+      "shap": "0.54.1",
+      "nbformat": "5.11.1",
+      "nbclient": "0.11.0",
+      "ipykernel": "7.4.0",
+      "pytest": "9.2.0"
+    }
+  },
+  "tests_passed": 45,
+  "educational_notebooks_executed": 3,
+  "notebook_sources_have_no_outputs": true,
+  "scope": "Official models unchanged; Age exploration and bounded language are optional additions; no push/PR/send action"
+}

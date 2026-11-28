@@ -49,13 +49,48 @@ must fail rather than invent a substitute. Run team_experiments, local language
 evaluation and semantic review. If Age changes, rerun Q1/Q3/Q4 first; do not pair
 new private inputs with stale baseline objects. See explainability/README.md.
 
-Short message to send (draft only):
-Jaycie and Albar - I integrated the actual Q4 models at epsilon 1/2/3/5; split IDs
-and labels match Q1 exactly, so no extra export is needed. At epsilon 3,118/119
-high-confidence private errors were already Q1 errors. Restoring Age-band/Sex
-corrects 0/119, although confidence changes. Across all 934 errors it corrects 62
-and creates 57 new errors elsewhere. Results are versioned to 57c0b28. Please agree
-binary Age or obtain approval for groups: Q1/Q4 currently use different groups.
-Any change needs a synchronized rerun. Please share original baseline package
-versions for the fairness discrepancy, confirm the deadline and Exercises 2/5/8
-owners, and review the report. Nothing has been pushed or submitted as a PR.
+The earlier message is preserved in reports/integration_87dffe6.txt. The
+current numerical WhatsApp draft is in evidence/age_57c0b28/TEAM_AGE_SUMMARY.md.
+
+LATEST AGE COORDINATION UPDATE - supersedes earlier binary-only wording
+
+The professor has not confirmed whether 'binarize' means two Age categories or
+multi-band one-hot columns. Do not declare the current methods an established
+violation. The separate validation-only experiment is ready in
+AGE_METHOD_AUDIT.md and evidence/age_57c0b28/TEAM_AGE_SUMMARY.md. No official model
+changed. Binary options do not show severe degradation in the controlled setup;
+paired intervals overlap zero. A common definition still needs team agreement.
+
+Minimal information for Umer (draft only, not sent)
+- Q1/Q3 currently use learned cuts20.5/23.5/26.5/28.5/30.5/35.5/61.5; Q4 uses
+  fixed25/30/35/40/50/60/70. Do not silently compare native fairness ranges as
+  equivalent, or select one solely because it appears in one notebook.
+- Agree Age edges, side inclusivity, labels and domain BEFORE final Q5. Preserve
+  original source IDs and the fixed64/16/20 split. Sex is Female/Male.
+- Keep the same fairness metric/method as Q3, recording the fitted mitigation's
+  training protected-group definition. Evaluate final fairness on REAL common
+  audit groups and compare with Q3 on the same individuals/group definition.
+  Record whether noisy groups are used during mitigation training; do not infer
+  that from an auditor-only evaluation frame.
+- Q4 epsilon is a JOINT pair budget. Eight Age categories give16 pairs; binary
+  gives4. Save true/reported pair mappings, RNG state/order, epsilon and seeds.
+- For later explanation integration, share actual FINAL decisions/probabilities,
+  preprocessing, stable test IDs and randomization policy. An oracle tree's SHAP
+  does not automatically explain a fairness-adjusted randomized mixture decision.
+
+Rerun matrix after an approved Age change
+1. Refit learned Age transforms within proper training/CV folds; save exact edges.
+2. Retrain baseline; retune only under the team's agreed selection protocol.
+3. Update true audit/protected groups and refit Q3 fairness mitigation.
+4. Rebuild the joint privacy domain, regenerate private data, recompute count
+   estimates/errors and refit Q4 classifiers. Keep split IDs fixed.
+5. Umer reruns Q5 using the same true audit definition for comparison.
+6. Repeat affected sustainability measurements for changed training/inference
+   pipelines and functional boundaries; do not transfer old measurements to a
+   different feature dimension/model without justification.
+7. Extract new fitted bundles into NEW versioned paths, rerun Q6 and diagnostics,
+   regenerate explanation payloads and repeat Q7 validation/semantic review.
+
+If the team keeps the current representations while awaiting clarification, the
+current Q6/Q7 results stay versioned and explicitly model-specific. No Q5 work is
+implemented on Umer's behalf, and its absence does not block this contribution.

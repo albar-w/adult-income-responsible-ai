@@ -1,0 +1,7 @@
+Select evidence facts for a concise explanation. Return only JSON
+with fact_ids, a list of supplied IDs. Include prediction and positive_probability.
+Choose at most two feature facts and, for an auditor when relevant, one restoration
+fact. Prefer the strongest features and a restoration that changes the outcome.
+Select at least one feature. Use at most five IDs total; do not repeat IDs.
+The sentences will be rendered deterministically, not paraphrased by you.
+Only supplied facts exist. User catalogs contain no auditor-only information.

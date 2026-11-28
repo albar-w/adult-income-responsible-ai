@@ -1,0 +1,72 @@
+{
+  "source_commit": "57c0b28e6a82600b78bc67f40c6718ef6ebbdf0b",
+  "implementation_base": "87dffe6",
+  "dataset_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+  "split_seed": 42,
+  "model_seed": 42,
+  "definitions": {
+    "A_tree_multiband": {
+      "edges": [
+        "-inf",
+        20.5,
+        23.5,
+        26.5,
+        28.5,
+        30.5,
+        35.5,
+        61.5,
+        "inf"
+      ],
+      "right_inclusive": true,
+      "fitted_on": "training only",
+      "feature_encoding": "one-hot age categories for every configuration"
+    },
+    "B_fixed_multiband": {
+      "edges": [
+        "-inf",
+        25,
+        30,
+        35,
+        40,
+        50,
+        60,
+        70,
+        "inf"
+      ],
+      "right_inclusive": false,
+      "fitted_on": "predeclared",
+      "feature_encoding": "one-hot age categories for every configuration"
+    },
+    "C_tree_binary": {
+      "edges": [
+        "-inf",
+        28.5,
+        "inf"
+      ],
+      "right_inclusive": true,
+      "fitted_on": "training only",
+      "feature_encoding": "one-hot age categories for every configuration"
+    },
+    "D_fixed_binary35": {
+      "edges": [
+        "-inf",
+        35,
+        "inf"
+      ],
+      "right_inclusive": false,
+      "fitted_on": "predeclared",
+      "feature_encoding": "one-hot age categories for every configuration"
+    }
+  },
+  "primary_hyperparameters": {
+    "criterion": "entropy",
+    "max_depth": null,
+    "min_samples_leaf": 20,
+    "min_samples_split": 2
+  },
+  "selection": "no per-representation tuning; validation comparison only; no team winner chosen",
+  "predefined_binary_justification": "35 is a predeclared round-number split separating younger adults; not a universal/professor-approved rule; not selected from validation results",
+  "A_difference_from_original": "same train-learned inner cuts; infinite outer bounds replace validation/test-dependent min/max; fitted only on64% train, no supervised pre-CV transformation",
+  "common_audit": "Jaycie's fixed eight TRUE age bands x Sex, identical validation individuals for all models",
+  "test_limit": "official test results already observed by team; this exploration does not use test metrics or optimize on test data"
+}

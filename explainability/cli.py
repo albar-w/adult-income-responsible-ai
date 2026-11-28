@@ -15,7 +15,7 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, default=str, allow_nan=False) + "\n")
 
 
-def run(bundle, out, thresholds, client=None, audience="auditor"):
+def run(bundle, out, thresholds, client=None, audience="auditor", language_mode="prose"):
     out.mkdir(parents=True, exist_ok=True)
     view, noisy, original, labels = [bundle[k] for k in ("view", "noisy", "original", "labels")]
     metadata = bundle["metadata"]
@@ -91,7 +91,11 @@ def run(bundle, out, thresholds, client=None, audience="auditor"):
                                   metadata.get("sensitive_columns", ["age", "sex"]),
                                   positive_class=metadata.get("positive_class_description", str(view.positive_label)),
                                   model_role=metadata.get("model_role", "private"))
-            explanation = explain(payload, client)
+            if language_mode == 'bounded':
+                from .grounded_language import select_and_render, template_explanation
+                explanation = select_and_render(payload,client) if client else template_explanation(payload)
+            else:
+                explanation = explain(payload, client)
             explanations.append({"payload": payload, "explanation": explanation})
         if ids:
             fig, ax = plt.subplots(figsize=(8, 5))
@@ -114,6 +118,7 @@ def main():
     parser.add_argument("--epsilons", type=float, nargs="+", default=[.5, 1, 2, 4])
     parser.add_argument("--thresholds", type=float, nargs="+", default=[.8, .9, .95, .99])
     parser.add_argument("--llm", action="store_true")
+    parser.add_argument('--llm-mode',choices=['prose','bounded'],default='bounded',help='Default: bounded LLM fact selection with deterministic wording; prose reproduces the original interface')
     parser.add_argument("--endpoint", default="http://127.0.0.1:1234/v1")
     parser.add_argument("--model")
     parser.add_argument("--audience", choices=["auditor", "user"], default="auditor")
@@ -126,7 +131,7 @@ def main():
         for epsilon in args.epsilons:
             bundle = development_bundle(args.demo_data, epsilon)
             bundle["metadata"]["dataset_sha256"] = hashlib.sha256(args.demo_data.read_bytes()).hexdigest()
-            summary = run(bundle, args.output / f"epsilon_{epsilon:g}", args.thresholds, client, args.audience)
+            summary = run(bundle, args.output / f"epsilon_{epsilon:g}", args.thresholds, client, args.audience,args.llm_mode)
             summary["epsilon_total"] = epsilon
             summaries.append(summary)
     else:
@@ -134,7 +139,7 @@ def main():
         bundle = joblib.load(args.bundle)
         if "provenance" not in bundle["metadata"]:
             raise ValueError("Bundle metadata must state provenance")
-        summaries.append(run(bundle, args.output, args.thresholds, client, args.audience))
+        summaries.append(run(bundle, args.output, args.thresholds, client, args.audience,args.llm_mode))
     pd.concat(summaries).to_csv(args.output / "comparison.csv", index=False)
     print(pd.concat(summaries).query("threshold == 0.9").to_string(index=False))
 

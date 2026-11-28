@@ -1,0 +1,97 @@
+# What to open in VS Code
+
+Select the project Python environment as the notebook kernel. In this workspace
+it is `../.venv-explain/bin/python`; a teammate can create `.venv` from the lock.
+No global kernel registration or personal configuration is required.
+
+1. **`notebooks/01_Project_and_Age.ipynb`** — architecture, actual baseline/fairness
+   and privacy results, generalized randomized response, controlled Age metrics,
+   bootstrap intervals, support counts and common-versus-native fairness groups.
+2. **`notebooks/02_Exercise6_Results.ipynb`** — performance/confusion matrices,
+   confidence/calibration diagnostics, thresholds, grouped SHAP, real FP/FN
+   waterfalls, all restoration outcome types, and checked baseline denominators.
+3. **`notebooks/03_Exercise7_Language.ipynb`** — all structured inputs, old and
+   repeated free-prose outputs, automatic/manual decisions, fallbacks and bounded
+   fact-selection responses. Understand the difference between selected facts
+   with deterministic wording and unrestricted LLM-authored prose.
+
+The committed notebooks have empty outputs. Run them locally; the original
+notebooks remain untouched. Executed copies already exist under
+`results/walkthrough_notebooks/` and contain auditor-only material. Do not add
+executed copies or raw case records to Git.
+
+Then inspect these files:
+
+- `evidence/age_57c0b28/TEAM_AGE_SUMMARY.md`: ready-to-share numerical summary and
+  WhatsApp draft. `AGE_METHOD_AUDIT.md` gives exact original code references.
+- `report_draft.txt`: current Q6/Q7 report plus the separate exploratory Age and
+  language-refinement sections. Prior reports are preserved under `reports/`.
+- `language_quality_review.md`: before/after rates, taxonomy, validator misses,
+  false positives and readability limits.
+- `integration.txt`: minimal requests to Albar, Jaycie and Umer; rerun matrix.
+- `PR_DESCRIPTION.md`: prepared description only; no PR has been opened.
+
+## Code reading order
+
+`analysis.py` is the scientific core: alignment, probability ordering, restorations,
+thresholds, SHAP and baseline comparison. `team_inputs.py` extracts actual fitted
+objects without changing teammate methodology; `team_experiments.py` orchestrates
+them. `age_experiment.py` is a separate validation-only exploration.
+`language.py` preserves the original prose interface; `grounded_language.py` adds
+bounded selection. `walkthrough_data.py` reads saved predictions and adds plots
+without training. `build_walkthroughs.py` creates/executes educational copies.
+
+## Committed versus local evidence
+
+Committed: Python code/tests, dependency files, source-only notebooks, report and
+review notes, aggregate counts/metrics/support, bootstrap results, privacy-channel
+probabilities, global/error-group SHAP means, aggregate figures and provenance.
+
+Local only: Adult download; fitted model/runtime joblib files; row IDs; per-row
+predictions, true/noisy sensitive values, interventions and attributions; local
+waterfalls; raw LLM payloads/responses, detailed manual casebooks; executed notebooks;
+temporary source-only export and logs. These stay under ignored `results/` or a
+temporary directory. The original teammate notebooks retain their existing outputs.
+
+## Reproduction
+
+From repository root, using Python3.12:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-explainability.lock.txt
+python -m pytest -q
+python -m explainability.age_experiment --data /path/to/adult.data
+python -m explainability.team_inputs
+python -m explainability.team_experiments
+python -m explainability.walkthrough_data
+python -m explainability.build_walkthroughs --execute
+```
+
+Place/link the dataset as `adult.data` for the original notebook loader. For a
+source-only export without `.git`, pass `--source-commit` to `age_experiment` and
+`team_inputs`; its provenance explicitly says the commit is declared rather than
+verified against Git blobs. Both workflows record notebook/data checksums.
+
+`python -m explainability.source_only_check` already verified an isolated source
+tree without `.git` or cached results: full actual notebook fits, all four Age
+options, analysis/diagnostics, notebook execution and45 passing tests. Metrics
+matched at1e-12. It reused the locked Python installation; it was not a fresh
+package-install test and made no external network or LLM generation request. See its aggregate JSON.
+
+Local LLM reproduction requires LM Studio and the already downloaded model:
+
+```sh
+python -m explainability.language_comparison
+```
+
+This reruns methods B/C; manual review must be repeated for new output. Preserve
+existing files first or set new `--output`/`--evidence` directories. The full
+development sequence used the archived pilot records followed by the final
+required-field schema and four reserved cases; the saved raw records provide the
+exact historical comparison without pretending a fresh run is identical.
+
+Do not rerun or refit official models merely to read these notebooks. Existing
+local artifacts are already available. After an approved Age change, use new
+versioned paths and the integration rerun checklist instead of overwriting57c0b28.

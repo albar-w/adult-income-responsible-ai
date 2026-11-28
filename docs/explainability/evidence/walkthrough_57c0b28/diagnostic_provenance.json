@@ -1,0 +1,9 @@
+{
+  "source_commit": "57c0b28e6a82600b78bc67f40c6718ef6ebbdf0b",
+  "fitted_models_reused": true,
+  "training_performed": false,
+  "global_shap_sample_seed": 20261128,
+  "global_shap_sample_n_per_epsilon": 256,
+  "interpretation": "approximate test-sample importance, not whole-population importance; separate from HC-error-only summaries",
+  "local_examples": "effect-selected illustrations plus deterministic HC_FP/FN; all auditor records local-only"
+}

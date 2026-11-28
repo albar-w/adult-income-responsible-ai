@@ -1,5 +1,43 @@
 # Exercises 6 and 7
 
+Start with [the VS Code review guide](../docs/explainability/REVIEW_GUIDE.md) and
+the three source-only notebooks in `notebooks/`, in numeric order. They use real
+saved results and generate auditor details locally. The [Age summary](../docs/explainability/evidence/age_57c0b28/TEAM_AGE_SUMMARY.md)
+is ready to share; it includes actual validation results and a WhatsApp draft.
+No official Age definition has been changed or chosen for the team.
+
+The professor's interpretation of “binarize” remains open: a two-category Age
+variable and multi-band one-hot binary columns are distinct alternatives. We do
+not declare the existing methods a confirmed assignment violation. The isolated
+controlled comparison finds no severe binary-Age performance loss in this setup;
+its paired uncertainty does not identify a clear winner.
+
+```sh
+python -m explainability.age_experiment
+python -m explainability.walkthrough_data
+python -m explainability.build_walkthroughs --execute
+```
+
+The first command trains four **exploratory** fixed-setting classifiers on the
+training split and evaluates validation only. It neither evaluates test utility
+nor modifies upstream models. The next commands read existing actual model
+artifacts, add diagnostics and verify notebook copies under ignored `results/`.
+
+The CLI now defaults to bounded language mode. With `--llm`, local Gemma selects
+verified facts and templates render them; this is labeled
+`local_llm_fact_selection`, not unrestricted LLM-authored prose. Without `--llm`
+it is an explicit deterministic template. Use `--llm-mode prose` to reproduce
+the original free-prose method. See [the quality review](../docs/explainability/language_quality_review.md)
+for all methods, fixed/extension/reserved evaluations and automatic/manual
+disagreements. No validator or local serving provides complete correctness or
+formal privacy guarantees.
+
+An isolated source-only reproduction has also passed: no `.git` or cached models,
+full original notebook execution, Age comparison, diagnostics, educational copies,
+and45 tests. It reuses the locked Python environment rather than testing a new
+dependency installation. Both original model metrics and Age metrics matched
+at1e-12; no external network or LLM generation request occurred in that reproduction.
+
 The implementation consumes a **fitted** private classifier. The development
 fixture is isolated in `development.py`; it is not the team's Exercise 4 solution.
 The original `ProjectNotebook.ipynb`, README and requirements remain unchanged.
