@@ -49,6 +49,13 @@ def feature_mapping(encoder):
     return mapping
 
 
+def require_runtime(namespace, names, role):
+    """Fail at the adapter boundary when upstream objects have been renamed."""
+    missing = sorted(set(names)-set(namespace))
+    if missing:
+        raise ValueError(f'{role} extraction contract changed; missing runtime objects: {", ".join(missing)}. Update team_inputs.py with the teammate, verify the fitted pipeline and source commit, and use a new result directory. Do not substitute a development model.')
+
+
 def execute_privacy(output):
     """Execute every original cell in an isolated kernel, exporting all four fits."""
     import nbformat
@@ -62,16 +69,21 @@ def execute_privacy(output):
             cell.outputs, cell.execution_count = [], None
     init = nbformat.v4.new_code_cell("_captured_models = {}\n_captured_searches = {}\n_captured_features = {}")
     notebook.cells.insert(0, init)
+    capture_hooks = 0
     for cell in notebook.cells:
         if cell.cell_type != "code":
             continue
         if "private_model.fit(X.loc[fit_rows], fit_labels)" in cell.source:
+            capture_hooks += 1
             cell.source += "\n_captured_models[epsilon] = private_model\n_captured_searches[epsilon] = private_search\n_captured_features[epsilon] = X.copy()\n"
         if "reports_by_epsilon[budget]" in cell.source and "search.fit" in cell.source:
+            capture_hooks += 1
             tree = ast.parse(cell.source)
             loop = next(node for node in tree.body if isinstance(node, ast.For))
             loop.body.extend(ast.parse("_captured_models[budget] = model\n_captured_searches[budget] = search\n_captured_features[budget] = features.copy()").body)
             cell.source = ast.unparse(ast.fix_missing_locations(tree))
+    if not capture_hooks:
+        raise ValueError('No known Q4 fit-capture hook found. The upstream notebook interface changed; update execute_privacy in team_inputs.py with Jaycie before extracting models.')
     export_path = (output / "privacy_runtime.joblib").resolve()
     notebook.cells.append(nbformat.v4.new_code_cell(
         "import joblib\njoblib.dump({k: globals()[k] for k in ["
@@ -107,10 +119,14 @@ def execute_baseline(output):
     notebook = json.loads(original.read_text())
     namespace = {}
     for i in [0, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 39, 40, 41, 42, 43, 44]:
+        if i >= len(notebook['cells']):
+            raise ValueError('Baseline cell layout changed; update execute_baseline in team_inputs.py with Albar before extraction')
         print(f"Baseline original modelling cell {i}", flush=True)
         code = "".join(notebook["cells"][i]["source"]).replace("n_jobs=-1", "n_jobs=2")
         exec(compile(code, f"ProjectNotebook.ipynb:cell{i}", "exec"), namespace)
         plt.close("all")
+    require_runtime(namespace,['add_age_bin','adult','final_model','encoder','y_test','X_train','X_val','X_test',
+        'fair_model','fair_test_binary','test_summary','fairness_results','best_params','best_bound','bins','grid_search','age_tree'],'Baseline')
     raw_test = namespace["add_age_bin"](namespace["adult"].drop(columns="income").loc[namespace["y_test"].index])
     # No notebook-defined functions serialized: only fitted objects and data.
     result = {k: namespace[k] for k in ["final_model", "encoder", "y_test", "X_train", "X_val", "X_test",

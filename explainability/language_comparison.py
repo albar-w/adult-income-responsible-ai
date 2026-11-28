@@ -109,6 +109,15 @@ def main():
     p.add_argument('--bounded-only-from-records',type=Path,help='Reuse existing A/B requests and regenerate C under the final bounded schema')
     p.add_argument('--add-reserved-four',action='store_true')
     a = p.parse_args(); a.output.mkdir(parents=True, exist_ok=True); a.evidence.mkdir(parents=True, exist_ok=True)
+    if a.prepare_only and (a.summarize_only or a.bounded_only_from_records):
+        p.error('--prepare-only cannot be combined with replay/summarize modes')
+    if not a.prepare_only and not a.summarize_only:
+        try:
+            available = LocalClient(a.endpoint,a.model,timeout=5).models()
+        except Exception as exc:
+            raise RuntimeError('LM Studio is unavailable. Start its loopback server, load the model and check /v1/models; use --prepare-only for structured evidence without generation.') from exc
+        if a.model not in available:
+            raise ValueError('Requested model is not served by LM Studio; set --model to an exact ID from /v1/models. No generations were requested.')
     if a.summarize_only:
         records = json.loads((a.output/"comparison_records.json").read_text())
     elif a.bounded_only_from_records:
@@ -132,7 +141,12 @@ def main():
         cases = prepare_cases(a.team_root)
         write_json(a.output/"cases.json", cases)
         if a.prepare_only:
-            print(f"Prepared {len(cases)} cases without generation"); return
+            if a.add_reserved_four:
+                cases.extend(reserved_cases(a.team_root,cases))
+                write_json(a.output/'cases.json',cases)
+            # Validate structured evidence without presenting template text as LLM output.
+            for case in cases:fact_catalog(case['payload'])
+            print(f"Prepared and validated {len(cases)} structured cases; no LLM generation or human acceptance implied"); return
         records = []
         with ThreadPoolExecutor(max_workers=2) as executor:
             futures = [executor.submit(compare_case, i, c, a.endpoint, a.model) for i,c in enumerate(cases)]
@@ -141,7 +155,9 @@ def main():
                 write_json(a.output/"comparison_records.json", records)
                 print(f"Case{i}: B issues={record['B_original_prose']['issues']}; C issues={record['C_bounded_selection']['issues']}", flush=True)
     pd.DataFrame(summarize(records)).to_csv(a.evidence/"method_comparison.csv", index=False)
-    write_json(a.evidence/"provenance.json", {"source_commit": "57c0b28", "implementation_base": "87dffe6",
+    alignment=a.team_root/'inputs/alignment.json'
+    source_commit=json.loads(alignment.read_text())['team_commit'] if alignment.exists() else 'unverified; source alignment unavailable for this summary'
+    write_json(a.evidence/"provenance.json", {"source_commit": source_commit, "implementation_base": "87dffe6",
         "model": a.model, "endpoint": "loopback only", "temperature": 0, "max_tokens": 1800,
         "original_prompt_sha256": hashlib.sha256(SYSTEM.encode()).hexdigest(),
         "bounded_prompt_sha256": hashlib.sha256(FACT_SYSTEM.encode()).hexdigest(),
