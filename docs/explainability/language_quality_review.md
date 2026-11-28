@@ -55,8 +55,9 @@ are in `method_comparison.csv`; raw-prose counts are in `manual_review_summary.j
 
 ## Failures and automatic/manual disagreement
 
-Every fixed-case input, saved original response, repeated B response, automatic
-result, final review and fallback is inspectable in notebook3. For the previous
+With the restricted historical local records present, every fixed-case input, saved
+original response, repeated B response, automatic result, final review and fallback
+is inspectable in canonical notebook 03. Those full records are not included in Git. For the previous
 12-case review, see `language_review.txt` and archived notes. Do not label every
 rejection a hallucination: one user response correctly converted a signed negative
 attribution to a positive decrease magnitude but violated exact-token policy.
@@ -95,7 +96,8 @@ python -m explainability.cli --bundle results/team_57c0b28/inputs/private_epsilo
   --output results/bounded-demo --llm --llm-mode bounded --model gemma-4-e2b-it
 ```
 
-Open `notebooks/03_Exercise7_Language.ipynb` to inspect all22 cases locally. Sources
+Open `notebooks/03_Exercise7_Language.ipynb` to inspect all 22 cases when the relevant
+local generation/review records are available; see TEAM_HANDOVER.md for fresh runs. Sources
 contain no stored outputs. The complete local comparison and manual review are
 under `results/language_refinement_57c0b28/`; aggregate evidence is under
 `evidence/language_refinement_57c0b28/`. No individual record should be committed.

@@ -13,8 +13,8 @@ Their [disclosure/regeneration policy](../../notebooks/review/README.md) explain
 the limited excerpts and independent human-review procedure. These are an explicit
 publication exception; canonical sources below remain output-free.
 
-Select the project Python environment as the notebook kernel. In this workspace
-it is `../.venv-explain/bin/python`; a teammate can create `.venv` from the lock.
+Select the project Python environment as the notebook kernel; create `.venv` from
+the lockfile as described in TEAM_HANDOVER.md.
 No global kernel registration or personal configuration is required.
 
 1. **`notebooks/01_Project_and_Age.ipynb`** — architecture, actual baseline/fairness
@@ -28,20 +28,20 @@ No global kernel registration or personal configuration is required.
    fact-selection responses. Understand the difference between selected facts
    with deterministic wording and unrestricted LLM-authored prose.
 
-The committed notebooks have empty outputs. Run them locally; the original
-notebooks remain untouched. Executed copies already exist under
-`results/walkthrough_notebooks/` and contain auditor-only material. Do not add
-executed copies or raw case records to Git.
+The canonical notebooks have empty outputs; the separate review editions retain
+publication-reviewed outputs. Run them locally; the original
+notebooks remain untouched. Full-detail execution writes copies under
+`results/walkthrough_notebooks/`; those copies contain auditor-only material. Do not
+commit full-detail execution copies or raw case records.
 
 Then inspect these files:
 
-- `evidence/age_57c0b28/TEAM_AGE_SUMMARY.md`: ready-to-share numerical summary and
-  WhatsApp draft. `AGE_METHOD_AUDIT.md` gives exact original code references.
+- `evidence/age_57c0b28/TEAM_AGE_SUMMARY.md`: validation results and methodological limitations. `AGE_METHOD_AUDIT.md` gives exact original code references.
 - `report_draft.txt`: current Q6/Q7 report plus the separate exploratory Age and
   language-refinement sections. Prior reports are preserved under `reports/`.
 - `language_quality_review.md`: before/after rates, taxonomy, validator misses,
   false positives and readability limits.
-- `integration.txt`: minimal requests to Albar, Jaycie and Umer; rerun matrix.
+- `integration.txt`: upstream integration contracts; rerun matrix.
 - `PR_DESCRIPTION.md`: description of [draft PR #2](https://github.com/albar-w/adult-income-responsible-ai/pull/2).
 
 ## Code reading order
@@ -57,18 +57,20 @@ without training. `build_walkthroughs.py` creates/executes educational copies.
 ## Committed versus local evidence
 
 Committed: Python code/tests, dependency files, source-only notebooks, report and
-review notes, aggregate counts/metrics/support, bootstrap results, privacy-channel
+review notes, separate executed review projections, aggregate counts/metrics/support, bootstrap results, privacy-channel
 probabilities, global/error-group SHAP means, aggregate figures and provenance.
 
 Local only: Adult download; fitted model/runtime joblib files; row IDs; per-row
 predictions, true/noisy sensitive values, interventions and attributions; local
-waterfalls; raw LLM payloads/responses, detailed manual casebooks; executed notebooks;
+waterfalls; raw LLM payloads/responses, detailed manual casebooks; full-detail executed notebooks;
 temporary source-only export and logs. These stay under ignored `results/` or a
 temporary directory. The original teammate notebooks retain their existing outputs.
 
 ## Reproduction
 
-From repository root, using Python3.12:
+Use TEAM_HANDOVER.md for the current safe, versioned replay procedure. The historical
+workflow below uses default output paths; it should run only in an isolated checkout
+to avoid replacing frozen evidence. From repository root, using Python 3.12:
 
 ```sh
 python3.12 -m venv .venv
@@ -89,11 +91,11 @@ verified against Git blobs. Both workflows record notebook/data checksums.
 
 `python -m explainability.source_only_check` already verified an isolated source
 tree without `.git` or cached results: full actual notebook fits, all four Age
-options, analysis/diagnostics, notebook execution and45 passing tests. Metrics
-matched at1e-12. It reused the locked Python installation; it was not a fresh
+options, analysis/diagnostics, notebook execution and 45 passing tests. Metrics
+matched at 1e-12. It reused the locked Python installation; it was not a fresh
 package-install test and made no external network or LLM generation request. See its aggregate JSON.
 
-Local LLM reproduction requires LM Studio and the already downloaded model:
+Local LLM reproduction requires LM Studio with the model downloaded and loaded:
 
 ```sh
 python -m explainability.language_comparison
@@ -105,18 +107,17 @@ development sequence used the archived pilot records followed by the final
 required-field schema and four reserved cases; the saved raw records provide the
 exact historical comparison without pretending a fresh run is identical.
 
-Do not rerun or refit official models merely to read these notebooks. Existing
-local artifacts are already available. After an approved Age change, use new
-versioned paths and the integration rerun checklist instead of overwriting57c0b28.
+Do not rerun or refit official models merely to read these notebooks. The committed review editions can be read without local artifacts. After an approved Age change, use new
+versioned paths and the integration rerun checklist instead of overwriting 57c0b28.
 
 ## Focused pre-push review
 
 Read `pre_push_review.txt` for the assignment coverage matrix, exact Q3 discrepancy,
 publication-history scope and current blockers. The three clean-kernel walkthroughs
-were checked for actual outputs, including seven restoration cases and all22 language
+were checked for actual outputs, including seven restoration cases and all 22 language
 records. Missing optional individual evidence now produces explicit messages.
 
-To recreate the full22-case language comparison in a fresh checkout, first build the
+To generate a new full 22-case language comparison in a fresh checkout, first build the
 real bundles and analysis as above. With local Gemma available, use separate output
 paths to preserve any previous evidence:
 
@@ -134,4 +135,4 @@ examples. It does not recreate historical pilot failures or promise byte-identic
 model text. Compare saved generations and repeat semantic review; independent human
 review remains pending. A first `pytest` before creating local model/case artifacts
 will explicitly skip the two artifact-replay tests; run it again afterward for full
-coverage. All49 tests pass with the existing local evidence in the reviewed environment.
+coverage. All 49 tests pass with the existing local evidence in the reviewed environment.

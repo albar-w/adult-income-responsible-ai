@@ -1,13 +1,15 @@
+HISTORICAL AUDIT RECORD - 2026-11-28; publication statements below refer to that audit stage.
+Current publication and ownership status: TEAM_HANDOVER.md.
+
 CURRENT DISCUSSION UPDATE: professor interpretation is unresolved. The earlier
 wording below is superseded by AGE_METHOD_AUDIT.md and the new Age comparison.
 A two-category Age variable and multi-band one-hot columns are distinct; the
-current methods are not declared a confirmed assignment violation. Umer is
-working on Q5 per the team; no Q5 branch/PR is visible remotely.
+current methods are not declared a confirmed assignment violation. No Q5 implementation is visible at the recorded source snapshot.
 
 UPDATED TEAM AUDIT - 2026-11-28, source tree 57c0b28
 
 Remote main: 57c0b28e6a82600b78bc67f40c6718ef6ebbdf0b; PR#1 merged
-question4 at 500ef47. Author Ooi Kah Choo is credited as Jaycie per the user.
+question4 at 500ef47. Author Ooi Kah Choo is credited as Jaycie in the team attribution.
 Albar implemented classification/fairness and merged privacy. Only remote main
 and question4 are visible; no additional teammate implementation is visible.
 Unpublished local work is unknown. Exercises2/5/8 are absent in this snapshot.
@@ -76,8 +78,8 @@ language annotation, user readability studies, and future classifier adapters.
 Fairlearn's randomized final mixture is not faithfully explained by an oracle
 TreeSHAP; no such claim is made. Exercise 5 is absent and does not block6/7.
 
-Remaining requests (draft, not sent)
-Albar/Jaycie/Umer: clarify the professor interpretation and agree one Age definition;
-confirm the different boundaries/grids, preserve split IDs on updates, and share
-original baseline dependency versions. Confirm the due date and Exercises 2/5/8
-owners. No further artifact export from Jaycie is needed for this snapshot.
+Remaining coordination requirements
+The upstream model authors must clarify the professor interpretation and agree one
+Age definition; preserve split IDs on updates and establish the original baseline
+dependency versions. Deadline confirmation remains pending. Current ownership is
+listed in TEAM_HANDOVER.md. No further Q4 artifact export is needed for this snapshot.

@@ -5,6 +5,12 @@ until team review). The scientific source is **57c0b28e6a82600b78bc67f40c6718ef6
 No official Age definition is selected by this contribution. The handover check is
 recorded in [independent_reproduction_check.md](independent_reproduction_check.md).
 
+## Team responsibilities
+
+Allocation confirmed November 28: Q1 Albar; Q2 Sofía; Q3 Albar; Q4 Jaycie;
+Q5 Gustavo; Q6 Yiqing; Q7 Yiqing; Q8 Umer. Frozen notebook/source attribution
+elsewhere describes the implementation observed at the recorded commit.
+
 ## What is implemented
 
 Q6 uses the actual Q4 fitted classifiers for epsilon 1/2/3/5, aligned with Q1 on
@@ -158,7 +164,7 @@ separate counts with denominators. Do not relabel coding-assistant review as hum
 ## After an approved upstream Age/model change
 
 1. Agree the source commit, Age edges, inclusivity/labels, train-fold fitting policy,
-   stable split IDs, sensitive columns and joint RR domain with Albar/Jaycie/Umer.
+   stable split IDs, sensitive columns and joint RR domain with the upstream model authors.
    They refit their official classifiers, noise and affected fairness/sustainability
    results. Do not edit their implementations independently.
 2. Use a separate checkout at the agreed source and port this contribution there.

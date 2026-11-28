@@ -1,3 +1,6 @@
+HISTORICAL DEVELOPMENT FIXTURE - 8d52a66; not final team-model evidence.
+Subsequent Q4 integration and current workflow are documented in TEAM_HANDOVER.md.
+
 DRAFT REPORT SECTIONS - EXERCISES 6 AND 7
 2026-11-28. Development evidence only; replace with team private-model results.
 
@@ -163,7 +166,6 @@ Replace every development result above and regenerate figures. Review all prose
 for numerical association, restoration direction, unsupported claims and audience.
 Have a teammate review the new tests and language evaluation. Confirm the actual
 deadline and report format; the supplied PDF's 2025 date is stale or inconsistent.
-Publication and PR creation remain subject to the user's approval.
 
 Primary method references
 SHAP TreeExplainer: https://shap.readthedocs.io/en/stable/generated/shap.TreeExplainer.html

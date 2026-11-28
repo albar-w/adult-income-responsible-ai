@@ -49,8 +49,8 @@ must fail rather than invent a substitute. Run team_experiments, local language
 evaluation and semantic review. If Age changes, rerun Q1/Q3/Q4 first; do not pair
 new private inputs with stale baseline objects. See explainability/README.md.
 
-The earlier message is preserved in reports/integration_87dffe6.txt. The
-current numerical WhatsApp draft is in evidence/age_57c0b28/TEAM_AGE_SUMMARY.md.
+The earlier integration contract is preserved in reports/integration_87dffe6.txt.
+The numerical Age summary is in evidence/age_57c0b28/TEAM_AGE_SUMMARY.md.
 
 LATEST AGE COORDINATION UPDATE - supersedes earlier binary-only wording
 
@@ -61,7 +61,7 @@ AGE_METHOD_AUDIT.md and evidence/age_57c0b28/TEAM_AGE_SUMMARY.md. No official mo
 changed. Binary options do not show severe degradation in the controlled setup;
 paired intervals overlap zero. A common definition still needs team agreement.
 
-Minimal information for Umer (draft only, not sent)
+Q5 integration requirements
 - Q1/Q3 currently use learned cuts20.5/23.5/26.5/28.5/30.5/35.5/61.5; Q4 uses
   fixed25/30/35/40/50/60/70. Do not silently compare native fairness ranges as
   equivalent, or select one solely because it appears in one notebook.
@@ -84,7 +84,7 @@ Rerun matrix after an approved Age change
 3. Update true audit/protected groups and refit Q3 fairness mitigation.
 4. Rebuild the joint privacy domain, regenerate private data, recompute count
    estimates/errors and refit Q4 classifiers. Keep split IDs fixed.
-5. Umer reruns Q5 using the same true audit definition for comparison.
+5. Rerun Q5 using the same true audit definition for comparison.
 6. Repeat affected sustainability measurements for changed training/inference
    pipelines and functional boundaries; do not transfer old measurements to a
    different feature dimension/model without justification.
@@ -92,5 +92,5 @@ Rerun matrix after an approved Age change
    regenerate explanation payloads and repeat Q7 validation/semantic review.
 
 If the team keeps the current representations while awaiting clarification, the
-current Q6/Q7 results stay versioned and explicitly model-specific. No Q5 work is
-implemented on Umer's behalf, and its absence does not block this contribution.
+current Q6/Q7 results stay versioned and explicitly model-specific. Q5 integration
+remains pending and does not affect the current Q4-based Q6/Q7 analysis.

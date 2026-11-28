@@ -33,8 +33,4 @@ If multi-band one-hot is accepted: B is simple and already used in Q4; A is adap
 A and B preserve more age detail but create16 Age×Sex groups, including smaller support. Binary options have4 joint groups and are simpler but lose within-bin detail. Native-group fairness scores change meaning with the grouping; compare the common true audit grouping separately.
 At fixed epsilon, a4-category rather than16-category randomized-response domain changes true-pair retention and count-estimation conditioning, not the formal epsilon-LDP level. That alone does not guarantee better prediction utility.
 
-Albar/Jaycie/Umer need a shared edge list, boundary inclusivity, labels, fixed split IDs and metadata for the noise mechanism. A change requires refitting classifiers, regenerating privatized responses, updating fairness groups, repeating affected sustainability measurements, and rerunning6/7. Umer's Q5 is not reimplemented here.
-
-## WhatsApp draft
-
-Quick validation-only Age check: same rows/tree/settings, no tuning or test selection. Learned8 bands: acc 0.8514, F1 0.6507; fixed8: 0.8501/0.6530; learned binary (cut [28.5]): 0.8543/0.6616; binary35: 0.8509/0.6620. These results test the 'binary is horrible' concern for this fixed setup, not every model. We still need the professor's interpretation and one agreed definition for Q1/3/4/5. No official model changed. I saved support counts, paired uncertainty and privacy-domain probabilities too.
+The upstream model authors need a shared edge list, boundary inclusivity, labels, fixed split IDs and metadata for the noise mechanism. A change requires refitting classifiers, regenerating privatized responses, updating fairness groups, repeating affected sustainability measurements, and rerunning Q6/Q7. The Q5 implementation is outside this contribution.

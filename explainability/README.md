@@ -16,7 +16,7 @@ demonstration. Independent human review and final team decisions remain pending.
 Start with [the VS Code review guide](../docs/explainability/REVIEW_GUIDE.md) and
 the three source-only notebooks in `notebooks/`, in numeric order. They use real
 saved results and generate auditor details locally. The [Age summary](../docs/explainability/evidence/age_57c0b28/TEAM_AGE_SUMMARY.md)
-is ready to share; it includes actual validation results and a WhatsApp draft.
+contains validation results and methodological limitations.
 No official Age definition has been changed or chosen for the team.
 
 The professor's interpretation of “binarize” remains open: a two-category Age
@@ -45,15 +45,17 @@ for all methods, fixed/extension/reserved evaluations and automatic/manual
 disagreements. No validator or local serving provides complete correctness or
 formal privacy guarantees.
 
-An isolated source-only reproduction has also passed: no `.git` or cached models,
+The historical source-only reproduction passed: no `.git` or cached models,
 full original notebook execution, Age comparison, diagnostics, educational copies,
-and45 tests. It reuses the locked Python environment rather than testing a new
-dependency installation. Both original model metrics and Age metrics matched
-at1e-12; no external network or LLM generation request occurred in that reproduction.
+and 45 tests. It reused the locked Python environment rather than testing a new
+dependency installation. The later fresh-install check is recorded in
+[the handover](../docs/explainability/TEAM_HANDOVER.md). Ordinary-baseline/private and Age metrics matched
+at 1e-12; no external network or LLM generation request occurred in that reproduction.
 
 The implementation consumes a **fitted** private classifier. The development
 fixture is isolated in `development.py`; it is not the team's Exercise 4 solution.
-The original `ProjectNotebook.ipynb`, README and requirements remain unchanged.
+The official `ProjectNotebook.ipynb` and `Question04_Privacy.ipynb` remain unchanged;
+the repository README documents the contribution.
 
 ## Real-team workflow (current)
 
@@ -63,10 +65,10 @@ actual final baseline. Results are **provisional real-team results**: the existi
 notebooks use different eight-group Age encodings, rather than binary Age.
 The old development evidence is retained separately and is not a substitute.
 
-From the repository root, activate the existing project environment and run:
+From the repository root, activate the environment created from the lockfile.
+Use the handover for versioned replay paths; the original default-path workflow is:
 
 ```sh
-source ../.venv-explain/bin/activate
 python -m explainability.team_inputs
 python -m explainability.team_experiments
 python -m pytest -q
@@ -141,11 +143,10 @@ needs confirmation.
 
 ## Earlier development-only workflow
 
-Use Python 3.12 (the tested version is 3.12.14). The local environment already
-exists one directory above this repository:
+Use Python 3.12 (the tested version is 3.12.14). Create and activate a Python 3.12 environment using TEAM_HANDOVER.md before
+running the development-only commands:
 
 ```sh
-source ../.venv-explain/bin/activate
 python -m pytest -q
 python -m explainability.cli --demo-data ../adult.data
 ```
@@ -180,7 +181,7 @@ python -m explainability.reproduce
 Reproduction executes all original modelling cells, including the full 448
 configuration / five-fold grid, six fairness candidates, and final refits. It
 omits display-only cells and caps grid workers at two. It needs `adult.data` at
-the repository root (the local ignored symlink points to the existing download).
+the repository root (download instructions are in TEAM_HANDOVER.md).
 No teammate notebook is rewritten. See `docs/explainability/audit.txt` for caveats.
 
 ## Connect the real private classifier
@@ -203,7 +204,7 @@ bundle = {
         "epsilon_total": 1.0,
         "mechanism": "fill in actual mechanism and budget allocation",
         "seed": 42,
-        "age_definition": "fill in agreed binary Age rule",
+        "age_definition": "fill in agreed Age definition and boundary policy",
         "dataset_sha256": "fill in source checksum",
         "split_policy": "fill in persisted split IDs and seed",
     },
@@ -231,7 +232,7 @@ an explicit explainer adapter, not a silent change of attribution method/scale.
 
 ## Local LLM interface
 
-The audited installation has `gemma-4-e2b-it` downloaded (Q4_K_M, about 4.41 GB).
+The historical run used `gemma-4-e2b-it` (Q4_K_M, about 4.41 GB).
 Start LM Studio, load that model, and enable its local server. Verify the current
 endpoint/model list rather than assuming those settings remain valid:
 

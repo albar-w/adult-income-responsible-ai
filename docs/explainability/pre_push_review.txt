@@ -1,5 +1,8 @@
+HISTORICAL PRE-PUBLICATION REVIEW - e6727e4. Publication statements refer to that stage;
+current publication/ownership/reproduction status is in TEAM_HANDOVER.md.
+
 FOCUSED PRE-PUSH REVIEW - branch yuki/explainability-llm
-Reviewed starting point e6727e4; upstream source57c0b28; 2026-11-28.
+Reviewed starting point e6727e4; upstream source 57c0b28; 2026-11-28.
 No push, PR creation, merge, upstream notebook change, model retraining or new
 LLM generation was performed during this review.
 
@@ -7,13 +10,13 @@ Verdicts: PASS = implementation/check succeeds for this source snapshot;
 PROVISIONAL = useful versioned evidence with an unresolved methodological/review
 condition; BLOCKED = requires external decision/action before the specified next step.
 Overall: PASS for preparing a team DRAFT PR; PROVISIONAL for final submission.
-Publication itself remains BLOCKED on the user's explicit approval.
+This review preceded publication; current draft PR status is recorded in TEAM_HANDOVER.md.
 
 ASSIGNMENT COVERAGE - original ../Project.pdf, page2, reread in full
 
 ID | Assignment wording | Implementation/evidence | Verdict / remaining gap
-6a | "Study the explainability of the private classifier." | Actual Q4 fits at epsilon1/2/3/5 captured by team_inputs; analysis.tree_shap; metadata/checksums; selected-error and fixed-sample aggregate SHAP | PASS for current source
-6b | "Identify instances where the model is wrong but highly confident, and explain them." | select_errors requires wrong label and predicted-class confidence>=.90; FP/FN and .80/.95/.99 sensitivity; declared case selection; seven local cases and waterfalls in notebook2 | PASS; confidence is uncalibrated, cases illustrate aggregates
+6a | "Study the explainability of the private classifier." | Actual Q4 fits at epsilon 1/2/3/5 captured by team_inputs; analysis.tree_shap; metadata/checksums; selected-error and fixed-sample aggregate SHAP | PASS for current source
+6b | "Identify instances where the model is wrong but highly confident, and explain them." | select_errors requires wrong label and predicted-class confidence>=.90; FP/FN and .80/.95/.99 sensitivity; declared case selection; seven local cases and waterfalls in notebook 02 | PASS; confidence is uncalibrated, cases illustrate aggregates
 6c | "Assume you have access to the real sensitive values of Age and Sex." | Source-row matched original/noisy model-domain Age/Sex, labels and unique IDs; check_alignment; real values local-only | PASS; Age is restored in the fitted model's input domain, not raw years into a band feature
 6d | "Investigate whether the noisy values for these attributes are responsible for the model being confident and wrong." | Four fixed-model input conditions, perturbation flags, probability/wrong-class changes, corrections/new errors and baseline overlap | PASS as model sensitivity investigation; PROVISIONAL for causal or training-time attribution, which is not established
 7a | "Select an explainability method and create a natural language interface to it." | Grouped probability-scale TreeSHAP; language.py free-prose Gemma, explicit fallback, grounded_language.py bounded selection; baseline/private demonstrations | PASS functional interface; free prose retained
@@ -34,7 +37,7 @@ WALKTHROUGHS - PASS
 Three separate clean project Python3.12 kernels executed every code cell:
 01:6/6 cells,8 tables,1 image.
 02:7/7 cells,22 tables,12 images,all7 restoration/case headings.
-03:4/4 cells,1 aggregate table,67 JSON displays,all22 language case headings,
+03:4/4 cells,1 aggregate table,67 JSON displays,all 22 language case headings,
 including12 historical records and4 reserved cases. No cell errors.
 Optional missing/empty raw evidence now produces explicit messages and rerun
 instructions. Missing local waterfalls are reported. Unreviewed-record fallback
@@ -107,9 +110,9 @@ changes retention/inversion conditioning, not the stated epsilon guarantee; grou
 and utility remain distinct. Core sensitivity uses model-domain values and one-to-one IDs.
 
 All four cached private models replay HC errors130/122/119/121 and corrections0/1/0/1.
-At epsilon3:119/6513 test rows and119/934 errors; FP17/FN102; baseline errors shared
-118/119; high-confidence in both59/119; both-restoration corrects0/119. Across all934
-errors it corrects62 and creates57 among5579 previously correct predictions; net5.
+At epsilon 3:119/6513 test rows and119/934 errors; FP17/FN102; baseline errors shared
+118/119; high-confidence in both59/119; both-restoration corrects 0/119. Across all934
+errors it corrects 62 and creates 57 among 5579 previously correct predictions; net5.
 The mean noisy-minus-restored wrong-class probability is.031311699466908254 on the
 119 HC errors, i.e.3.1311699467 percentage points. It is not a relative percent change.
 
@@ -145,7 +148,7 @@ claim or user disclosure is a guarantee of complete factuality/privacy.
 
 UPSTREAM / PUBLICATION SAFETY - PASS FOR OWN CONTRIBUTION
 Latest remote main57c0b28; branches main/question4; only PR#1, already merged.
-No Umer Q5/sustainability update is visible; private/unpushed work remains unknown.
+No Q5 or sustainability update is visible; private/unpushed work remains unknown.
 Full proposed tree diff and all own commits8d52a66,48f738b(merge),87dffe6,e6727e4
 were inspected. Initial own-history scan:119 new blobs,110 text,9 PNG aggregates;
 no credential patterns, model/raw-data binaries, individual payload JSON or executed
@@ -176,16 +179,9 @@ EXPLICIT FINALIZATION BLOCKERS
 - Professor interpretation of binarize Age: unresolved.
 - Shared Age definition across upstream workstreams: not yet chosen.
 - Exact Q3 fair-model reproduction: unresolved; coordinate with Albar.
-- Q5 integration: pending Umer, not required for current private-classifier Q6/Q7.
+- Q5 integration: pending, not required for current private-classifier Q6/Q7.
 - If Age changes: coordinate upstream refits/private releases/fairness groups and
   affected sustainability measurements, then renew Q6/Q7 results and language review.
 - Independent human scientific/readability review and actual deadline confirmation.
 These block FINAL harmonized conclusions/submission, not a transparently provisional
-team draft PR. Publication remains subject to the user's approval.
-
-DRAFT PR PROPOSAL (NOT EXECUTED)
-Title: Add Exercises 6/7 private-model explanations and local LLM interface
-Description: docs/explainability/PR_DESCRIPTION.md
-After explicit approval only, push precisely this branch:
-git push --set-upstream origin refs/heads/yuki/explainability-llm:refs/heads/yuki/explainability-llm
-No upstream/main branch is targeted. No push or PR command has been executed.
+team draft PR. Final scientific approval remains pending.

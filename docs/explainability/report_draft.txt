@@ -214,7 +214,8 @@ information. No individual case records or model binaries are committed.
 
 Conclusions and remaining decisions
 
-The actual team models support complete reproducible Exercises 6/7 experiments.
+The actual team models support reproducible Q6 analysis and structured Q7 evidence.
+Exact historical language transcripts remain local; new generations require new review.
 Most highly confident private errors already exist in Q1, while noisy inputs
 change confidence on a smaller subset. Restoration seldom corrects HC errors;
 across all errors it can both help and hurt. These conclusions are provisional
@@ -223,10 +224,14 @@ representation changes, rerun Q1/Q3/Q4 and this analysis; the current results
 remain valid descriptions of the versioned models, not a team-wide decision.
 Baseline CV preprocessing leakage and stored-versus-rerun fairness discrepancies
 remain important non-blocking caveats, detailed in team_audit.txt. Confirm the
-actual submission date, obtain an independent report/language review, and review
-the local contribution before authorizing a push. No PR or remote write occurred.
+actual submission date and obtain an independent report/language review.
+Publication status is recorded in TEAM_HANDOVER.md; this numerical section records
+the earlier source-versioned evaluation.
 
 Validation and artifact index
+
+HISTORICAL VALIDATION SECTION: the test counts and file-status observations below
+refer to the original 87dffe6 evaluation; current status is in TEAM_HANDOVER.md.
 
 All 36 focused tests pass, including real-team artifact replay, exact alignment,
 feature restoration, sparse category mapping, class/probability handling, SHAP
@@ -294,7 +299,7 @@ If multiple one-hot bands are accepted, B is practical and reproducible while A 
 adaptive with supervised-fitting requirements. Team/professor decisions remain open.
 A change requires coordinated Q1/Q3/Q4/Q5 refits, regenerated private responses,
 updated true audit groups, repeated affected sustainability measurements, and new
-versioned Q6/Q7 results. Umer's Q5 is not implemented on his behalf.
+versioned Q6/Q7 results. The Q5 implementation is outside this contribution.
 
 Exercise 6 refinements reuse frozen models without training. Brier diagnostics for
 epsilon 1/2/3/5 are .101142/.099984/.099763/.100560; reliability curves are diagnostics,

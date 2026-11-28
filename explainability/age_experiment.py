@@ -185,11 +185,9 @@ def write_team_summary(table, output):
         "If multi-band one-hot is accepted: B is simple and already used in Q4; A is adaptive but has fold-fitting/provenance requirements. Use the same definition in all classifiers/protected-group evaluations, not a performance-only automatic winner.",
         "A and B preserve more age detail but create16 Age×Sex groups, including smaller support. Binary options have4 joint groups and are simpler but lose within-bin detail. Native-group fairness scores change meaning with the grouping; compare the common true audit grouping separately.",
         "At fixed epsilon, a4-category rather than16-category randomized-response domain changes true-pair retention and count-estimation conditioning, not the formal epsilon-LDP level. That alone does not guarantee better prediction utility.", "",
-        "Albar/Jaycie/Umer need a shared edge list, boundary inclusivity, labels, fixed split IDs and metadata for the noise mechanism. A change requires refitting classifiers, regenerating privatized responses, updating fairness groups, repeating affected sustainability measurements, and rerunning6/7. Umer's Q5 is not reimplemented here.", "",
-        "## WhatsApp draft", ""]
-    c, d = table.iloc[2], table.iloc[3]
-    lines.append(f"Quick validation-only Age check: same rows/tree/settings, no tuning or test selection. Learned8 bands: acc {a.accuracy:.4f}, F1 {a.positive_f1:.4f}; fixed8: {table.iloc[1].accuracy:.4f}/{table.iloc[1].positive_f1:.4f}; learned binary (cut {c.inner_boundaries}): {c.accuracy:.4f}/{c.positive_f1:.4f}; binary35: {d.accuracy:.4f}/{d.positive_f1:.4f}. These results test the 'binary is horrible' concern for this fixed setup, not every model. We still need the professor's interpretation and one agreed definition for Q1/3/4/5. No official model changed. I saved support counts, paired uncertainty and privacy-domain probabilities too.")
-    (output/"TEAM_AGE_SUMMARY.md").write_text("\n".join(lines)+"\n")
+        "The upstream model authors need a shared edge list, boundary inclusivity, labels, fixed split IDs and metadata for the noise mechanism. A change requires refitting classifiers, regenerating privatized responses, updating fairness groups, repeating affected sustainability measurements, and rerunning Q6/Q7. The Q5 implementation is outside this contribution.", "",
+    ]
+    (output/"TEAM_AGE_SUMMARY.md").write_text("\n".join(lines).rstrip()+"\n")
 
 
 def make_figure(table, output):

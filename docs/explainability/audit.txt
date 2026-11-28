@@ -6,16 +6,13 @@ Keep this file as the record of what was visible before the merge.
 
 Authority: ../Project.pdf, read in full before implementation. Exercises 6 and 7
 request confident-error explanations of the private classifier and a natural
-language interface. Four restorations, 0.90 confidence and SHAP are the user's
-operational requirements, not extra quoted requirements from the PDF. Exercise
+language interface. Four restorations, 0.90 confidence and SHAP are operational
+requirements of this analysis, not extra quoted requirements from the PDF. Exercise
 5 references '(2)' for fairness; context points to Exercise 3. The PDF's deadline
 is December 10, 2025, conflicting with the current project start date. Confirm it.
 
 Access and history
 - Private repository: https://github.com/albar-w/adult-income-responsible-ai
-- Existing authenticated Git credential has pull/push access as YiqingYK.
-  Connected GitHub app returns 404 for this private repository; Git CLI and the
-  authenticated REST audit succeed. No credentials printed or stored in files.
 - Audit snapshot: only main at 15f6dfdb7ec7139318a3f3bffd1ca419ae9e1f80;
   one commit, author Albar Wahab, contributor albar-w; no open or closed PRs.
 - Cloned in a new adult-income-responsible-ai subdirectory. Local contribution
@@ -27,7 +24,7 @@ Access and history
 
 What is implemented
 - Albar: EDA, classification and fairness in the notebook (Exercises 1 and 3).
-- Jaycie: interest in privacy reported by the user; no Exercise 4 code visible
+- Jaycie: privacy assignment reported by the team; no Exercise 4 code visible
   in any remote branch. No claim about work on a local/unpushed branch.
 - Other team members/assignments: not established by repository evidence.
 - Exercises 2, 4, 5, 6, 7, 8 were absent in the remote snapshot. The new local

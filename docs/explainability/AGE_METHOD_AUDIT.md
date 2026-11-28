@@ -19,7 +19,7 @@ assignment violation. A consistent representation is still needed across models.
 | Joint privacy domain | Cell7, line426 | Cartesian product of Age bands and Female/Male;16 joint categories |
 | Response channel | Cells8–9, function starts line543 | True pair probability exp(epsilon)/(exp(epsilon)+15), each alternative1/(exp(epsilon)+15); total epsilon for the pair |
 | Private feature schema | Cell10 | Replaces Age-band/Sex with reported pair and drops raw years; other features/labels unchanged |
-| CV / final fit | Cells21–27, `make_tree_search` at line1568 | OHE inside pipeline/CV; entropy tree; final train+validation refit; epsilon3 plus models1/2/5 |
+| CV / final fit | Cells21–27, `make_tree_search` at line1568 | OHE inside pipeline/CV; entropy tree; final train+validation refit; epsilon 3 plus models1/2/5 |
 
 Cell numbers above are zero-based notebook cell indices, including Markdown cells.
 JSON line references refer to the unchanged source tree, not an executed copy.
@@ -44,9 +44,9 @@ Jaycie's fixed eight bands × Sex on the same validation people (minimum cell42)
 It does not treat smaller native binary-group disparity as an equivalent fairness
 improvement. Model feature encoding and audit-group definition are separate choices.
 
-For joint randomized response, binary Age gives4 categories rather than16.
-At epsilon3, true-pair retention is0.870049 rather than0.572473; the count-inversion
-denominator p−q is0.826731 rather than0.543972. Both mechanisms retain the same
+For joint randomized response, binary Age gives 4 categories rather than 16.
+At epsilon 3, true-pair retention is 0.870049 rather than 0.572473; the count-inversion
+denominator p−q is 0.826731 rather than 0.543972. Both mechanisms retain the same
 stated epsilon-LDP likelihood-ratio bound on their chosen domain. Count variance
 also depends on group proportions and population size; prediction utility depends
 on the fitted model. A smaller domain does not automatically strengthen formal

@@ -94,6 +94,6 @@ release. Regeneration uses existing frozen evidence without training or new LLM 
 necessary. Q3 fairness reproduction is unresolved (intersection DPD .109416 versus
 stored .093954); no specific dependency/solver cause is proven. It does not enter
 these private/baseline Q6/Q7 conclusions. Coordinate with Albar for exact Q3
-reproduction, and with Umer for pending Q5 integration. Professor interpretation,
+reproduction, and with the Q5 model author for pending integration. Professor interpretation,
 a common Age decision and any resulting upstream refits/renewed Q6/Q7 evaluation
 remain finalization blockers; this version is ready only for a transparent draft review.

@@ -220,10 +220,12 @@ for commit 57c0b28 and the current Age encodings. Binary Age agreement is necess
 before claiming full assignment compliance; then rerun Q1/Q3/Q4 and this analysis.
 Baseline CV preprocessing leakage and stored-versus-rerun fairness discrepancies
 remain important non-blocking caveats, detailed in team_audit.txt. Confirm the
-actual submission date, obtain an independent report/language review, and review
-the local contribution before authorizing a push. No PR or remote write occurred.
+actual submission date and obtain an independent report/language review.
 
 Validation and artifact index
+
+HISTORICAL VALIDATION SECTION: the test counts and file-status observations below
+refer to the original 87dffe6 evaluation; current status is in ../TEAM_HANDOVER.md.
 
 All 36 focused tests pass, including real-team artifact replay, exact alignment,
 feature restoration, sparse category mapping, class/probability handling, SHAP

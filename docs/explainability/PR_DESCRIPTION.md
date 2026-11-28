@@ -56,7 +56,7 @@ This is a **draft for team review**, with these explicit finalization blockers:
 - Professor interpretation of `binarize Age` and agreement on one shared definition.
 - Unresolved Q3 reproduction: intersection DPD is `0.109416` locally versus
   `0.093954` stored; specific cause unproven. It does not drive current Q6/Q7 counts.
-- Q5 integration pending Umer; not required for the current private-classifier analysis.
+- Q5 integration pending; not required for the current private-classifier analysis.
 - Coordinated upstream refits/private data and renewed Q6/Q7 evaluation if Age changes.
 - Independent human scientific/readability review and actual deadline confirmation.
 

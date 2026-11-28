@@ -1,3 +1,5 @@
+HISTORICAL INTEGRATION RECORD - 87dffe6; current workflow: ../TEAM_HANDOVER.md
+
 ACTUAL TEAM INTEGRATION - 57c0b28 - 2026-11-28
 
 The former request for Jaycie's exported artifacts is resolved. No architecture
@@ -49,13 +51,7 @@ must fail rather than invent a substitute. Run team_experiments, local language
 evaluation and semantic review. If Age changes, rerun Q1/Q3/Q4 first; do not pair
 new private inputs with stale baseline objects. See explainability/README.md.
 
-Short message to send (draft only):
-Jaycie and Albar - I integrated the actual Q4 models at epsilon 1/2/3/5; split IDs
-and labels match Q1 exactly, so no extra export is needed. At epsilon 3,118/119
-high-confidence private errors were already Q1 errors. Restoring Age-band/Sex
-corrects 0/119, although confidence changes. Across all 934 errors it corrects 62
-and creates 57 new errors elsewhere. Results are versioned to 57c0b28. Please agree
-binary Age or obtain approval for groups: Q1/Q4 currently use different groups.
-Any change needs a synchronized rerun. Please share original baseline package
-versions for the fairness discrepancy, confirm the deadline and Exercises 2/5/8
-owners, and review the report. Nothing has been pushed or submitted as a PR.
+Historical coordination requirements
+The fitted Q4 and Q1 objects align without an additional manual export. Shared Age
+agreement, synchronized reruns after changes, original baseline dependency versions,
+independent review and deadline confirmation remain integration requirements.
