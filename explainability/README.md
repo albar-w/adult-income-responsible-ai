@@ -1,5 +1,12 @@
 # Exercises 6 and 7
 
+**Read results online:** [01 Project/Age](../notebooks/review/01_Project_and_Age_executed.ipynb),
+[02 Exercise6/SHAP](../notebooks/review/02_Exercise6_Results_executed.ipynb),
+[03 Exercise7/language](../notebooks/review/03_Exercise7_Language_executed.ipynb).
+These executed review projections retain aggregate outputs and selected limited
+excerpts, with explicit redactions. See the [disclosure and regeneration policy](../notebooks/review/README.md).
+The canonical walkthroughs remain output-free for reproduction and local auditing.
+
 The focused [pre-push review](../docs/explainability/pre_push_review.txt) records
 assignment coverage, clean-kernel walkthrough checks, scientific-claim replay,
 unresolved Q3 reproduction and the exact scope of publication safety. Free-prose

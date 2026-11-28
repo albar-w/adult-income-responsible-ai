@@ -2,9 +2,27 @@
 
 This project studies an end-to-end machine-learning pipeline using the UCI Adult dataset. The objective is to predict whether a person earns more than `$50K` per year and evaluate responsible-AI considerations, particularly model fairness.
 
+## Read the Q6/Q7 results online
+
+These separate executed review editions include saved tables, plots and limited
+explanation excerpts. They can be read on GitHub without installing dependencies,
+retraining models or starting LM Studio:
+
+1. [Project, privacy and Age comparison](notebooks/review/01_Project_and_Age_executed.ipynb)
+2. [Exercise 6 results and seven SHAP illustrations](notebooks/review/02_Exercise6_Results_executed.ipynb)
+3. [Exercise 7 actual Gemma answers and validation examples](notebooks/review/03_Exercise7_Language_executed.ipynb)
+
+The evidence is pinned to upstream `57c0b28`. Review copies retain aggregate
+outputs and explicitly limited excerpts; complete source-row records, sensitive
+input values, raw LLM logs and fitted models remain local. Redaction is not
+anonymization or a formal privacy guarantee. [Disclosure and regeneration policy](notebooks/review/README.md).
+
+For reproduction, use the **output-free** notebooks in [notebooks/](notebooks/)
+and the [VS Code review guide](docs/explainability/REVIEW_GUIDE.md).
+
 ## Current Project Scope
 
-The notebook currently implements:
+The baseline `ProjectNotebook.ipynb` implements:
 
 - Exploratory data analysis and visualizations
 - Missing and unknown-value handling
@@ -19,7 +37,9 @@ The notebook currently implements:
 - Demographic-parity mitigation with Fairlearn
 - Comparison of the baseline and fairness-aware classifiers
 
-The sustainability, privacy, privacy-and-fairness, explainability, and LLM-interface sections of the assignment have not yet been implemented.
+`Question04_Privacy.ipynb` implements privacy. The `explainability/` module and
+walkthroughs implement versioned Q6/Q7 analysis and local language interfaces.
+Sustainability, private+fair integration and final shared-Age decisions remain pending.
 
 ## Dataset
 
@@ -108,19 +128,20 @@ The main dependencies are:
 
 This repository is a work in progress.
 
-Completed:
+Implemented (current results remain subject to final team review):
 
 - Classification pipeline
 - Cross-validation and parameter tuning
 - Baseline fairness assessment
 - Fairness-aware classifier
+- Local differential privacy and private classifier (Q4)
+- Explainability and natural-language interface (Q6/Q7), with online review copies
 
 Not yet completed:
 
 - Sustainability analysis
-- Local differential privacy
-- Private classifier
 - Private and fair classifier
-- Explainability analysis
-- Natural-language explanation interface
+- Final shared Age definition and any resulting coordinated refits
+- Exact resolution of the stored-versus-reproduced Q3 fairness discrepancy
+- Independent human review of Q7 and final submission coordination
 - Free exploration

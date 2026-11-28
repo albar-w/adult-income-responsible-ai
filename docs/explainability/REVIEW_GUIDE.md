@@ -1,5 +1,13 @@
 # What to open in VS Code
 
+For **online reading without setup**, open the executed review editions:
+[01 Project/Age](../../notebooks/review/01_Project_and_Age_executed.ipynb),
+[02 Exercise6/SHAP](../../notebooks/review/02_Exercise6_Results_executed.ipynb),
+[03 Exercise7/language](../../notebooks/review/03_Exercise7_Language_executed.ipynb).
+Their [disclosure/regeneration policy](../../notebooks/review/README.md) explains
+the limited excerpts and independent human-review procedure. These are an explicit
+publication exception; canonical sources below remain output-free.
+
 Select the project Python environment as the notebook kernel. In this workspace
 it is `../.venv-explain/bin/python`; a teammate can create `.venv` from the lock.
 No global kernel registration or personal configuration is required.

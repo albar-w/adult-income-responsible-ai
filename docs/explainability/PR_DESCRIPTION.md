@@ -1,4 +1,4 @@
-# Add Exercises 6/7 private-model explanations and local LLM interface
+# Add Exercises 6/7 explanations and executed review notebooks
 
 Audits the actual Q4 private classifiers on 6,513 aligned test individuals using
 high-confidence FP/FN analysis, probability-scale grouped TreeSHAP, fixed-model
@@ -6,16 +6,40 @@ Age/Sex restoration and ordinary-baseline error overlap. Preserves real local
 Gemma free-prose generation alongside explicit fallback and bounded fact selection
 with clearly labeled deterministic wording.
 
-Adds three output-free walkthroughs, versioned aggregate evidence, and an isolated
+Adds three output-free reproduction walkthroughs, three separate executed review
+editions for reading directly on GitHub, versioned aggregate evidence, and an isolated
 validation-only Age comparison. Evidence is pinned to upstream `57c0b28`. Teammate
 notebooks remain unchanged; models, raw payloads and individual audit records stay local.
 
-Validation: 49 tests; all three walkthroughs executed from separate clean kernels
+Validation: 53 tests; all three walkthroughs executed from separate clean kernels
 with expected tables/plots, seven local cases and 22 language records verified.
 Saved numerical claims, SHAP additivity and four reserved language cases were
 rechecked without training, new generations or tuning. Prior source-only reproduction
 matches metrics at `1e-12` using the locked environment. Own unpublished commit history
-was inspected for credentials, individual artifacts and executed notebooks.
+was inspected for credentials and restricted individual artifacts. Canonical notebooks
+remain output-free; only explicitly reviewed publication projections contain execution
+outputs. No official team notebook is modified.
+
+Read online:
+
+- [Project and Age](https://github.com/albar-w/adult-income-responsible-ai/blob/yuki/explainability-llm/notebooks/review/01_Project_and_Age_executed.ipynb)
+- [Exercise 6](https://github.com/albar-w/adult-income-responsible-ai/blob/yuki/explainability-llm/notebooks/review/02_Exercise6_Results_executed.ipynb)
+- [Exercise 7](https://github.com/albar-w/adult-income-responsible-ai/blob/yuki/explainability-llm/notebooks/review/03_Exercise7_Language_executed.ipynb)
+
+The executed editions retain 13 real figures, including seven limited SHAP waterfalls,
+and actual saved Gemma prose, validation decisions, deterministic fallbacks and bounded
+selection examples. Withheld attribution details are combined into a labeled sum;
+retained contributions and model probabilities are unchanged. Quoted answer text is
+unchanged; one auditor failure is explicitly limited to a single sentence. These
+partial disclosures can still support inference/linkage and are not anonymization
+or a formal DP release. Full profiles, source IDs, true sensitive values, full
+payloads, raw API logs, fitted models and diagnostic paths remain local.
+[Disclosure and regeneration policy](https://github.com/albar-w/adult-income-responsible-ai/blob/yuki/explainability-llm/notebooks/review/README.md).
+
+The presentation additions execute existing frozen evidence only, with no new model
+training, SHAP estimation, LLM calls or reserved-case tuning. Embedded PNG, HTML, text,
+metadata and execution diagnostics were checked; unknown streams fail publication.
+Latest remote main remains `57c0b28`; no new visible Q5 branch was found.
 
 This is a **draft for team review**, with these explicit finalization blockers:
 
