@@ -1,0 +1,49 @@
+{
+  "model": "gemma-4-e2b-it",
+  "endpoint": "http://127.0.0.1:1234/v1",
+  "temperature": 0,
+  "max_tokens": 1800,
+  "n": 6,
+  "selection": "top 3 FP + top 3 FN by confidence, ties string ID; development epsilon1",
+  "initial_automated_acceptance": 6,
+  "reviewed_acceptance": 4,
+  "numerical_token_fidelity_pass": 6,
+  "attribution_direction_review_pass": 6,
+  "unsupported_causal_claims_detected": 0,
+  "intervention_wording_rejections": 2,
+  "privacy_review": "auditor-only supplied evidence; no invented attributes or raw sensitive values observed; ordinary-user generation not evaluated; no formal privacy test",
+  "readability": {
+    "word_counts": [
+      60,
+      55,
+      58,
+      69,
+      58,
+      54
+    ],
+    "words_per_sentence": [
+      12.0,
+      9.166666666666666,
+      8.285714285714286,
+      13.8,
+      11.6,
+      9.0
+    ],
+    "review": "short sentences but feature names and FP/FN need plain-language improvement; one irrelevant local-execution disclaimer"
+  },
+  "limitation": "Six cases, one model/seed, all selected confidences 1; lexical checks are not semantic proof. Reviewer was the coding assistant, not independent users.",
+  "rejected_cases": [
+    {
+      "case_index": 4,
+      "issues": [
+        "restoration described as new perturbation"
+      ]
+    },
+    {
+      "case_index": 5,
+      "issues": [
+        "restoration scope incorrectly includes all features"
+      ]
+    }
+  ]
+}

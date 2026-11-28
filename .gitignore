@@ -8,3 +8,7 @@ adult.test
 adult.names
 old.adult.names
 Index
+results/
+.pytest_cache/
+*.joblib
+*.pkl

@@ -1,0 +1,62 @@
+INTEGRATION CONTRACT - Exercises 4, 6 and 7 - proposed 2026-11-28
+
+This is a lightweight export from existing notebook variables, not a requirement
+to restructure anyone's work. No message has been sent to teammates.
+
+Jaycie supplies one bundle per epsilon/model configuration:
+1. Fitted private estimator with predict, predict_proba, classes_; the final
+   estimator and fitted preprocessing transformer separately for TreeSHAP.
+   Declare positive label (>50K, or 1 if labels were recoded). If stochastic
+   inference is used, agree a deterministic coupled prediction policy first;
+   the current adapter assumes deterministic predict/predict_proba.
+2. private_test_before_encoding, original_test_before_encoding, and y_test.
+   DataFrames share exactly the same ordered feature columns and row IDs.
+   y_test is a Series with the identical ordered index, not a bare array.
+   Original/noisy frames differ ONLY in the sensitive columns. Never reset
+   indices separately or independently resplit the private dataset.
+3. Persist train/validation/test IDs from Exercise 1, ideally zero-based source
+   row numbers plus the adult.data SHA-256. Generate IDs before transformations
+   and perturbation. Seeds alone are insufficient if row filtering/order changes.
+4. Both real and noisy Age/Sex in the MODEL INPUT DOMAIN. If Age is binary,
+   restore the original binary Age, not a raw year into a binary feature. Keep
+   actual ages in an auditor-only sidecar if needed; do not feed them directly
+   to a model trained on age groups. Document cutoff, labels and boundary rule.
+   If the pipeline takes raw age years and bins internally, restore raw years
+   through that same fitted pipeline. Confirm schema before running.
+5. Mechanism name, epsilon total, allocation/joint-domain convention, all RNG
+   seeds, perturbation stage, number of releases and any composition accounting.
+   State exactly which releases are protected. Model training on unprotected
+   columns/labels and auditor outputs are not automatically private.
+6. Ordered transformed feature names; mapping EVERY encoded column back to its
+   original input column. For one-hot columns, derive mapping from the fitted
+   encoder's categories/output structure, not by splitting strings on '_'.
+   Persist binning/encoding objects and library versions. Unknown categories
+   should follow the same handling as during training.
+7. Provenance: repository commit, dataset checksum, split IDs, model parameters,
+   artifact versions. joblib is optional; pass the dictionary in memory if easier.
+
+The module validates exact ordered IDs, labels, input columns, unchanged other
+features, probability domains and class selection. It never refits. It cannot
+verify that supplied IDs were assigned correctly upstream; provenance remains
+the producer's responsibility. See explainability/README.md for an export example.
+
+Message to send (draft only):
+
+Hi Jaycie and Albar - my Exercises 6/7 analysis is ready to consume the fitted
+private classifier without retraining. Could you share the fitted model and
+encoder/binning objects, private and original test inputs before encoding,
+y_test, and the exact original train/validation/test row IDs? I need real/noisy
+Age and Sex paired by ID, the epsilon mechanism/budget allocation and RNG seeds,
+positive-label coding, feature names and encoded-to-original feature mapping.
+A few existing notebook variables in a dictionary are enough.
+
+Albar: the PDF asks to binarize Age, while the current notebook learns eight age
+groups. Which binary definition should we agree with Jaycie? The supervised age
+binning also happens before CV; please consider its implications for CV estimates
+and the use of validation/test min/max when defining bins. I left your code
+unchanged. Can you share your exact library versions? Baseline results reproduce,
+but the fairness mixture differs in the fresh environment. Please also confirm
+the real submission deadline: the supplied PDF says December 10, 2025.
+
+Team: please confirm owners of Exercises 2, 5 and 8. Remote GitHub currently shows
+only Albar's classification/fairness commit; work not pushed is not visible to me.
