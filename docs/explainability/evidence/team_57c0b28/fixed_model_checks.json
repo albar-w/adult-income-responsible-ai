@@ -1,0 +1,22 @@
+[
+  {
+    "epsilon": 1,
+    "fitted_model_and_preprocessor_unchanged": true,
+    "fitted_object_fingerprint": "3ea3c44cc1e3a084387b53193733991d"
+  },
+  {
+    "epsilon": 2,
+    "fitted_model_and_preprocessor_unchanged": true,
+    "fitted_object_fingerprint": "ac442239e53df941e8502657da45e93d"
+  },
+  {
+    "epsilon": 3,
+    "fitted_model_and_preprocessor_unchanged": true,
+    "fitted_object_fingerprint": "0a2bfc1a0b649fb54248c5098958eb0c"
+  },
+  {
+    "epsilon": 5,
+    "fitted_model_and_preprocessor_unchanged": true,
+    "fitted_object_fingerprint": "957f8d860cccb6565a60d117bc6db2c3"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "team_commit": "57c0b28e6a82600b78bc67f40c6718ef6ebbdf0b",
+  "dataset_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+  "privacy_notebook_sha256": "32ff6d5c69f531b4553a7ab077d1358738689eaee6701f4c7c601e46dcaaa74c",
+  "baseline_notebook_sha256": "a1beb344f741f608e1cb21e4cafc5c6fe39beda5a6c507adebb7b551c318470e",
+  "status": "provisional real-team methods; Age is not binary",
+  "sample_id": "zero-based source adult.data row index",
+  "split_seed": 42,
+  "split_sizes": [
+    20838,
+    5210,
+    6513
+  ],
+  "test_id_order_sha256": "9478b348adf8cea87295eb15a7b748cf6d95e6d962915fcd0e9153bdaa516a8b",
+  "verified": {
+    "train_val_test_order": true,
+    "source_labels": true,
+    "n_test_ids": 6513,
+    "unchanged_non_sensitive_source_features": true,
+    "both_age_encodings_from_source": true,
+    "all_private_reports_by_source_id": true,
+    "pipeline_adapter_predictions": true
+  }
+}

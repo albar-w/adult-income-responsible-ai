@@ -1,170 +1,246 @@
-DRAFT REPORT SECTIONS - EXERCISES 6 AND 7
-2026-11-28. Development evidence only; replace with team private-model results.
+EXERCISES 6 AND 7 - REAL TEAM EXPERIMENTS, VERSION 57c0b28
+November 28, 2026. Provisional: preserves the team's current eight-group Age
+methods, which do not satisfy the assignment's explicit binary-Age requirement.
+The previous development-only draft is archived as development_report_draft.txt.
 
-Exercise 6: methodology
+Research objects and reproducibility
 
-We study errors of a fitted private classifier, using its predicted-class
-probability as confidence and >50K as the positive outcome. A high-confidence
-error has an incorrect predicted label and confidence >=0.90. We report counts
-relative both to the complete held-out test set and to all its errors, separate
-false positives from false negatives, and repeat at thresholds .80/.95/.99.
-Confidence here is an uncalibrated tree leaf frequency, not a guarantee that an
-individual prediction is correct. We do not tune the model on these test results.
+We execute the actual Question04_Privacy.ipynb from the repository tree at
+57c0b28e6a82600b78bc67f40c6718ef6ebbdf0b. Its privacy implementation was committed
+as 500ef47 and merged by Albar in PR #1. We use its final fitted private trees,
+not the earlier development model. The original baseline/fairness notebook is
+also reproduced, including its full hyperparameter search. Original notebook
+files and stored outputs remain unchanged; privacy execution occurs in an
+isolated kernel on an instrumented disposable copy. Instrumentation only saves
+runtime objects, including models otherwise overwritten by the epsilon loop.
 
-We validate row IDs, label alignment, input schema and unchanged non-sensitive
-features before analysing paired original/noisy samples. Four evaluations use
-the same fitted model and preprocessing: noisy input; restore original Age;
-restore original Sex; restore both. No model is retrained during the analysis.
-The same row IDs are retained across conditions. We record positive-class
-probability, predicted-class confidence, deltas, flips and error corrections.
-Per-row differences between both and single-attribute restorations and the
-interaction p_both-p_age-p_sex+p_noisy are also retained. Attribute perturbation
-flags distinguish actual restoration from an unchanged input.
+Adult has 32,561 rows. The source checksum is
+5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d.
+Exact notebook hashes, model parameters, seeds, feature mappings, package
+versions and ordered-test-ID checksum are recorded in evidence/team_57c0b28.
+The unchanged project-specific Python 3.12.14 environment is locked in
+requirements-explainability.lock.txt. Fitted objects and individual-level records
+remain local under ignored results/team_57c0b28; only aggregate evidence is tracked.
 
-For sklearn probability trees, we use tree-path-dependent TreeSHAP with the
-fitted training leaf distribution as reference. The target is P(>50K), not the
-predicted class's probability. We select that class through classes_, verify
-SHAP additivity numerically, and sum encoded category contributions back to the
-input feature using an explicit encoder mapping. This avoids conflating dummy
-columns with distinct original attributes. TreeSHAP reference-dependent feature
-contributions and a particular input restoration answer different questions;
-neither is a real-world causal estimate. Summed dummy attributions also retain
-the underlying encoded-space game, rather than recomputing a grouped raw-feature
-Shapley game. Correlated features and unrealistic combinations limit interpretation.
+What the real privacy model does
 
-Detailed examples are selected deterministically: the top three confidence
-errors per FP/FN type, with ties resolved by string sample ID. The policy is fixed
-without consulting intervention outcomes. All selected errors, not just examples,
-contribute to aggregate tables, perturbation strata and SHAP summaries. Examples
-therefore illustrate the aggregate analysis rather than establish it.
+Jaycie defines eight fixed, left-inclusive Age bands: <25, 25-29, 30-34, 35-39,
+40-49, 50-59, 60-69 and 70+. Sex is Female/Male. She randomizes the JOINT pair,
+using k=16 generalized randomized response. A true category is reported with
+p=exp(epsilon)/(exp(epsilon)+15); every particular alternative has probability
+q=1/(exp(epsilon)+15). Thus p/q=exp(epsilon), giving epsilon-LDP for the joint
+sensitive pair. This is one pair-level budget, not epsilon independently per
+attribute and not the earlier development fixture's epsilon/2 binary mechanism.
 
-Exercise 6: currently available evidence
+NumPy default_rng(42) is consumed sequentially in budget order 3,1,2,5; replaying
+each budget with a freshly reset RNG would produce different samples. A changed
+joint pair can change Age only, Sex only, or both. Raw age years are removed from
+private model inputs. Non-sensitive features and labels are retained. The claim
+does not make the whole dataset, labels, auditor artifacts or prediction system
+formally private. If all four individual releases were disclosed together,
+basic composition would sum budgets to 11; each standalone experiment's stated
+budget concerns its own pair release.
 
-The team's Exercise 4 private classifier has not been published in the audited
-repository. We tested the complete workflow on Adult data with an isolated
-temporary model. This is scaffolding, not final evidence about the team's model.
-Original row IDs and seed 42 reproduce the 64/16/20 split (20,838/5,210/6,513).
-Unlike the existing eight-bin baseline, the fixture predeclares binary Age as
-age>=35; that choice requires team agreement before final integration.
+The count estimator is (reported_count - N*q)/(p-q). It is an unbiased inversion
+of the response channel, without clipping or projection. At epsilon 3, p=.572473
+and q=.028502; count MAE drops from 481.0 to 43.4318 people per group (16 groups).
+Estimated MAEs at epsilon 1/2/3/5 are 406.335/123.913/43.432/16.953. All results
+reproduce the stored privacy notebook, including its classification scores.
 
-The development mechanism applies independent binary randomized response to Age
-and Sex, allocating epsilon/2 to each: retain each bit with logistic(epsilon/2),
-otherwise flip. Total epsilon is .5,1,2,4. Privacy randomness uses seed 42 with
-common random numbers across configurations; preprocessing is fitted on training
-only. The temporary tree uses entropy, depth 7, leaf minimum 20 and seed 42, trained
-only on the 64% training split. No hyperparameters were selected using the test
-set. The two-bit mechanism's LDP composition does not make other attributes,
-income labels, auditor outputs, or the whole learned system formally private.
+Both notebooks retain all rows, replace '?' with 'Unknown', drop fnlwgt and
+education, and use exactly the same ordered stratified seed-42 split IDs:
+20,838 training, 5,210 validation and 6,513 test. Alignment is verified by actual
+IDs, source labels and source non-sensitive columns, not by matching lengths.
+We also reconstruct both Age definitions from source years and verify every
+noisy pair against the notebook's reported_pairs for that source row.
 
-Development results, confidence>=.90, all denominators n_test=6513:
+The private classifier is a sklearn Pipeline: fitted sparse one-hot encoding
+with unknown-category handling, numeric passthrough, then an entropy decision
+tree with random_state=42. Its eight-candidate grid tunes depth in 3/5/10/None
+and min_samples_leaf in 5/20 using five-fold shuffled stratified seed-42 CV and
+positive-class F1. The encoder is inside CV. Each selected pipeline is refitted
+on training+validation. The existing baseline has a larger 448-candidate grid
+and eight supervised Age groups with different boundaries; these differences
+are preserved and explicitly limit attribution of model differences to privacy.
 
-epsilon  all errors  HC errors  %test  FP  FN  Age perturbed Sex perturbed
-0.5      942         69         1.059   8  61  30            33
-1        942         68         1.044   7  61  26            32
-2        937         67         1.029   6  61  20            17
-4        921         82         1.259   8  74  16            10
+Exercise 6 methodology
 
-These HC errors are 7.32%,7.22%,7.15%,8.90% of all errors, respectively. Restoring
-Age, Sex or both corrects none of these errors at 0.90. That does not imply the
-noisy attributes are irrelevant: at epsilon 1 restoring Sex changes mean P(>50K)
-by -0.002185, with one sample changing by -0.12; at epsilon 4 restoring Age changes
-mean P(>50K) by +0.019653 and mean predicted-class confidence by -0.019653. The
-largest positive probability shift is +0.306420. Neither crosses the class
-decision boundary in this selected group. Both-restoration deltas equal the
-effective single restoration here, yielding zero interaction on these samples.
+A high-confidence error is a wrong predicted label with predicted-class
+probability >=.90. Confidence is an uncalibrated decision-tree leaf frequency,
+not a calibrated likelihood of correctness. We repeat at .80/.95/.99 and report
+both test-set and all-error denominators. For each epsilon, four conditions use
+the same fitted private estimator and preprocessor: noisy; restore original
+Age BAND; restore original Sex; restore both. Every other input is unchanged.
+We verify exact row/label/schema alignment and fitted-object fingerprints before
+and after analysis. There is no refitting during these restorations.
 
-At .80/.90/.95/.99, HC error counts are respectively:
-epsilon 0.5: 180/69/53/11; epsilon 1: 180/68/54/12;
-epsilon 2: 180/67/52/10; epsilon 4: 188/82/50/11.
-At epsilon 4 and threshold 0.80, restoring both corrects 1/188 errors (0.53%);
-the .90 result alone would miss this sensitivity. Counts are not monotonic in
-epsilon. With one RNG seed and a separately trained model per epsilon, this
-comparison does not establish a general privacy/utility trend.
+We explain P(>50K) with tree-path-dependent TreeSHAP, using fitted training leaf
+counts as its reference. Positive-class indexing is checked through classes_,
+and every explanation must pass additivity in probability space. Encoded
+contributions are summed back to original input columns using fitted transformer
+output slices/categories, never by splitting column names. This is aggregation
+of an encoded-space Shapley game, not a newly computed raw-feature grouped game.
+Correlated inputs and reference choice limit interpretation. Neither attribution
+nor controlled input restoration identifies real-world causality.
 
-At epsilon 1, mean absolute grouped SHAP contributions among the 68 HC errors are
-largest for marital-status (.174174), capital-gain (.052656) and education-num
-(.051915). Sex (.000450) and Age (.000148) are much smaller. Age contributions can
-be nonzero although restoring Age causes no probability change on these samples:
-its SHAP reference differs from the paired restored point. Sex SHAP and restoration
-probability delta have Pearson r=-.976388 across the HC-error group, dominated by
-many zero changes; the Age correlation is undefined because its deltas are all
-zero. We do not interpret either statistic as causality or population evidence.
+Detailed primary cases are selected before inspecting restoration effects: top
+three confidence errors per FP/FN, ties by string source ID. All happen to have
+confidence 1; they are extreme examples rather than a representative sample.
+Aggregate statistics use every eligible error. Two separately labeled effect
+examples select the largest absolute both-restoration probability change per
+FP/FN among ALL errors. Their original confidences are .880000 and .619048;
+they are not presented as >=.90 cases. Auditor-only casebooks contain all selected
+examples, structured explanations, local LLM text, reviews and fallback outputs.
 
-Figures and tables: evidence/development_comparison.csv contains every epsilon,
-threshold and intervention; development_epsilon1_sensitivity.png shows threshold
-sensitivity and corrections; development_epsilon1_shap_importance.png shows the
-error-group mean absolute attributions. Row-level results, detailed cases and
-plots stay in ignored local results/explainability/epsilon_* directories.
+Exercise 6 results
 
-Exercise 7: methodology and implementation
+Every row below has n_test=6513. Correction denominators are the HC-error counts.
 
-A structured payload supplies prediction, confidence, positive-class probability,
-SHAP reference/scale, the six strongest grouped contributions and, for auditors,
-ground truth, error type, perturbation flags and the four restoration outcomes.
-No raw sensitive values are sent. The language model describes supplied evidence
-instead of inferring its own feature explanations. The interface uses an
-OpenAI-compatible LOCAL endpoint with a small downloaded Gemma model. This is an
-API compatibility choice, not use of an external OpenAI service.
+epsilon  all errors  HC errors  %test   %all errors  FP/FN    restored both
+1        940         130        1.996   13.830       17/113   0/130 (0.000%)
+2        932         122        1.873   13.090       20/102   1/122 (0.820%)
+3        934         119        1.827   12.741       17/102   0/119 (0.000%)
+5        963         121        1.858   12.565       18/103   1/121 (0.826%)
 
-The client rejects external URLs, disables proxies/redirects, uses temperature 0,
-requests a JSON-schema object containing prose, and checks numerical tokens,
-confidence, attribution-direction words, causal/guarantee language and disclosure
-scope. Invalid or unavailable LLM responses produce clearly labeled deterministic
-fallback text. Accepted LLM text is still flagged for human review. Tests include
-malformed predictions, reversed positive-class order, alignment and restoration
-failures, category grouping, formatting, forbidden remote URLs and LLM failures.
+Age-only restoration yields the same corrected counts at .90; Sex-only corrects
+none. At epsilon 3, 53/119 HC errors have changed Age bands and 34/119 have changed
+Sex. Restoring Age/Sex/both reduces mean predicted-class confidence by
+.023035/.005389/.031312. Probability changes can be substantial without crossing
+the decision boundary. For noisy errors, noise raises wrong-class probability
+relative to both-restored inputs on 26/119 cases, lowers it on 3/119, and leaves
+it unchanged on 90/119. The average increase is .031312 probability units.
 
-Auditor payloads and generated auditor prose must not be presented as ordinary
-user explanations. User payloads omit IDs, true labels, perturbation flags,
-restoration outcomes and direct Age/Sex contributions. Remaining correlated
-features may still disclose sensitive information. Local serving and this
-redaction alone do not provide differential privacy or a formal leakage bound.
+HC-error counts at .80/.90/.95/.99 are respectively:
+epsilon 1: 261/130/87/46; epsilon 2: 251/122/83/46;
+epsilon 3: 249/119/75/47; epsilon 5: 259/121/77/47.
+At epsilon 3 and .80, both-restoration corrects 3/249 errors (1.205%). The .90
+result alone would miss this sensitivity. Across epsilons, utility and confident
+error counts are not monotonic. Each budget uses one random draw and separately
+tuned model, so this is not evidence of a general monotonic privacy/utility law.
 
-Exercise 7: development evaluation
+For the 119 epsilon-3 HC errors, largest mean absolute grouped SHAP values are
+marital-status .162911, education-num .107238, capital-gain .048024,
+hours-per-week .040793 and occupation .029789. Age-band .012829 and Sex .005131
+are smaller, but some restorations still change individual probabilities.
+SHAP versus restoration-delta correlations are -.637241 for Age and -.665981
+for Sex, over all 119 cases. These are descriptive and reference-dependent;
+unperturbed cases and zero changes are included, not evidence of causality.
+Perturbation-stratified aggregates are supplied separately.
 
-The installed LM Studio serves http://127.0.0.1:1234/v1 with gemma-4-e2b-it,
-Q4_K_M (~4.41GB), loaded with a 4096-token context. Six fixed cases (3 FP / 3 FN) from
-development epsilon 1 were generated locally at temperature 0 with an 1800-token
-output budget. All happen to have confidence 1 because of the fixed extreme-case
-selection; this is not a representative language evaluation. A 600-token output
-budget initially truncated responses; the installed endpoint also required
-json_schema rather than json_object. Both integration failures were resolved.
+Focused official-baseline comparison
 
-All six final generations preserved the numerical tokens they mentioned and
-the supplied attribution directions. Prose lengths were 54-69 words, averaging
-8.29-13.8 words per sentence. No unsupported causal claim or invented demographic
-fact was observed. However, one output described restoring Sex as 'perturbing'
-it, reversing the operation's description, and another said restoration covered
-'all features' despite only Age/Sex being changed. The initial lexical validator
-accepted 6/6; semantic review found these two issues and added conservative scope
-checks, which now accept 4/6. Rejected responses receive deterministic fallback
-in the interface. These checks were developed on this set; the resulting 4/6 is
-a development acceptance result, not a held-out validation score.
+We compare identical individuals under each model's OWN fitted preprocessing.
+We do not reinterpret an eight-band category as Albar's learned age_bin. The
+official Q1 classifier, rather than Jaycie's separate clean control, is reference A.
 
-Feature names and abbreviations still reduce readability; one output supplied
-an irrelevant local-execution disclaimer. The review was performed by the coding
-assistant against the payloads, not by an independent annotator or end users.
-No ordinary-user LLM generation or formal privacy attack evaluation was performed.
-Further testing should cover non-extreme confidences, nonzero restoration effects,
-negative deltas and user-facing redaction on a fresh deterministic held-out set.
-Aggregate review evidence is in evidence/llm_evaluation_summary.json. Raw prose
-and payloads remain local, in ignored results/llm-evaluation-reviewed.json.
-The final complete CLI run reproduced four local_llm outputs and two correctly
-labeled deterministic fallbacks. The 22 focused tests pass. Both the direct
-development path and a serialized, trusted bundle path were exercised.
+At epsilon 3, condition A/B/C/D/E test errors are 909/934/919/933/929. Of the
+934 private noisy errors, 699 are shared with Q1, 235 occur where Q1 was correct,
+and 210 Q1 errors are avoided by the private pipeline. Both-restoration corrects
+62/934 noisy errors (6.638%) but creates 57/5579 errors among originally correct
+private predictions (1.022%); net error reduction is only five. Age-only corrects
+50 and creates 35; Sex-only corrects 42 and creates 41. Among original noisy
+errors, 872 remain wrong after both-restoration.
 
-Limits and completion requirements
+Of the 119 private HC errors, 118/119 (99.160%) were already baseline errors;
+only 1/119 is introduced relative to Q1. Just 59/119 are high-confidence errors
+in BOTH models. On the 118 shared errors, mean confidence rises from .882132
+in Q1 to .959965 in the private pipeline. This difference includes model training,
+Age representation, hyperparameter-search and input-noise effects. Within the
+FIXED private model, comparing noisy with both-restored inputs isolates its
+inference-time response to the supplied Age/Sex changes. It does not isolate
+training-time privacy effects or establish real-world causal responsibility.
 
-This report cannot answer whether privacy noise explains the team's model errors
-until Jaycie exports the fitted private classifier and aligned inputs. Confirm
-the agreed binary Age definition, use persisted split IDs, adapt the explicit
-explainer if the architecture changes, and rerun all epsilon configurations.
-Replace every development result above and regenerate figures. Review all prose
-for numerical association, restoration direction, unsupported claims and audience.
-Have a teammate review the new tests and language evaluation. Confirm the actual
-deadline and report format; the supplied PDF's 2025 date is stale or inconsistent.
-Publication and PR creation remain subject to the user's approval.
+Mean true-class probability over all 6513 samples is .813364 in Q1, .810667
+for private noisy, and .811648 after restoring both. Restoring original inputs
+does not turn a noisy-trained tree into the baseline. The separate Q4 clean
+control has accuracy .858591/F1 .682304; the official Q1 has .860433/.681834.
+Private accuracy/F1 at epsilon 1/2/3/5 are .855673/.673384, .856902/.669972,
+.856595/.674564 and .852142/.664577, matching the notebook outputs.
 
-Primary method references
+Exercise 7: implementation and evidence
+
+The existing payload and local client now accept an explicit positive-class
+description, attribution method and model role. The schema represents supplied
+model evidence rather than requiring privacy. The private classifier is primary;
+two actual Q1 baseline examples demonstrate reuse without fictitious restoration
+fields. Fairlearn's final classifier is a randomized mixture, so we do not claim
+that TreeSHAP of a single underlying tree explains its realized final decision.
+Exercise 5 is not yet available and does not block this work.
+
+LM Studio serves gemma-4-e2b-it (Q4_K_M, 4096-token context) on loopback port 1234.
+Temperature is 0; output budget 1800; structured JSON is requested. No individual
+records go to external LLM APIs. Model/endpoint checks, prompt and payload hashes
+are retained. The evaluation has 12 generations:6 primary private cases,2 effect
+cases, user-facing versions of those2, and2 baseline cases. They are not 12
+independent people. The same evaluation set informed checks/prompt improvements;
+acceptance rates therefore are development diagnostics, not held-out estimates.
+
+The previous six development generations were reread. Cases0-3 preserve their
+supplied numerical values and attribution directions and have no unsupported
+causal claim. Case 1 includes an irrelevant local-execution disclaimer. Case 4
+mislabels original-Sex restoration as perturbing Sex; case 5 overstates the scope
+as restoration of all features. All six were well-formed JSON; neither rejected
+case was a JSON-format or numerical-token failure. The initial lexical checks
+missed both. Full findings are in language_review.txt; raw old outputs stay local.
+
+The first real-team batch passes8/12 initial automated checks, but semantic review
+finds extra restoration-scope and attribution problems. A revised concise prompt
+and expanded checks were tested once more. Under the final reviewed policy,
+6/12 texts are delivered as local_llm and6/12 receive deterministic_fallback.
+Five have semantic/wording problems: ambiguous decreases by signed negative
+amounts (2), restoration of a model output (1, also ambiguous signed wording),
+incorrect feature direction (1), and confusing P(>50K) with the negative predicted
+class's probability (1). One additional rejected user text is semantically faithful
+but turns a negative contribution into a positive decrease magnitude, violating
+the strict exact-token policy: a conservative false positive. Seven of 12 are
+semantically faithful under this review; only six satisfy the delivery policy.
+
+No unsupported causal claim, invented sensitive value, or auditor-only disclosure
+in the 2 user payload generations was observed. This is a small coding-assistant
+review, not independent annotation or a privacy attack evaluation. Shorter text
+helps readability, but feature jargon, omitted restoration details and ambiguity
+remain. Final word counts and words/sentence are recorded in the aggregate review.
+Accepted outputs still require human semantic review. Numerical membership cannot
+bind a value to its correct feature/condition, nor reliably resolve aliases,
+negation, implied causal claims or privacy inference. Local execution and omission
+of true/noisy sensitive values provide no formal differential-privacy guarantee.
+
+User payloads omit IDs, true labels, error flags, perturbation flags, restorations
+and direct sensitive-attribute contributions. Auditor records remain separate.
+Correlated non-sensitive features and the predictions themselves can still leak
+information. No individual case records or model binaries are committed.
+
+Conclusions and remaining decisions
+
+The actual team models support complete reproducible Exercises 6/7 experiments.
+Most highly confident private errors already exist in Q1, while noisy inputs
+change confidence on a smaller subset. Restoration seldom corrects HC errors;
+across all errors it can both help and hurt. These conclusions are provisional
+for commit 57c0b28 and the current Age encodings. Binary Age agreement is necessary
+before claiming full assignment compliance; then rerun Q1/Q3/Q4 and this analysis.
+Baseline CV preprocessing leakage and stored-versus-rerun fairness discrepancies
+remain important non-blocking caveats, detailed in team_audit.txt. Confirm the
+actual submission date, obtain an independent report/language review, and review
+the local contribution before authorizing a push. No PR or remote write occurred.
+
+Validation and artifact index
+
+All 36 focused tests pass, including real-team artifact replay, exact alignment,
+feature restoration, sparse category mapping, class/probability handling, SHAP
+additivity, baseline comparison and observed LLM failure regressions. The original
+notebooks, root README and original requirements have no diff against the source
+tree. Aggregate figures were rendered and visually inspected.
+
+In evidence/team_57c0b28, private_thresholds_and_restorations.csv contains every
+threshold/epsilon/restoration; five_condition_metrics.csv contains A/B/C/D/E
+performance; baseline_private_comparison.csv gives error overlap and true-class
+probabilities. epsilon_baseline_comparison.png shows the main comparisons;
+epsilon_3_sensitivity.png and epsilon_3_shap_importance.png show primary results.
+alignment.json, private_model_provenance.json, execution_environment.json and
+fixed_model_checks.json provide reproducibility evidence. language_evaluation_summary.json
+contains aggregate review results. Raw cases and actual LLM outputs are in the
+local auditor_casebook.txt, not in tracked artifacts.
+
+Primary references
 SHAP TreeExplainer: https://shap.readthedocs.io/en/stable/generated/shap.TreeExplainer.html
 LM Studio compatibility API: https://lmstudio.ai/docs/developer/openai-compat

@@ -4,7 +4,91 @@ The implementation consumes a **fitted** private classifier. The development
 fixture is isolated in `development.py`; it is not the team's Exercise 4 solution.
 The original `ProjectNotebook.ipynb`, README and requirements remain unchanged.
 
-## Run from the repository root
+## Real-team workflow (current)
+
+Jaycie's Exercise 4 is integrated from team tree `57c0b28`. The experiments use
+her actual final fitted pipelines at epsilon 1, 2, 3 and 5, together with Albar's
+actual final baseline. Results are **provisional real-team results**: the existing
+notebooks use different eight-group Age encodings, rather than binary Age.
+The old development evidence is retained separately and is not a substitute.
+
+From the repository root, activate the existing project environment and run:
+
+```sh
+source ../.venv-explain/bin/activate
+python -m explainability.team_inputs
+python -m explainability.team_experiments
+python -m pytest -q
+```
+
+`team_inputs` executes every original privacy cell in a disposable kernel and
+snapshots models otherwise overwritten by the epsilon loop. It also reproduces
+all baseline/fairness modelling cells, capping grid workers at two. Original
+notebooks/outputs are not modified. The resulting joblib files are trusted local
+pickle artifacts; never load an untrusted bundle.
+
+It checks ordered split IDs, source labels/features, both Age transformations,
+every privatized joint pair, and adapter/pipeline prediction equality. The
+analysis verifies fitted-object fingerprints and probability-space SHAP
+additivity. It includes A/B/C/D/E baseline/noisy/Age/Sex/both comparisons, changes
+in true-class probability, shared/introduced errors, corrections AND new errors,
+and whether inference noise raises wrong-class probability.
+
+Actual mechanism: joint-pair 16-category randomized response, one total epsilon
+for the pair; RNG seed 42 consumed in order **3,1,2,5**. Do not reset the RNG per
+epsilon or substitute the earlier binary fixture. Both notebooks share the
+actual ordered splits; each model receives its own fitted Age representation.
+
+Local outputs: `results/team_57c0b28/`. Tracked aggregate evidence:
+`docs/explainability/evidence/team_57c0b28/`. The current report is
+`docs/explainability/report_draft.txt`; the old draft is
+`development_report_draft.txt`. See `team_audit.txt`, `integration.txt` and
+`language_review.txt` for method caveats and remaining team decisions.
+
+Generate the 12 reproducibly selected real explanations on the local endpoint:
+
+```sh
+python -m explainability.evaluate_language \
+  results/team_57c0b28/analysis/language_cases.json \
+  --model gemma-4-e2b-it \
+  --output results/team_57c0b28/language_evaluation_final.json
+```
+
+This includes six primary private cases, two separately labeled effect cases,
+two user views of those cases and two baseline cases. The effect examples are
+not restricted to high confidence. Review every generation against its payload.
+For the saved reviewed run, six outputs pass the final policy and six use a
+clearly labeled deterministic fallback. Raw/reviewed prose and the complete
+auditor casebook stay local; no individual records are committed. See
+`language_review.txt` for revalidation without regenerating text. Lexical checks
+remain insufficient for semantic assurance and can reject faithful paraphrases.
+
+The payload accepts positive class, attribution method and model role; baseline
+examples omit restoration fields. Fairlearn's randomized mixture is not explained
+with a component tree. Exercise 5 is absent and does not block this workflow.
+
+To rebuild adapters from already executed, unchanged local snapshots:
+
+```sh
+python -m explainability.team_inputs --reuse-executed
+```
+
+Checksum validation rejects stale caches. After a teammate update, inspect and
+merge safely, execute the notebooks again, and choose new versioned folders:
+
+```sh
+python -m explainability.team_inputs --output results/team_NEW/inputs
+python -m explainability.team_experiments --inputs results/team_NEW/inputs \
+  --output results/team_NEW/analysis --evidence docs/explainability/evidence/team_NEW
+```
+
+If variable names, epsilon loops, Age coding or model architecture change,
+re-audit the adapter before rerunning; missing expected models/mappings must
+fail. A binary-Age decision requires synchronized baseline/fairness/privacy
+retraining before this analysis. The official original PDF's deadline also
+needs confirmation.
+
+## Earlier development-only workflow
 
 Use Python 3.12 (the tested version is 3.12.14). The local environment already
 exists one directory above this repository:

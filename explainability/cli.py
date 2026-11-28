@@ -8,7 +8,6 @@ import numpy as np
 import pandas as pd
 
 from .analysis import interventions, aggregate, case_ids, select_errors, tree_shap
-from .development import development_bundle
 from .language import LocalClient, explain, payload_for
 
 
@@ -89,7 +88,9 @@ def run(bundle, out, thresholds, client=None, audience="auditor"):
         strata.to_csv(out / "stratified_summary.csv")
         for sample in ids:
             payload = payload_for(sample, table, grouped, expected, metadata["provenance"], audience,
-                                  metadata.get("sensitive_columns", ["age", "sex"]))
+                                  metadata.get("sensitive_columns", ["age", "sex"]),
+                                  positive_class=metadata.get("positive_class_description", str(view.positive_label)),
+                                  model_role=metadata.get("model_role", "private"))
             explanation = explain(payload, client)
             explanations.append({"payload": payload, "explanation": explanation})
         if ids:
@@ -121,6 +122,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     summaries = []
     if args.demo_data:
+        from .development import development_bundle
         for epsilon in args.epsilons:
             bundle = development_bundle(args.demo_data, epsilon)
             bundle["metadata"]["dataset_sha256"] = hashlib.sha256(args.demo_data.read_bytes()).hexdigest()

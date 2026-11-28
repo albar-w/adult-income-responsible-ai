@@ -2,3 +2,5 @@
 shap
 pytest
 joblib
+nbclient
+ipykernel

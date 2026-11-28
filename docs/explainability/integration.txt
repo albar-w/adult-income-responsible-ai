@@ -1,62 +1,61 @@
-INTEGRATION CONTRACT - Exercises 4, 6 and 7 - proposed 2026-11-28
+ACTUAL TEAM INTEGRATION - 57c0b28 - 2026-11-28
 
-This is a lightweight export from existing notebook variables, not a requirement
-to restructure anyone's work. No message has been sent to teammates.
+The former request for Jaycie's exported artifacts is resolved. No architecture
+change or extra manual export is required for this snapshot.
 
-Jaycie supplies one bundle per epsilon/model configuration:
-1. Fitted private estimator with predict, predict_proba, classes_; the final
-   estimator and fitted preprocessing transformer separately for TreeSHAP.
-   Declare positive label (>50K, or 1 if labels were recoded). If stochastic
-   inference is used, agree a deterministic coupled prediction policy first;
-   the current adapter assumes deterministic predict/predict_proba.
-2. private_test_before_encoding, original_test_before_encoding, and y_test.
-   DataFrames share exactly the same ordered feature columns and row IDs.
-   y_test is a Series with the identical ordered index, not a bare array.
-   Original/noisy frames differ ONLY in the sensitive columns. Never reset
-   indices separately or independently resplit the private dataset.
-3. Persist train/validation/test IDs from Exercise 1, ideally zero-based source
-   row numbers plus the adult.data SHA-256. Generate IDs before transformations
-   and perturbation. Seeds alone are insufficient if row filtering/order changes.
-4. Both real and noisy Age/Sex in the MODEL INPUT DOMAIN. If Age is binary,
-   restore the original binary Age, not a raw year into a binary feature. Keep
-   actual ages in an auditor-only sidecar if needed; do not feed them directly
-   to a model trained on age groups. Document cutoff, labels and boundary rule.
-   If the pipeline takes raw age years and bins internally, restore raw years
-   through that same fitted pipeline. Confirm schema before running.
-5. Mechanism name, epsilon total, allocation/joint-domain convention, all RNG
-   seeds, perturbation stage, number of releases and any composition accounting.
-   State exactly which releases are protected. Model training on unprotected
-   columns/labels and auditor outputs are not automatically private.
-6. Ordered transformed feature names; mapping EVERY encoded column back to its
-   original input column. For one-hot columns, derive mapping from the fitted
-   encoder's categories/output structure, not by splitting strings on '_'.
-   Persist binning/encoding objects and library versions. Unknown categories
-   should follow the same handling as during training.
-7. Provenance: repository commit, dataset checksum, split IDs, model parameters,
-   artifact versions. joblib is optional; pass the dictionary in memory if easier.
+python -m explainability.team_inputs executes actual notebook code and captures:
+- private_model at epsilon 3 and loop models at1/2/5;
+- fitted Pipeline encode/tree objects, original clean_features, noisy inputs,
+  indexed labels, joint reports, count/evaluation outputs and split IDs;
+- Albar's final_model, encoder, learned bins and actual final fair model.
 
-The module validates exact ordered IDs, labels, input columns, unchanged other
-features, probability domains and class selection. It never refits. It cannot
-verify that supplied IDs were assigned correctly upstream; provenance remains
-the producer's responsibility. See explainability/README.md for an export example.
+Trusted snapshots: results/team_57c0b28/inputs/*.joblib.
+Executed copy: inputs/Question04_Privacy.executed.ipynb.
+Original files/outputs remain unchanged. Checksum manifests prevent stale reuse.
+Instrumentation adds object snapshots without changing RNG/training methodology.
 
-Message to send (draft only):
+Private ModelView receives age_band plus Sex and other features. Baseline receives
+its learned age_bin intervals. Each uses its OWN fitted encoder. Never reinterpret
+bands as intervals or feed raw years into a grouped feature. Feature mapping uses
+fitted transformer output slices/categories, without parsing encoded names.
 
-Hi Jaycie and Albar - my Exercises 6/7 analysis is ready to consume the fitted
-private classifier without retraining. Could you share the fitted model and
-encoder/binning objects, private and original test inputs before encoding,
-y_test, and the exact original train/validation/test row IDs? I need real/noisy
-Age and Sex paired by ID, the epsilon mechanism/budget allocation and RNG seeds,
-positive-label coding, feature names and encoded-to-original feature mapping.
-A few existing notebook variables in a dictionary are enough.
+Validated contract:
+1. Exact ordered train/validation/test IDs, not merely equal sizes.
+2. Test labels equal each other and source income by ID.
+3. Non-sensitive columns equal source values; both Age encodings reconstructed.
+4. Noisy pairs match reports_by_epsilon at their source IDs.
+5. Adapter predictions match actual fitted Pipeline predictions.
+6. Positive class checked through classes_; probability and SHAP additivity pass.
+7. Fitted-model/preprocessor fingerprints remain unchanged during restorations.
+8. Source/data hashes, split checksum, mechanism, budget, RNG order and model
+   parameters are recorded. Each budget uses its actual separately fitted model.
 
-Albar: the PDF asks to binarize Age, while the current notebook learns eight age
-groups. Which binary definition should we agree with Jaycie? The supervised age
-binning also happens before CV; please consider its implications for CV estimates
-and the use of validation/test min/max when defining bins. I left your code
-unchanged. Can you share your exact library versions? Baseline results reproduce,
-but the fairness mixture differs in the fresh environment. Please also confirm
-the real submission deadline: the supplied PDF says December 10, 2025.
+The schema now accepts positive_class, attribution_method and model_role, with
+restorations omitted for baseline demonstrations. Other classifiers can supply
+appropriate probability-scale attributions after validating their own adapter.
+No oracle-tree explanation is claimed to explain a final Fairlearn mixture.
+Private+fair is unavailable and introduces no new dependency for6/7.
 
-Team: please confirm owners of Exercises 2, 5 and 8. Remote GitHub currently shows
-only Albar's classification/fairness commit; work not pushed is not visible to me.
+For future exports, existing notebook variables in an in-memory dictionary remain
+sufficient: fitted model/preprocessing, original/noisy test frames, indexed labels,
+split IDs, feature mapping, real/noisy sensitive values in the MODEL INPUT DOMAIN,
+and exact provenance. Do not substitute a newly trained development model.
+
+On teammate updates:
+Fetch/merge safely; inspect changes; choose a new source-versioned results/evidence
+folder. Run team_inputs WITHOUT --reuse-executed. Re-audit extraction hooks if
+variables, epsilon loops or model architecture change. Missing models/mappings
+must fail rather than invent a substitute. Run team_experiments, local language
+evaluation and semantic review. If Age changes, rerun Q1/Q3/Q4 first; do not pair
+new private inputs with stale baseline objects. See explainability/README.md.
+
+Short message to send (draft only):
+Jaycie and Albar - I integrated the actual Q4 models at epsilon 1/2/3/5; split IDs
+and labels match Q1 exactly, so no extra export is needed. At epsilon 3,118/119
+high-confidence private errors were already Q1 errors. Restoring Age-band/Sex
+corrects 0/119, although confidence changes. Across all 934 errors it corrects 62
+and creates 57 new errors elsewhere. Results are versioned to 57c0b28. Please agree
+binary Age or obtain approval for groups: Q1/Q4 currently use different groups.
+Any change needs a synchronized rerun. Please share original baseline package
+versions for the fairness discrepancy, confirm the deadline and Exercises 2/5/8
+owners, and review the report. Nothing has been pushed or submitted as a PR.

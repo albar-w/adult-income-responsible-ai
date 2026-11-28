@@ -171,3 +171,62 @@ def tree_shap(view, frame):
         raise ValueError("Provide a complete transformed-feature to input-column mapping")
     grouped = values.T.groupby(pd.Index([mapping[n] for n in names]), sort=False).sum().T
     return expected, values, grouped
+
+
+def compare_baseline(baseline_view, baseline_input, baseline_labels, table,
+                     positive_label=">50K", thresholds=(.8, .9, .95, .99)):
+    """Compare identical individuals through their own fitted input pipelines.
+
+    This comparison does not equate different age representations or isolate
+    training-time effects. p_wrong always refers to the ground-truth wrong class,
+    even if a restoration flips the predicted label.
+    """
+    base = table[table.condition == "noisy"].set_index("sample_id")
+    if not baseline_input.index.is_unique or not baseline_input.index.equals(base.index):
+        raise ValueError("Baseline test IDs must exactly match ordered private test IDs")
+    if not baseline_labels.index.equals(base.index) or not np.array_equal(baseline_labels, base.truth):
+        raise ValueError("Baseline/private labels or their sample IDs differ")
+    predictions = baseline_view.predict(baseline_input)
+    predictions["baseline_error"] = predictions.prediction != baseline_labels
+    predictions["baseline_p_true"] = np.where(baseline_labels == positive_label,
+                                               predictions.p_positive, 1-predictions.p_positive)
+    predictions = predictions.rename(columns={c: "baseline_"+c for c in ["prediction", "p_positive", "confidence"]})
+    joined = table.merge(predictions, left_on="sample_id", right_index=True,
+                         how="left", validate="many_to_one")
+    joined["p_true"] = np.where(joined.truth == positive_label, joined.p_positive, 1-joined.p_positive)
+    joined["delta_p_true_vs_baseline"] = joined.p_true - joined.baseline_p_true
+    noisy = joined[joined.condition == "noisy"].set_index("sample_id")
+    restored = joined[joined.condition == "both"].set_index("sample_id")
+    noise_effect = pd.DataFrame({"noisy_error": noisy.error,
+        "delta_p_wrong_noise_vs_restored": restored.p_true - noisy.p_true,
+        "delta_confidence_noise_vs_restored": noisy.confidence-restored.confidence})
+    rows = []
+    for threshold in [None, *thresholds]:
+        cohort = noisy if threshold is None else noisy[noisy.error & (noisy.confidence >= threshold)]
+        chosen = joined[joined.sample_id.isin(cohort.index)]
+        effect = noise_effect.loc[cohort.index]
+        wrong = effect[effect.noisy_error]
+        for condition in ["noisy", "age", "sex", "both"]:
+            part = chosen[chosen.condition == condition]
+            rows.append({"cohort": "all_test" if threshold is None else f"private_error_confidence_ge_{threshold:g}",
+                "condition": condition, "n": len(cohort), "n_test": len(noisy),
+                "baseline_errors": int(cohort.baseline_error.sum()),
+                "private_noisy_errors": int(cohort.error.sum()),
+                "shared_baseline_private_errors": int((cohort.error & cohort.baseline_error).sum()),
+                "introduced_private_pipeline_errors": int((cohort.error & ~cohort.baseline_error).sum()),
+                "baseline_errors_avoided_by_private": int((~cohort.error & cohort.baseline_error).sum()),
+                "condition_errors": int(part.error.sum()),
+                "corrected_from_noisy": int(part.corrected.sum()),
+                "new_errors_from_noisy": int((part.error & part.error_type.eq("correct")).sum()),
+                "persisting_noisy_errors": int((part.error & part.error_type.ne("correct")).sum()),
+                "shared_high_confidence_errors_at_0_9": int((cohort.error & cohort.baseline_error & (cohort.confidence >= .9) & (cohort.baseline_confidence >= .9)).sum()),
+                "mean_baseline_confidence_on_shared_errors": float(cohort.loc[cohort.error & cohort.baseline_error, "baseline_confidence"].mean()) if (cohort.error & cohort.baseline_error).any() else None,
+                "mean_private_noisy_confidence_on_shared_errors": float(cohort.loc[cohort.error & cohort.baseline_error, "confidence"].mean()) if (cohort.error & cohort.baseline_error).any() else None,
+                "mean_p_true": float(part.p_true.mean()) if len(part) else None,
+                "mean_delta_p_true_vs_baseline": float(part.delta_p_true_vs_baseline.mean()) if len(part) else None,
+                "n_noisy_errors_for_noise_comparison": len(wrong),
+                "noise_increases_wrong_probability": int((wrong.delta_p_wrong_noise_vs_restored > 1e-12).sum()),
+                "noise_decreases_wrong_probability": int((wrong.delta_p_wrong_noise_vs_restored < -1e-12).sum()),
+                "noise_unchanged_wrong_probability": int((wrong.delta_p_wrong_noise_vs_restored.abs() <= 1e-12).sum()),
+                "mean_noise_delta_p_wrong_among_noisy_errors": float(wrong.delta_p_wrong_noise_vs_restored.mean()) if len(wrong) else None})
+    return joined, pd.DataFrame(rows), noise_effect

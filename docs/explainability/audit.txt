@@ -1,5 +1,9 @@
 REPOSITORY AUDIT - 2026-11-28
 
+HISTORICAL SNAPSHOT at15f6dfd. Superseded later the same day by team_audit.txt:
+Jaycie privacy is merged at57c0b28 and integrated into6/7.
+Keep this file as the record of what was visible before the merge.
+
 Authority: ../Project.pdf, read in full before implementation. Exercises 6 and 7
 request confident-error explanations of the private classifier and a natural
 language interface. Four restorations, 0.90 confidence and SHAP are the user's
