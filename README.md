@@ -19,7 +19,7 @@ The notebook currently implements:
 - Demographic-parity mitigation with Fairlearn
 - Comparison of the baseline and fairness-aware classifiers
 
-The sustainability, privacy, privacy-and-fairness, explainability, and LLM-interface sections of the assignment have not yet been implemented.
+The sustainability analysis is at the end of the main notebook. Questions 4, 5, and 8 have separate notebooks.
 
 ## Dataset
 
@@ -90,7 +90,24 @@ Ensure that `adult.data` is in the repository root, then start Jupyter:
 jupyter notebook ProjectNotebook.ipynb
 ```
 
-Run the notebook cells from top to bottom.
+To run all cells, first install the extra dependencies in the Question 2 section below. Then run the notebook from top to bottom.
+
+### Question 2 — Sustainability
+
+Run the earlier cells to prepare the tuned baseline and its dataset splits. The sustainability cells use CodeCarbon to average 100 fits and 100 prediction passes, then compute SCI per fit and per 1,000 predictions.
+
+On Linux, set up and launch from the repository root:
+
+```bash
+uv venv .venv
+uv pip install --python .venv/bin/python -r requirements-sustainability.txt
+npm install --prefix .venv/impact-framework --cache .venv/npm-cache @grnsft/if
+.venv/bin/jupyter notebook ProjectNotebook.ipynb
+```
+
+If the environment is already set up, run only the last command. In VS Code, select `.venv/bin/python` as the notebook kernel. A global Impact Framework installation on PATH also works.
+
+The Impact Framework simulation writes its manifests to `sustainability-results/`. Check the grid and hardware assumptions in the notebook before taking measurements for the report.
 
 ## Dependencies
 
@@ -114,13 +131,9 @@ Completed:
 - Cross-validation and parameter tuning
 - Baseline fairness assessment
 - Fairness-aware classifier
+- Sustainability experiment in the main notebook
 
 Not yet completed:
 
-- Sustainability analysis
-- Local differential privacy
-- Private classifier
-- Private and fair classifier
 - Explainability analysis
 - Natural-language explanation interface
-- Free exploration
