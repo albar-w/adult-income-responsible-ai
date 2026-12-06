@@ -24,7 +24,7 @@ Every original privacy cell executes in a disposable isolated-kernel copy.
 Instrumentation only snapshots the actual fitted models otherwise overwritten
 by the epsilon loop. Original functions, RNG draws, grids and fits are unchanged.
 All count/classification outputs match stored values. The official baseline and
-fairness modelling cells were also reproduced, including the full448-candidate
+fairness modelling cells were also reproduced, including the full 224-candidate
 five-fold grid, with only grid worker count capped at2 and display cells omitted.
 
 Both notebooks preserve source row IDs and exactly equal ordered splits:

@@ -61,7 +61,7 @@ with unknown-category handling, numeric passthrough, then an entropy decision
 tree with random_state=42. Its eight-candidate grid tunes depth in 3/5/10/None
 and min_samples_leaf in 5/20 using five-fold shuffled stratified seed-42 CV and
 positive-class F1. The encoder is inside CV. Each selected pipeline is refitted
-on training+validation. The existing baseline has a larger 448-candidate grid
+on training+validation. The existing baseline has a larger 224-candidate grid
 and eight supervised Age groups with different boundaries; these differences
 are preserved and explicitly limit attribution of model differences to privacy.
 

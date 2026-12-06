@@ -5,6 +5,47 @@ until team review). The scientific source is **57c0b28e6a82600b78bc67f40c6718ef6
 No official Age definition is selected by this contribution. The handover check is
 recorded in [independent_reproduction_check.md](independent_reproduction_check.md).
 
+## Reproducibility closeout — 1 December 2026
+
+**Verified:** two full fresh-kernel runs, including all 45 original code cells and
+all model fitting, agree exactly on splits, Q1/Q3 trees, mixture weights,
+probabilities and predictions. Q1 matches the saved notebook; Q3 remains accuracy
+`0.8057730692461231`, F1 `0.5242572395637458`, intersection DPD
+`0.10941558441558442`, versus saved rounded `.803163/.512918/.093954`.
+No missing seed was identified. The grid contains **224 candidates / 1,120 fold
+fits plus refit**; earlier documentation saying 448 / 2,240 was incorrect.
+
+The reference stack is Python 3.12.14, NumPy 2.5.5, pandas 3.1.1, SciPy 1.18.1,
+scikit-learn 1.9.1 and Fairlearn 0.15.0, on macOS 26.5 ARM64; SciPy bundles HiGHS
+1.12.0 and Fairlearn uses `highs-ds`. Changing only SciPy to 1.16.3 / HiGHS 1.8.0
+changes nothing. Changing only sklearn to 1.7.2 changes Q3 but leaves Q1 identical;
+its accuracy/F1 are `0.8051589129433441` / `0.52275291462956`. Neither alternative
+reproduces Albar's saved output. Each alternative was run once.
+
+**Plausible, unresolved explanations:** dependency/build differences in the
+fairness path, and saved notebook execution state. Saved metadata says Python
+3.14.6; some fairness cells retain outputs despite null execution counts. These
+are provenance clues, not an established cause. Obtain Albar's actual kernel
+environment, exact source/data, full fresh-run validation/test results, mixture
+weights and row-aligned probabilities. **No further cross-environment reproduction
+until his actual environment specification arrives.** Do not adopt a diagnostic
+environment or retune on test results merely to approach saved metrics.
+
+Q6 uses Q1/Q4 trees, not the Q3 mixture. The fresh Q1 tree fingerprint matches
+Q6's cached baseline; existing Q6/Q7 results remain frozen and qualified. The
+Q3 discrepancy matters to parity reporting because test DPD crosses `.10`.
+Full-precision results, all model fingerprints and exact environment manifests
+are preserved in [reviewed aggregate evidence](evidence/repro_followup_20261201/README.md).
+Full-detail notebook runs and original manifests remain under ignored
+`results/repro_followup_20261201/`; do not commit them.
+
+Latest fetched main is `1967386425d834d352e0de4006e3feac354ec0b5`, adding Gustavo's
+Q5 notebook after `8856b56` added Q8. Q1/Q3, Q4 and their requirements remain
+unchanged from scientific source `57c0b28`. Q5 is now available for integration
+review, not yet validated by this contribution. See the
+[final experiment protocol and regeneration inventory](FINAL_REPRODUCIBILITY_PROTOCOL.md)
+and [branch/publication review](FINALIZATION_REVIEW.md).
+
 ## Team responsibilities
 
 Allocation confirmed November 28: Q1 Albar; Q2 Sofía; Q3 Albar; Q4 Jaycie;
@@ -201,7 +242,9 @@ separate counts with denominators. Do not relabel coding-assistant review as hum
 
 ## Q5 integration boundary
 
-No Q5 branch is visible at this check. Request its fitted model/preprocessor,
+Q5 is now present on main at `1967386` as `Question05_PrivacyFairness.ipynb`.
+It has been inspected statically, not executed or integrated here. Verify its
+fitted model/preprocessor,
 original/noisy frames, ordered IDs/labels, sensitive definition and provenance.
 A supported sklearn probability tree with identical input-restoration semantics can
 be wrapped in `ModelView` and a trusted bundle, checked with `check_alignment`, then
@@ -251,5 +294,6 @@ limited excerpts authorized by the review policy. ID removal is not anonymizatio
 or formal DP. Inspect `git diff --cached` and run the full tests before any push.
 
 Final blockers: professor interpretation of `binarize Age`, one shared Age rule,
-Q3 exact reproduction, Q5 integration, coordinated refits/renewed Q6/Q7 after changes,
+Albar's environment and Q3 resolution, validation/integration of the now-available
+Q5 implementation, coordinated refits/renewed Q6/Q7 after changes,
 independent human scientific/language review and submission/deadline confirmation.

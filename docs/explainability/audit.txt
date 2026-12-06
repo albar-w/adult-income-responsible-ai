@@ -45,7 +45,7 @@ Actual pipeline
   Output pandas indices preserve alignment. Sensitive age/sex copied before OHE.
 - Initial tree entropy/depth5/seed42; 5-fold shuffled stratified CV seed42 selects
   on positive F1. Full grid: 7 depths x 2 criteria x 4 split minima x 4 leaf minima
-  = 448 candidates / 2,240 CV fits plus refit.
+  = 224 candidates / 1,120 CV fits plus refit.
 - Winner: entropy, unlimited depth, min_samples_leaf20, min_samples_split2.
   CV F1 0.6692828474813528; final baseline refitted on train + validation.
 - Demographic parity difference (max-min positive selection rates) assessed by

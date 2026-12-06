@@ -178,7 +178,7 @@ python -m explainability.cli --demo-data ../adult.data \
 python -m explainability.reproduce
 ```
 
-Reproduction executes all original modelling cells, including the full 448
+Reproduction executes all original modelling cells, including the full 224
 configuration / five-fold grid, six fairness candidates, and final refits. It
 omits display-only cells and caps grid workers at two. It needs `adult.data` at
 the repository root (download instructions are in TEAM_HANDOVER.md).
