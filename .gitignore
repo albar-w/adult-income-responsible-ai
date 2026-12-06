@@ -13,3 +13,4 @@ results/
 *.joblib
 *.pkl
 .DS_Store
+umersdocs

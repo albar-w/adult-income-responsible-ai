@@ -44,6 +44,8 @@ The baseline `ProjectNotebook.ipynb` implements:
 walkthroughs implement versioned Q6/Q7 analysis and local language interfaces.
 Sustainability, private+fair integration and final shared-Age decisions remain pending.
 
+The sustainability analysis is at the end of the main notebook. Questions 4, 5, and 8 have separate notebooks.
+
 ## Dataset
 
 The project uses the [UCI Adult dataset](https://archive.ics.uci.edu/dataset/2/adult).
@@ -113,7 +115,24 @@ Ensure that `adult.data` is in the repository root, then start Jupyter:
 jupyter notebook ProjectNotebook.ipynb
 ```
 
-Run the notebook cells from top to bottom.
+To run all cells, first install the extra dependencies in the Question 2 section below. Then run the notebook from top to bottom.
+
+### Question 2 — Sustainability
+
+Run the earlier cells to prepare the tuned baseline and its dataset splits. The sustainability cells use CodeCarbon to average 100 fits and 100 prediction passes, then compute SCI per fit and per 1,000 predictions.
+
+On Linux, set up and launch from the repository root:
+
+```bash
+uv venv .venv
+uv pip install --python .venv/bin/python -r requirements-sustainability.txt
+npm install --prefix .venv/impact-framework --cache .venv/npm-cache @grnsft/if
+.venv/bin/jupyter notebook ProjectNotebook.ipynb
+```
+
+If the environment is already set up, run only the last command. In VS Code, select `.venv/bin/python` as the notebook kernel. A global Impact Framework installation on PATH also works.
+
+The Impact Framework simulation writes its manifests to `sustainability-results/`. Check the grid and hardware assumptions in the notebook before taking measurements for the report.
 
 ## Dependencies
 
@@ -148,3 +167,10 @@ Not yet completed:
 - Exact resolution of the stored-versus-reproduced Q3 fairness discrepancy
 - Independent human review of Q7 and final submission coordination
 - Free exploration
+
+- Sustainability experiment in the main notebook
+
+Not yet completed:
+
+- Explainability analysis
+- Natural-language explanation interface

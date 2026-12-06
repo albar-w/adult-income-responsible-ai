@@ -1,0 +1,3 @@
+-r requirements.txt
+codecarbon>=3.0,<4
+PyYAML>=6,<7
