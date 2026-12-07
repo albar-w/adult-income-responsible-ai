@@ -1,3 +1,5 @@
+> Historical record from the earlier edition. Current binary-age results, blockers and commands: [final integration audit](FINAL_INTEGRATION_AUDIT.md), [presentation guide](PRESENTATION_GUIDE.md), and [reproduction README](../../explainability/README.md). Historical values below are preserved, not current presentation results.
+
 # Reproducibility and publication finalization — 1 December 2026
 
 No additional environment experiment, model fit, generation, commit, push or PR

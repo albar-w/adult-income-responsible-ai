@@ -1,3 +1,5 @@
+HISTORICAL EDITION: preserved source-qualified evidence. For final binary-age results use FINAL_INTEGRATION_AUDIT.md and PRESENTATION_GUIDE.md.
+
 HISTORICAL AUDIT RECORD - 2026-11-28; publication statements below refer to that audit stage.
 Current publication and ownership status: TEAM_HANDOVER.md.
 

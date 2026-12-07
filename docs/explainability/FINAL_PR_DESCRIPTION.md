@@ -1,0 +1,9 @@
+# Update Q6 and Q7 for final binary Age and merged Q4 models
+
+The shared Age definition is now ≤37/>37 and Jaycie’s Q4 update is merged in main. This integration preserves all earlier contribution commits and historical evidence, adapts fitted-object extraction to the new notebook layout, and regenerates Q6/Q7 and all three reader notebooks from the actual new Q1/Q4 fits.
+
+At ε=3, the private model has 86.04% accuracy and 68.45% positive-class F1. Of 115 errors with confidence ≥0.90, none is corrected by restoring both sensitive inputs. All seven selected SHAP illustrations change. Fresh local Gemma generation yields 9/22 automatic prose passes, 7/22 deliveries after assistant review and 22/22 valid bounded fact selections. Templates and fallbacks are labeled explicitly.
+
+Validation: two fresh Q1/Q3/Q4 training runs; matching named tree fields, preprocessors, predictions, probabilities and Q3 mixture weights/oracles; 22 identical Q6 aggregate tables; repeated SHAP/additivity checks; all three notebooks execute in fresh kernels and in an export without data or caches; 63 tests pass; dependency and Git whitespace checks pass. No teammate notebook is changed relative to main. Complete evidence and presentation script are in `docs/explainability/FINAL_INTEGRATION_AUDIT.md` and `PRESENTATION_GUIDE.md`.
+
+This PR includes the prior unmerged Q6/Q7 contribution, the preserved December 1 audit, and the final binary-age update. It excludes raw auditor records, fitted models, generated logs and data. Q5/Q8 remain on old age bands; Q3’s saved fairness output differs from two reproducible local fits. Those upstream issues are documented and do not feed the Q1/Q4 trees explained here. Independent human language review remains pending. Scope this as Q6/Q7 integration, not whole-project scientific sign-off.

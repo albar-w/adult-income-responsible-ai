@@ -1,3 +1,5 @@
+HISTORICAL EDITION: preserved source-qualified evidence. For final binary-age results use FINAL_INTEGRATION_AUDIT.md and PRESENTATION_GUIDE.md.
+
 LOCAL LLM REVIEW - development history and real-team evidence
 
 Case numbers are evaluation order, not source row IDs. Raw generations/payloads

@@ -1,3 +1,5 @@
+HISTORICAL EDITION: preserved source-qualified evidence. For final binary-age results use FINAL_INTEGRATION_AUDIT.md and PRESENTATION_GUIDE.md.
+
 EXERCISES 6 AND 7 - REAL TEAM EXPERIMENTS, VERSION 57c0b28
 November 28, 2026. Provisional: preserves the current eight-group Age methods.
 The professor has not confirmed whether binarize means two categories or

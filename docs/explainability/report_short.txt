@@ -1,3 +1,5 @@
+HISTORICAL EDITION: preserved source-qualified evidence. For final binary-age results use FINAL_INTEGRATION_AUDIT.md and PRESENTATION_GUIDE.md.
+
 EXERCISES 6 AND 7 - CONCISE REPORT CANDIDATE
 Source tree 57c0b28; provisional pending the shared Age decision.
 

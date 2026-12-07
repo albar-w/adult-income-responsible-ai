@@ -4,24 +4,13 @@ This project studies an end-to-end machine-learning pipeline using the UCI Adult
 
 ## Read the Q6/Q7 results online
 
-For installation, independent reproduction and rerunning after team changes, start
-with the [Q6/Q7 team handover](docs/explainability/TEAM_HANDOVER.md).
+For the final binary-age Q6/Q7 contribution, start with the [presentation guide](docs/explainability/PRESENTATION_GUIDE.md), [final audit](docs/explainability/FINAL_INTEGRATION_AUDIT.md), and [reproduction instructions](explainability/README.md).
 
-These separate executed review editions include saved tables, plots and limited
-explanation excerpts. They can be read on GitHub without installing dependencies,
-retraining models or starting LM Studio:
+1. [Project and final Age](notebooks/review/01_Project_and_Age_executed.ipynb)
+2. [Exercise 6 results and SHAP illustrations](notebooks/review/02_Exercise6_Results_executed.ipynb)
+3. [Exercise 7 actual new Gemma explanations](notebooks/review/03_Exercise7_Language_executed.ipynb)
 
-1. [Project, privacy and Age comparison](notebooks/review/01_Project_and_Age_executed.ipynb)
-2. [Exercise 6 results and seven SHAP illustrations](notebooks/review/02_Exercise6_Results_executed.ipynb)
-3. [Exercise 7 actual Gemma answers and validation examples](notebooks/review/03_Exercise7_Language_executed.ipynb)
-
-The evidence is pinned to upstream `57c0b28`. Review copies retain aggregate
-outputs and explicitly limited excerpts; complete source-row records, sensitive
-input values, raw LLM logs and fitted models remain local. Redaction is not
-anonymization or a formal privacy guarantee. [Disclosure and regeneration policy](notebooks/review/README.md).
-
-For reproduction, use the **output-free** notebooks in [notebooks/](notebooks/)
-and the [VS Code review guide](docs/explainability/REVIEW_GUIDE.md).
+These executed review copies use upstream `c54a412` with Age **≤37 / >37**. Canonical notebooks in `notebooks/` are output-free. [Historical review notebooks](notebooks/history/57c0b28/) and all previous reproduction evidence remain preserved. Only aggregates and limited reviewed excerpts are published; full auditor records and fitted models stay local. Redaction is not anonymization or a formal privacy guarantee.
 
 ## Current Project Scope
 
@@ -31,7 +20,7 @@ The baseline `ProjectNotebook.ipynb` implements:
 - Missing and unknown-value handling
 - Removal of redundant features
 - Stratified train, validation, and test splitting
-- Training-only age binning
+- Training-median binary Age representation
 - One-hot encoding of categorical features
 - Decision-tree classification
 - Hyperparameter tuning with five-fold stratified cross-validation
@@ -42,7 +31,7 @@ The baseline `ProjectNotebook.ipynb` implements:
 
 `Question04_Privacy.ipynb` implements privacy. The `explainability/` module and
 walkthroughs implement versioned Q6/Q7 analysis and local language interfaces.
-Sustainability, private+fair integration and final shared-Age decisions remain pending.
+The final Age threshold is 37. Q5/Q8 still require owner updates to match it.
 
 The sustainability analysis is at the end of the main notebook. Questions 4, 5, and 8 have separate notebooks.
 
@@ -77,7 +66,7 @@ The data is divided into:
 - 16% validation data
 - 20% test data
 
-A decision tree learns the age-bin boundaries using only the training set. Categorical variables are then one-hot encoded.
+The training-set median age, 37, defines exactly two groups: age ≤37 and age >37. Categorical variables are then one-hot encoded. The supervised threshold trial is exploratory and overwritten before fitting.
 
 The classifier’s parameters are selected using five-fold stratified cross-validation, optimized for the positive-class F1-score. The validation set is used for fairness-model selection, while the test set is reserved for final evaluation.
 
@@ -148,29 +137,6 @@ The main dependencies are:
 
 ## Project Status
 
-This repository is a work in progress.
+Q1/Q3 classification and fairness, Q2 sustainability, Q4 privacy, Q5 private+fair, Q6/Q7 explainability and language, and Q8 exploration implementations are present. Q1/Q3/Q4 share the final binary Age contract. Updated Q6/Q7 contributions have been reproduced with two fresh training runs and clean-kernel reader execution.
 
-Implemented (current results remain subject to final team review):
-
-- Classification pipeline
-- Cross-validation and parameter tuning
-- Baseline fairness assessment
-- Fairness-aware classifier
-- Local differential privacy and private classifier (Q4)
-- Explainability and natural-language interface (Q6/Q7), with online review copies
-
-Not yet completed:
-
-- Sustainability analysis
-- Private and fair classifier
-- Final shared Age definition and any resulting coordinated refits
-- Exact resolution of the stored-versus-reproduced Q3 fairness discrepancy
-- Independent human review of Q7 and final submission coordination
-- Free exploration
-
-- Sustainability experiment in the main notebook
-
-Not yet completed:
-
-- Explainability analysis
-- Natural-language explanation interface
+Whole-project blockers remain: Q5/Q8 still use the old age bands; Q5’s final bound and manually entered epsilon table need owner validation; Q3’s saved fairness output differs from two reproducible local fits. Independent human review of new language examples remains pending. See the final audit for exact scope and results.

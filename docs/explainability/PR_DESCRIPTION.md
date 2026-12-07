@@ -1,3 +1,5 @@
+> Historical record from the earlier edition. Current binary-age results, blockers and commands: [final integration audit](FINAL_INTEGRATION_AUDIT.md), [presentation guide](PRESENTATION_GUIDE.md), and [reproduction README](../../explainability/README.md). Historical values below are preserved, not current presentation results.
+
 # Add Exercises 6/7 explanations and executed review notebooks
 
 Audits the actual Q4 private classifiers on 6,513 aligned test individuals using
