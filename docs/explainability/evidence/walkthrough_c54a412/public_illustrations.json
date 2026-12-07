@@ -1,0 +1,30 @@
+[
+  {
+    "title": "A \u2014 Error corrected after restoration",
+    "figure": "public_corrected_error.png"
+  },
+  {
+    "title": "B \u2014 New error after restoration",
+    "figure": "public_introduced_error.png"
+  },
+  {
+    "title": "C \u2014 Lower confidence, same wrong prediction",
+    "figure": "public_reduced_wrong_confidence_same_prediction.png"
+  },
+  {
+    "title": "D \u2014 Higher confidence in a wrong prediction",
+    "figure": "public_increased_wrong_confidence.png"
+  },
+  {
+    "title": "E \u2014 No change for this error",
+    "figure": "public_no_effect_on_error.png"
+  },
+  {
+    "title": "F \u2014 High-confidence false positive",
+    "figure": "public_high_confidence_FP.png"
+  },
+  {
+    "title": "G \u2014 High-confidence false negative",
+    "figure": "public_high_confidence_FN.png"
+  }
+]

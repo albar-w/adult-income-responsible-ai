@@ -144,9 +144,9 @@ def make_comparison_figure(summary, comparison, output, source_commit):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--inputs", type=Path, default=Path("results/team_57c0b28/inputs"))
-    parser.add_argument("--output", type=Path, default=Path("results/team_57c0b28/analysis"))
-    parser.add_argument("--evidence", type=Path, default=Path("docs/explainability/evidence/team_57c0b28"))
+    parser.add_argument("--inputs", type=Path, default=Path("results/team_c54a412/inputs"))
+    parser.add_argument("--output", type=Path, default=Path("results/team_c54a412/analysis"))
+    parser.add_argument("--evidence", type=Path, default=Path("docs/explainability/evidence/team_c54a412"))
     args = parser.parse_args()
     run_team(args.inputs, args.output, args.evidence)
 

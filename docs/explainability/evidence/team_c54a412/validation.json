@@ -1,0 +1,16 @@
+{
+  "pytest": "63 passed in 9.66s",
+  "pip_check": "No broken requirements found",
+  "all_lockfile_versions_match_installed": true,
+  "git_diff_check": "passed",
+  "clean_kernel_contribution_notebooks": 3,
+  "clean_reader_export": "passed with no data, .git, models or existing results",
+  "two_fresh_upstream_model_runs": true,
+  "repeated_Q6_aggregate_tables_identical": 22,
+  "reviewed_new_public_waterfalls": 7,
+  "visual_review": "seven public SHAP projections and comparison chart inspected; no clipping or omitted labels observed",
+  "publication_scan_flags": [],
+  "publication_scope": "aggregates and selected reviewed user excerpts; full auditor records and models ignored; pattern scan does not prove anonymity",
+  "upstream_notebook_blobs_unchanged": true,
+  "no_push_merge_or_PR": true
+}

@@ -23,6 +23,10 @@ def main():
     parser.add_argument('--data',type=Path,default=Path('adult.data'))
     parser.add_argument('--evidence',type=Path,default=Path('docs/explainability/evidence/source_only_57c0b28'))
     parser.add_argument('--source-commit',default='57c0b28e6a82600b78bc67f40c6718ef6ebbdf0b')
+    # This historical full-training protocol is pinned to 57c0b28 and includes
+    # its exploratory Age comparison. Refuse a mixed-source run after integration.
+    if any('X_train["age"].median()' in ''.join(c['source']) for c in json.loads(Path('ProjectNotebook.ipynb').read_text())['cells']):
+        parser.error('Historical source-only protocol requires the 57c0b28 checkout. For final training use team_inputs/team_experiments with fresh paths; for cache-free final reader execution use explainability.final_reader_check.')
     a=parser.parse_args();source=Path.cwd();target=Path(tempfile.mkdtemp(prefix='h420-source-only-'))
     for name in ['explainability','tests','notebooks','docs']:
         shutil.copytree(source/name,target/name,ignore=shutil.ignore_patterns('__pycache__','.pytest_cache'))

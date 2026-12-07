@@ -1,0 +1,30 @@
+{
+  "all_common_aggregate_csvs_identical": true,
+  "compared_files": [
+    "epsilon_2_summary.csv",
+    "private_thresholds_and_restorations.csv",
+    "epsilon_3_stratified_summary.csv",
+    "privacy_reported_counts.csv",
+    "privacy_estimated_counts.csv",
+    "five_condition_metrics.csv",
+    "baseline_fairness_test_summary.csv",
+    "epsilon_1_stratified_summary.csv",
+    "privacy_count_results.csv",
+    "epsilon_5_stratified_summary.csv",
+    "epsilon_2_stratified_summary.csv",
+    "epsilon_1_summary.csv",
+    "baseline_fairness_validation.csv",
+    "baseline_private_comparison.csv",
+    "privacy_test_summary.csv",
+    "epsilon_3_summary.csv",
+    "epsilon_1_shap_importance.csv",
+    "epsilon_2_shap_importance.csv",
+    "epsilon_3_shap_importance.csv",
+    "epsilon_5_shap_importance.csv",
+    "privacy_true_counts.csv",
+    "epsilon_5_summary.csv"
+  ],
+  "n_files": 22,
+  "training_runs": "two separate empty input directories; full retraining; identical named fitted tree fields, predictions and probabilities",
+  "not_a_new_environment_install": true
+}

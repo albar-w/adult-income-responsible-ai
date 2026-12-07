@@ -18,6 +18,16 @@ def main():
     namespace = {}
     output = Path("results/reproduction")
     output.mkdir(parents=True, exist_ok=True)
+    if any('X_train["age"].median()' in ''.join(c['source']) for c in notebook['cells']):
+        from .team_inputs import execute_baseline
+        result=execute_baseline(output)
+        for name in ['test_summary','fairness_results']:
+            result[name].to_csv(output/f'{name}.csv')
+        (output/'parameters.json').write_text(json.dumps({'best_params':result['best_params'],
+            'selected_bound':result['best_bound'],'age_threshold':result['threshold'],
+            'note':'Final binary-Age Q1/Q3, clean kernel; Q2 hardware measurement excluded; grid workers two'},indent=2)+'\n')
+        print(result['test_summary'].to_string())
+        return
     # Ignore display-only EDA and plots. Execute every modelling cell unchanged,
     # except resource-limited parallelism. Bare expressions are not displayed.
     for i in [0, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 39, 40, 41, 42, 43, 44]:

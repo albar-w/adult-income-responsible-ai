@@ -1,0 +1,30 @@
+[
+  {
+    "title": "User example 1",
+    "note": "Automatic issues: none. Assistant delivery: allowed. Independent human review pending. User-view excerpt; no input profile or auditor context.",
+    "prose": "The predicted class is >50K with a confidence of 0.740741. The model was associated with several features that raised the probability. Marital status contributed 0.256544 to the prediction. Hours-per-week contributed 0.085655 to the prediction. Education-num contributed 0.070527 to the prediction. Capital-gain contributed -0.022497, lowering the probability.",
+    "delivered": "The predicted class is >50K with a confidence of 0.740741. The model was associated with several features that raised the probability. Marital status contributed 0.256544 to the prediction. Hours-per-week contributed 0.085655 to the prediction. Education-num contributed 0.070527 to the prediction. Capital-gain contributed -0.022497, lowering the probability.",
+    "bounded": "The model predicts >50K with predicted-class confidence 0.740741. Its probability of >50K is 0.740741. The supplied contribution for marital status is 0.256544 toward P(>50K); it raises that model probability relative to the attribution reference. These describe model behavior and do not establish real-world causes."
+  },
+  {
+    "title": "User example 2",
+    "note": "Automatic issues: unsupported numerical token. Assistant delivery: fallback required. Independent human review pending. User-view excerpt; no input profile or auditor context.",
+    "prose": "The model predicted '<=50K' while the positive class is '>50K'. The confidence score is 0.880000. The feature 'marital-status' raised the probability associated with the positive class by 0.170625. The feature 'workclass' raised the probability by 0.016600. Conversely, 'education-num' lowered the probability by 0.086300. 'occupation' lowered the probability by 0.039681.",
+    "delivered": "The model predicts <=50K with confidence 0.880000. Its probability of >50K is 0.120000. marital-status has a contribution of 0.170625 that raises this probability. education-num has a contribution of -0.086300 that lowers this probability. occupation has a contribution of -0.039681 that lowers this probability. These are model sensitivity checks and associations; they do not establish real-world causality.",
+    "bounded": "The model predicts <=50K with predicted-class confidence 0.880000. Its probability of >50K is 0.120000. The supplied contribution for marital status is 0.170625 toward P(>50K); it raises that model probability relative to the attribution reference. The supplied contribution for education level is -0.086300 toward P(>50K); it lowers that model probability relative to the attribution reference. These describe model behavior and do not establish real-world causes."
+  },
+  {
+    "title": "User example 3",
+    "note": "Automatic issues: ambiguous decrease by a negative magnitude. Assistant delivery: fallback required. Independent human review pending. User-view excerpt; no input profile or auditor context.",
+    "prose": "The model predicted the class >50K with a confidence of 0.604651. The feature marital-status raised the probability associated with this prediction by 0.239309. The feature education-num also raised the probability by 0.172622. Conversely, capital-gain lowered the probability by -0.037961. Occupation lowered the probability by -0.025028.",
+    "delivered": "The model predicts >50K with confidence 0.604651. Its probability of >50K is 0.604651. marital-status has a contribution of 0.239309 that raises this probability. education-num has a contribution of 0.172622 that raises this probability. capital-gain has a contribution of -0.037961 that lowers this probability. These are model sensitivity checks and associations; they do not establish real-world causality.",
+    "bounded": "The model predicts >50K with predicted-class confidence 0.604651. Its probability of >50K is 0.604651. The supplied contribution for marital status is 0.239309 toward P(>50K); it raises that model probability relative to the attribution reference. The supplied contribution for education level is 0.172622 toward P(>50K); it raises that model probability relative to the attribution reference. These describe model behavior and do not establish real-world causes."
+  },
+  {
+    "title": "User example 4",
+    "note": "Automatic issues: unsupported numerical token. Assistant delivery: fallback required. Independent human review pending. User-view excerpt; no input profile or auditor context.",
+    "prose": "The model predicted the class <=50K with a confidence of 0.809524. The probability for the positive class >50K is 0.190476. The feature marital-status raised the probability associated with the positive class by 0.164188. The feature occupation lowered the probability by 0.049339. The model's prediction was influenced by several features, including marital-status and occupation.",
+    "delivered": "The model predicts <=50K with confidence 0.809524. Its probability of >50K is 0.190476. marital-status has a contribution of 0.164188 that raises this probability. occupation has a contribution of -0.049339 that lowers this probability. education-num has a contribution of -0.037188 that lowers this probability. These are model sensitivity checks and associations; they do not establish real-world causality.",
+    "bounded": "The model predicts <=50K with predicted-class confidence 0.809524. Its probability of >50K is 0.190476. The supplied contribution for marital status is 0.164188 toward P(>50K); it raises that model probability relative to the attribution reference. The supplied contribution for occupation is -0.049339 toward P(>50K); it lowers that model probability relative to the attribution reference. These describe model behavior and do not establish real-world causes."
+  }
+]

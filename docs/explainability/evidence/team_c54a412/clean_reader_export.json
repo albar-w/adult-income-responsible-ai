@@ -1,0 +1,18 @@
+{
+  "no_git_directory": true,
+  "no_dataset_file": true,
+  "no_preexisting_results_or_model_caches": true,
+  "separate_fresh_kernel_per_notebook": true,
+  "exit_code": 0,
+  "executed_code_cells": {
+    "03_Exercise7_Language_executed": 3,
+    "02_Exercise6_Results_executed": 5,
+    "01_Project_and_Age_executed": 5
+  },
+  "scope": "reader notebooks only; consumes committed aggregates and limited reviewed excerpts; no training or LLM generation",
+  "source_sha256": {
+    "03_Exercise7_Language.ipynb": "8ce35d7368f06fdfdce1e66fde187ec9fc67bb6d27b86b132932eef05194eb3b",
+    "01_Project_and_Age.ipynb": "2ce498f43b19711c546b9bff5015251ab806dc8a4155f0f32a8bcdd87567db6e",
+    "02_Exercise6_Results.ipynb": "89bc69cb0f514066d002f52a5cd6c5d3a5e17c28acd873e97547aa21d7bfccc5"
+  }
+}

@@ -107,7 +107,7 @@ def execute_privacy(output):
     return joblib.load(export_path)
 
 
-def execute_baseline(output):
+def execute_baseline_legacy(output):
     """All baseline/fairness modelling cells, identical to first reproduction."""
     import matplotlib
     matplotlib.use("Agg")
@@ -140,6 +140,44 @@ def execute_baseline(output):
     return result
 
 
+def execute_baseline(output):
+    """Fresh kernel: every Q1/Q3 code cell, including EDA and both Age trials.
+
+    Q2 power measurements require the owner's hardware and are outside Q6/Q7.
+    Only GridSearchCV worker count changes; no model/search/RNG changes.
+    """
+    import nbformat
+    from nbclient import NotebookClient
+    from jupyter_client import KernelManager
+    source = Path("ProjectNotebook.ipynb")
+    if 'X_train["age"].median()' not in source.read_text().replace('\\"', '"'):
+        return execute_baseline_legacy(output)
+    before = sha256(source)
+    book = nbformat.read(source, as_version=4)
+    stop = next(i for i,c in enumerate(book.cells) if c.cell_type == 'code' and 'from codecarbon import' in c.source)
+    book.cells = book.cells[:stop]
+    for cell in book.cells:
+        if cell.cell_type == 'code':
+            cell.outputs, cell.execution_count = [], None
+            cell.source = cell.source.replace('n_jobs=-1', 'n_jobs=2')
+    export = (output/'baseline_runtime.joblib').resolve()
+    book.cells.append(nbformat.v4.new_code_cell("""import joblib
+raw_test = adult.drop(columns='income').loc[y_test.index].copy()
+raw_test['age_bin'] = pd.cut(raw_test.pop('age'), bins)
+joblib.dump({k:globals()[k] for k in ['final_model','encoder','y_train','y_val','y_test',
+'X_train','X_val','X_test','fair_model','fair_test_binary','test_summary','fairness_results',
+'best_params','best_bound','bins','threshold','raw_test','baseline_test_pred']}, """+repr(str(export))+')'))
+    manager = KernelManager(kernel_name='python3')
+    manager.kernel_spec.argv = [sys.executable,'-m','ipykernel_launcher','-f','{connection_file}']
+    try:
+        NotebookClient(book,km=manager,timeout=1200,resources={'metadata':{'path':str(Path.cwd())}}).execute()
+    finally:
+        if manager.has_kernel: manager.shutdown_kernel(now=True)
+    nbformat.write(book, output/'ProjectNotebook.Q1_Q3.executed.ipynb')
+    assert sha256(source) == before
+    return joblib.load(export)
+
+
 def build_bundles(privacy, baseline, output, source_commit=None):
     """Prove identity/order using source IDs, labels, source features and bins."""
     source_hash = sha256("adult.data")
@@ -154,13 +192,26 @@ def build_bundles(privacy, baseline, output, source_commit=None):
     clean = privacy["clean_features"].loc[ids]
     expected = source.drop(columns=["fnlwgt", "education", "age", "income"]).loc[ids]
     pd.testing.assert_frame_equal(clean.drop(columns="age_band"), expected)
-    reconstructed = pd.cut(source.loc[ids, "age"], bins=privacy["age_edges"], labels=privacy["age_bands"], right=False)
+    reconstructed = pd.cut(source.loc[ids, "age"], bins=privacy["age_edges"], labels=privacy["age_bands"], right=len(privacy["age_bands"]) == 2)
     np.testing.assert_array_equal(clean.age_band.astype(str), reconstructed.astype(str))
     baseline_input = baseline["raw_test"]
     pd.testing.assert_frame_equal(baseline_input.drop(columns="age_bin"), expected)
     np.testing.assert_array_equal(baseline_input.age_bin,
         pd.cut(source.loc[ids, "age"], bins=baseline["bins"], include_lowest=True))
-    commit = source_commit or subprocess.check_output(["git", "rev-parse", "origin/main"], text=True).strip()
+    if len(privacy['age_bands']) == 2:
+        if privacy['age_edges'] != [-np.inf,37,np.inf] or baseline['bins'] != [-np.inf,37,np.inf]:
+            raise ValueError('Final Age contract is <=37/>37')
+        median = float(source.loc[privacy['X_train'].index,'age'].median())
+        assert median == 37 and baseline['threshold'] == median
+        np.testing.assert_array_equal(clean.age_band.eq('>37'), baseline_input.age_bin.map(lambda x:x.left == 37).astype(bool))
+        for split in ['train','val','test']:
+            pd.testing.assert_series_equal(privacy[f'y_{split}'],baseline[f'y_{split}'])
+        splits = [set(privacy[f'X_{s}'].index) for s in ['train','val','test']]
+        assert not (splits[0]&splits[1] or splits[0]&splits[2] or splits[1]&splits[2])
+        assert set.union(*splits) == set(source.index)
+    commit = source_commit or "origin/main"
+    if subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], capture_output=True).returncode == 0:
+        commit = subprocess.check_output(["git", "rev-parse", commit], text=True).strip()
     git_available = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], capture_output=True).returncode == 0
     if git_available:
         for name in ["ProjectNotebook.ipynb", "Question04_Privacy.ipynb"]:
@@ -170,10 +221,11 @@ def build_bundles(privacy, baseline, output, source_commit=None):
     common = {"team_commit": commit, "dataset_sha256": source_hash,
         "privacy_notebook_sha256": sha256("Question04_Privacy.ipynb"),
         "baseline_notebook_sha256": sha256("ProjectNotebook.ipynb"),
-        "status": "provisional team Age definitions; professor interpretation awaiting confirmation",
+        "status": "final binary Age <=37/>37" if len(privacy["age_bands"]) == 2 else "historical provisional multi-band Age",
         "source_verification": "git blobs plus notebook hashes" if git_available else "declared source commit; notebook hashes recorded; no git object verification",
         "sample_id": "zero-based source adult.data row index",
         "split_seed": 42, "split_sizes": [len(privacy[f"X_{s}"]) for s in ["train", "val", "test"]],
+        "ordered_split_sha256": {s: hashlib.sha256(np.asarray(privacy[f"X_{s}"].index,dtype="<i8").tobytes()).hexdigest() for s in ["train","val","test"]},
         "test_id_order_sha256": hashlib.sha256(np.asarray(ids, dtype='<i8').tobytes()).hexdigest()}
     if set(privacy["_captured_models"]) != set(privacy["reports_by_epsilon"]):
         raise ValueError("Some privatized configurations lack a captured fitted model; inspect notebook extraction hooks")
@@ -192,7 +244,7 @@ def build_bundles(privacy, baseline, output, source_commit=None):
             joint_categories=joint_categories,
             p=float(np.exp(epsilon)/(np.exp(epsilon)+joint_categories-1)), q=float(1/(np.exp(epsilon)+joint_categories-1)),
             rng_seed=42, rng_draw_order=list(privacy["reports_by_epsilon"]),
-            age_definition={"edges": ["-inf" if x == -np.inf else "inf" if x == np.inf else x for x in privacy["age_edges"]], "right": False, "bands": privacy["age_bands"]},
+            age_definition={"edges": ["-inf" if x == -np.inf else "inf" if x == np.inf else x for x in privacy["age_edges"]], "right": len(privacy["age_bands"]) == 2, "bands": privacy["age_bands"]},
             search_best_params=privacy["_captured_searches"][epsilon].best_params_,
             search_cv_f1=float(privacy["_captured_searches"][epsilon].best_score_), model_params=model.get_params())
         joblib.dump({"view": view, "noisy": noisy, "original": clean, "labels": privacy["y_test"], "metadata": metadata},
@@ -218,7 +270,7 @@ def build_bundles(privacy, baseline, output, source_commit=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("results/team_57c0b28/inputs"))
+    parser.add_argument("--output", type=Path, default=Path("results/team_c54a412/inputs"))
     parser.add_argument("--reuse-executed", action="store_true", help="Rebuild adapters from trusted local runtime snapshots")
     parser.add_argument("--source-commit", help="Source tree ref; required for a source-only export without git")
     args = parser.parse_args()

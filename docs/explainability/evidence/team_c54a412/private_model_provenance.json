@@ -1,0 +1,286 @@
+[
+  {
+    "team_commit": "c54a4126a52b183b58591bd5b3d5ae48fecdf518",
+    "dataset_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "privacy_notebook_sha256": "30922db8adeb05eb439a5c2dce9dfd6991b87d999b4b561d2c2b535eb9ea638c",
+    "baseline_notebook_sha256": "b65fec5e870f986f75ca6fb377e7e7e884f54ad2ff67b3b984158b5b157d5d40",
+    "status": "final binary Age <=37/>37",
+    "source_verification": "git blobs plus notebook hashes",
+    "sample_id": "zero-based source adult.data row index",
+    "split_seed": 42,
+    "split_sizes": [
+      20838,
+      5210,
+      6513
+    ],
+    "ordered_split_sha256": {
+      "train": "1c2faf908131f074bf73150615541dca40dfc22fdd3e8247d1fd7ab58d154d5e",
+      "val": "0f70940721417bbf25540d9d2650fff10c7433a85766851528c7b10ca9506bb9",
+      "test": "9478b348adf8cea87295eb15a7b748cf6d95e6d962915fcd0e9153bdaa516a8b"
+    },
+    "test_id_order_sha256": "9478b348adf8cea87295eb15a7b748cf6d95e6d962915fcd0e9153bdaa516a8b",
+    "provenance": "Team c54a412 / epsilon 1; 2 Age categories",
+    "model_role": "private",
+    "sensitive_columns": [
+      "age_band",
+      "sex"
+    ],
+    "epsilon_total": 1,
+    "mechanism": "4-category joint-pair generalized randomized response; one epsilon for pair",
+    "joint_categories": 4,
+    "p": 0.4753668864186717,
+    "q": 0.17487770452710946,
+    "rng_seed": 42,
+    "rng_draw_order": [
+      3,
+      1,
+      2,
+      5
+    ],
+    "age_definition": {
+      "edges": [
+        "-inf",
+        37,
+        "inf"
+      ],
+      "right": true,
+      "bands": [
+        "\u226437",
+        ">37"
+      ]
+    },
+    "search_best_params": {
+      "tree__max_depth": null,
+      "tree__min_samples_leaf": 20
+    },
+    "search_cv_f1": 0.658143424559435,
+    "model_params": {
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "entropy",
+      "max_depth": null,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 20,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    }
+  },
+  {
+    "team_commit": "c54a4126a52b183b58591bd5b3d5ae48fecdf518",
+    "dataset_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "privacy_notebook_sha256": "30922db8adeb05eb439a5c2dce9dfd6991b87d999b4b561d2c2b535eb9ea638c",
+    "baseline_notebook_sha256": "b65fec5e870f986f75ca6fb377e7e7e884f54ad2ff67b3b984158b5b157d5d40",
+    "status": "final binary Age <=37/>37",
+    "source_verification": "git blobs plus notebook hashes",
+    "sample_id": "zero-based source adult.data row index",
+    "split_seed": 42,
+    "split_sizes": [
+      20838,
+      5210,
+      6513
+    ],
+    "ordered_split_sha256": {
+      "train": "1c2faf908131f074bf73150615541dca40dfc22fdd3e8247d1fd7ab58d154d5e",
+      "val": "0f70940721417bbf25540d9d2650fff10c7433a85766851528c7b10ca9506bb9",
+      "test": "9478b348adf8cea87295eb15a7b748cf6d95e6d962915fcd0e9153bdaa516a8b"
+    },
+    "test_id_order_sha256": "9478b348adf8cea87295eb15a7b748cf6d95e6d962915fcd0e9153bdaa516a8b",
+    "provenance": "Team c54a412 / epsilon 2; 2 Age categories",
+    "model_role": "private",
+    "sensitive_columns": [
+      "age_band",
+      "sex"
+    ],
+    "epsilon_total": 2,
+    "mechanism": "4-category joint-pair generalized randomized response; one epsilon for pair",
+    "joint_categories": 4,
+    "p": 0.7112345942275938,
+    "q": 0.09625513525746872,
+    "rng_seed": 42,
+    "rng_draw_order": [
+      3,
+      1,
+      2,
+      5
+    ],
+    "age_definition": {
+      "edges": [
+        "-inf",
+        37,
+        "inf"
+      ],
+      "right": true,
+      "bands": [
+        "\u226437",
+        ">37"
+      ]
+    },
+    "search_best_params": {
+      "tree__max_depth": null,
+      "tree__min_samples_leaf": 20
+    },
+    "search_cv_f1": 0.6517168322739193,
+    "model_params": {
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "entropy",
+      "max_depth": null,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 20,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    }
+  },
+  {
+    "team_commit": "c54a4126a52b183b58591bd5b3d5ae48fecdf518",
+    "dataset_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "privacy_notebook_sha256": "30922db8adeb05eb439a5c2dce9dfd6991b87d999b4b561d2c2b535eb9ea638c",
+    "baseline_notebook_sha256": "b65fec5e870f986f75ca6fb377e7e7e884f54ad2ff67b3b984158b5b157d5d40",
+    "status": "final binary Age <=37/>37",
+    "source_verification": "git blobs plus notebook hashes",
+    "sample_id": "zero-based source adult.data row index",
+    "split_seed": 42,
+    "split_sizes": [
+      20838,
+      5210,
+      6513
+    ],
+    "ordered_split_sha256": {
+      "train": "1c2faf908131f074bf73150615541dca40dfc22fdd3e8247d1fd7ab58d154d5e",
+      "val": "0f70940721417bbf25540d9d2650fff10c7433a85766851528c7b10ca9506bb9",
+      "test": "9478b348adf8cea87295eb15a7b748cf6d95e6d962915fcd0e9153bdaa516a8b"
+    },
+    "test_id_order_sha256": "9478b348adf8cea87295eb15a7b748cf6d95e6d962915fcd0e9153bdaa516a8b",
+    "provenance": "Team c54a412 / epsilon 3; 2 Age categories",
+    "model_role": "private",
+    "sensitive_columns": [
+      "age_band",
+      "sex"
+    ],
+    "epsilon_total": 3,
+    "mechanism": "4-category joint-pair generalized randomized response; one epsilon for pair",
+    "joint_categories": 4,
+    "p": 0.8700485065614078,
+    "q": 0.04331716447953073,
+    "rng_seed": 42,
+    "rng_draw_order": [
+      3,
+      1,
+      2,
+      5
+    ],
+    "age_definition": {
+      "edges": [
+        "-inf",
+        37,
+        "inf"
+      ],
+      "right": true,
+      "bands": [
+        "\u226437",
+        ">37"
+      ]
+    },
+    "search_best_params": {
+      "tree__max_depth": null,
+      "tree__min_samples_leaf": 20
+    },
+    "search_cv_f1": 0.671495604665802,
+    "model_params": {
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "entropy",
+      "max_depth": null,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 20,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    }
+  },
+  {
+    "team_commit": "c54a4126a52b183b58591bd5b3d5ae48fecdf518",
+    "dataset_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "privacy_notebook_sha256": "30922db8adeb05eb439a5c2dce9dfd6991b87d999b4b561d2c2b535eb9ea638c",
+    "baseline_notebook_sha256": "b65fec5e870f986f75ca6fb377e7e7e884f54ad2ff67b3b984158b5b157d5d40",
+    "status": "final binary Age <=37/>37",
+    "source_verification": "git blobs plus notebook hashes",
+    "sample_id": "zero-based source adult.data row index",
+    "split_seed": 42,
+    "split_sizes": [
+      20838,
+      5210,
+      6513
+    ],
+    "ordered_split_sha256": {
+      "train": "1c2faf908131f074bf73150615541dca40dfc22fdd3e8247d1fd7ab58d154d5e",
+      "val": "0f70940721417bbf25540d9d2650fff10c7433a85766851528c7b10ca9506bb9",
+      "test": "9478b348adf8cea87295eb15a7b748cf6d95e6d962915fcd0e9153bdaa516a8b"
+    },
+    "test_id_order_sha256": "9478b348adf8cea87295eb15a7b748cf6d95e6d962915fcd0e9153bdaa516a8b",
+    "provenance": "Team c54a412 / epsilon 5; 2 Age categories",
+    "model_role": "private",
+    "sensitive_columns": [
+      "age_band",
+      "sex"
+    ],
+    "epsilon_total": 5,
+    "mechanism": "4-category joint-pair generalized randomized response; one epsilon for pair",
+    "joint_categories": 4,
+    "p": 0.980186662653491,
+    "q": 0.006604445782169689,
+    "rng_seed": 42,
+    "rng_draw_order": [
+      3,
+      1,
+      2,
+      5
+    ],
+    "age_definition": {
+      "edges": [
+        "-inf",
+        37,
+        "inf"
+      ],
+      "right": true,
+      "bands": [
+        "\u226437",
+        ">37"
+      ]
+    },
+    "search_best_params": {
+      "tree__max_depth": null,
+      "tree__min_samples_leaf": 20
+    },
+    "search_cv_f1": 0.671243610376883,
+    "model_params": {
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "entropy",
+      "max_depth": null,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 20,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "random_state": 42,
+      "splitter": "best"
+    }
+  }
+]

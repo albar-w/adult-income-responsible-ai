@@ -1,0 +1,8 @@
+purpose,same_selected_source_row,new_positive_probability,old_positive_probability
+corrected_error,False,0.7407407407407407,0.12
+introduced_error,False,0.12,0.14285714285714285
+reduced_wrong_confidence_same_prediction,False,0.0,0.0967741935483871
+increased_wrong_confidence,False,0.5925925925925926,0.4857142857142857
+no_effect_on_error,False,0.6046511627906976,0.5151515151515151
+high_confidence_FP,False,1.0,1.0
+high_confidence_FN,False,0.0,0.0

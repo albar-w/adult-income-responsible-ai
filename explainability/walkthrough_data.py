@@ -120,9 +120,9 @@ def run(root, local, evidence, sample_size=256):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--team-root',type=Path,default=Path('results/team_57c0b28'))
-    p.add_argument('--local',type=Path,default=Path('results/walkthrough_57c0b28'))
-    p.add_argument('--evidence',type=Path,default=Path('docs/explainability/evidence/walkthrough_57c0b28'))
+    p.add_argument('--team-root',type=Path,default=Path('results/team_c54a412'))
+    p.add_argument('--local',type=Path,default=Path('results/walkthrough_c54a412'))
+    p.add_argument('--evidence',type=Path,default=Path('docs/explainability/evidence/walkthrough_c54a412'))
     a=p.parse_args();run(a.team_root,a.local,a.evidence)
 
 
