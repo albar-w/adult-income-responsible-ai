@@ -103,8 +103,12 @@ def definitions():
 
 
 def main():
+    if '--historical' not in sys.argv:
+        from .final_walkthroughs import main as final_main
+        return final_main()
+    sys.argv.remove('--historical')
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--execute',action='store_true');args=parser.parse_args()
-    out=Path('notebooks');out.mkdir(exist_ok=True)
+    out=Path('notebooks/history/57c0b28');out.mkdir(exist_ok=True)
     for name,cells in definitions().items():
         source=notebook(cells);nbf.write(source,out/name)
         if args.execute:

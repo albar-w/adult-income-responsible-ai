@@ -232,13 +232,18 @@ def redact_execution_diagnostics(book,local_log):
 
 
 def main():
+    if '--historical' not in sys.argv:
+        from .final_walkthroughs import main as final_main
+        if '--execute' not in sys.argv: sys.argv.append('--execute')
+        return final_main()
+    sys.argv.remove('--historical')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output',type=Path,default=Path('notebooks/review'))
+    parser.add_argument('--output',type=Path,default=Path('notebooks/history/57c0b28'))
     args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     from nbclient import NotebookClient
     from jupyter_client import KernelManager
     for i,name in enumerate(['01_Project_and_Age','02_Exercise6_Results','03_Exercise7_Language'],1):
-        canonical=Path('notebooks')/(name+'.ipynb');original=canonical.read_bytes()
+        canonical=Path('notebooks/history/57c0b28')/(name+'.ipynb');original=canonical.read_bytes()
         book=review_copy(canonical,i)
         manager=KernelManager(kernel_name='python3')
         manager.kernel_spec.argv=[sys.executable,'-m','ipykernel_launcher','-f','{connection_file}']

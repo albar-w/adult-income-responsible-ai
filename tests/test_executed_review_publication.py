@@ -24,9 +24,9 @@ def textual_outputs(book):
 def test_executed_review_copies_exist_and_have_no_private_payloads():
     names=['01_Project_and_Age','02_Exercise6_Results','03_Exercise7_Language']
     for name in names:
-        path=Path('notebooks/review')/(name+'_executed.ipynb')
+        path=Path('notebooks/history/57c0b28')/(name+'_executed.ipynb')
         book=nbformat.read(path,as_version=4);nbformat.validate(book)
-        canonical=Path('notebooks')/(name+'.ipynb')
+        canonical=Path('notebooks/history/57c0b28')/(name+'.ipynb')
         assert book.metadata.review_publication.canonical_source_sha256==hashlib.sha256(canonical.read_bytes()).hexdigest()
         assert book.metadata.review_publication.source_commit=='57c0b28'
         assert 'widgets' not in book.metadata
@@ -47,7 +47,7 @@ def test_executed_review_copies_exist_and_have_no_private_payloads():
 def test_review_copies_retain_expected_figures_and_excerpts():
     counts=[]
     table_counts=[]
-    for p in sorted(Path('notebooks/review').glob('*_executed.ipynb')):
+    for p in sorted(Path('notebooks/history/57c0b28').glob('*_executed.ipynb')):
         book=nbformat.read(p,as_version=4)
         outputs=[o for c in book.cells for o in c.get('outputs',[])]
         counts.append(sum('image/png' in o.get('data',{}) for o in outputs))
