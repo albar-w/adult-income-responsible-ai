@@ -105,7 +105,7 @@ def test_attributions_target_positive_not_negative_predicted_class():
 
 
 def test_real_executed_team_alignment_and_prediction_interfaces():
-    folder = Path('results/team_57c0b28/inputs')
+    folder = Path('results/team_c54a412/inputs')
     if not (folder/'baseline.joblib').exists():
         pytest.skip('Execute python -m explainability.team_inputs to enable the real-team replay test')
     baseline = joblib.load(folder/'baseline.joblib')

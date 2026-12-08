@@ -1,4 +1,5 @@
 """Verify clean-kernel reader execution from an export with no local caches."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -11,11 +12,17 @@ from .cli import write_json
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--with-tests',action='store_true',help='Also run tests in the tracked-file export without local caches')
+    args=parser.parse_args()
     root=Path.cwd()
     target=Path(tempfile.mkdtemp(prefix='h420-final-readers-'))
-    for name in ['explainability','docs','notebooks']:
-        shutil.copytree(root/name,target/name,ignore=shutil.ignore_patterns('__pycache__'))
-    shutil.copyfile(root/'ProjectNotebook.ipynb',target/'ProjectNotebook.ipynb')
+    tracked=subprocess.run(['git','ls-files','-z'],capture_output=True,check=True).stdout.decode().split('\0')
+    for name in filter(None,tracked):
+        source=root/name
+        if source.is_file():
+            destination=target/name;destination.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(source,destination)
     assert not any((target/n).exists() for n in ['.git','results','adult.data'])
     result=subprocess.run([sys.executable,'-m','explainability.final_walkthroughs','--execute'],cwd=target,capture_output=True,text=True)
     local=root/'results/team_c54a412';local.mkdir(exist_ok=True,parents=True)
@@ -27,9 +34,15 @@ def main():
         assert all(c['execution_count'] is not None and not any(o['output_type']=='error' for o in c['outputs']) for c in code)
         counts[path.stem]=len(code)
     assert len(counts)==3
+    test_result=None
+    if args.with_tests:
+        tests=subprocess.run([sys.executable,'-m','pytest','-q'],cwd=target,capture_output=True,text=True)
+        (local/'clean_reader_tests.log').write_text(tests.stdout+'\n'+tests.stderr)
+        if tests.returncode:raise RuntimeError('Tracked export tests failed; see local clean_reader_tests.log')
+        test_result=tests.stdout.strip().splitlines()[-1]
     write_json(root/'docs/explainability/evidence/team_c54a412/clean_reader_export.json',{
         'no_git_directory':True,'no_dataset_file':True,'no_preexisting_results_or_model_caches':True,
-        'separate_fresh_kernel_per_notebook':True,'exit_code':result.returncode,'executed_code_cells':counts,
+        'separate_fresh_kernel_per_notebook':True,'tracked_files_only':True,'export_tests':test_result,'exit_code':result.returncode,'executed_code_cells':counts,
         'scope':'reader notebooks only; consumes committed aggregates and limited reviewed excerpts; no training or LLM generation',
         'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/'notebooks').glob('*.ipynb')}})
     print('All three notebooks executed from cache-free, data-free source export')

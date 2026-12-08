@@ -24,11 +24,11 @@ def textual_outputs(book):
 def test_executed_review_copies_exist_and_have_no_private_payloads():
     names=['01_Project_and_Age','02_Exercise6_Results','03_Exercise7_Language']
     for name in names:
-        path=Path('notebooks/history/57c0b28')/(name+'_executed.ipynb')
+        path=Path('notebooks/review')/(name+'_executed.ipynb')
         book=nbformat.read(path,as_version=4);nbformat.validate(book)
-        canonical=Path('notebooks/history/57c0b28')/(name+'.ipynb')
+        canonical=Path('notebooks')/(name+'.ipynb')
         assert book.metadata.review_publication.canonical_source_sha256==hashlib.sha256(canonical.read_bytes()).hexdigest()
-        assert book.metadata.review_publication.source_commit=='57c0b28'
+        assert book.metadata.review_publication.source_commit=='c54a412'
         assert 'widgets' not in book.metadata
         code=[c for c in book.cells if c.cell_type=='code']
         assert code and all(c.execution_count is not None for c in code)
@@ -47,7 +47,7 @@ def test_executed_review_copies_exist_and_have_no_private_payloads():
 def test_review_copies_retain_expected_figures_and_excerpts():
     counts=[]
     table_counts=[]
-    for p in sorted(Path('notebooks/history/57c0b28').glob('*_executed.ipynb')):
+    for p in sorted(Path('notebooks/review').glob('*_executed.ipynb')):
         book=nbformat.read(p,as_version=4)
         outputs=[o for c in book.cells for o in c.get('outputs',[])]
         counts.append(sum('image/png' in o.get('data',{}) for o in outputs))
@@ -57,15 +57,15 @@ def test_review_copies_retain_expected_figures_and_excerpts():
         if p.name.startswith('02'):
             text=textual_outputs(book)
             assert text.count('### Illustration ')==7
-            assert 'not anonymization' in text
+            assert 'not anonymization' in '\n'.join(c.source for c in book.cells if c.cell_type=='markdown')
         if p.name.startswith('03'):
             text=textual_outputs(book)
-            assert text.count('### Language excerpt ')==5
-            assert text.count('<blockquote>')==9  # four prose, two fallbacks, two bounded texts, one failure sentence
-            assert 'single-sentence excerpt' in text and 'Redaction' in text
-            assert 'assistant review' in text and 'human review' in text
-    assert counts==[1,12,0]
-    assert table_counts==[8,8,2]
+            assert text.count('### User example ')==4
+            assert text.count('<blockquote>')==12
+            assert 'human review' in text.lower()
+    assert counts==[1,11,0]
+    assert table_counts==[7,7,2]
+
 
 
 def test_waterfall_projection_is_exact_and_omits_restricted_feature_detail():

@@ -1,7 +1,0 @@
-Select evidence facts for a concise explanation. Return only JSON
-with prediction_fact='prediction', probability_fact='positive_probability',
-feature_facts (one or two supplied feature IDs) and restoration_fact (one supplied
-restoration ID, or 'none'). Prefer the strongest features and, for an auditor,
-a restoration that changes the outcome. Do not repeat feature IDs.
-The sentences will be rendered deterministically, not paraphrased by you.
-Only supplied facts exist. User catalogs contain no auditor-only information.

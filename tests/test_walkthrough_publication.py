@@ -34,7 +34,9 @@ def test_restoration_casebook_missing_or_empty_is_explicit(tmp_path,state):
 
 def test_missing_language_records_are_not_silently_skipped(tmp_path):
     seen=[]
-    namespace={'LOCAL':tmp_path,'E':tmp_path,'TEAM':Path('docs/explainability/evidence/team_57c0b28'),
+    aggregate=tmp_path/'aggregate';aggregate.mkdir()
+    (aggregate/'language_evaluation_summary.json').write_text('{}')
+    namespace={'LOCAL':tmp_path,'E':tmp_path,'TEAM':aggregate,
                'pd':pd,'json':json,'display':seen.append,'Markdown':str,'JSON':lambda x:x}
     for kind,text in definitions()['03_Exercise7_Language.ipynb']:
         if kind=='code' and text.startswith(('lang=','old_file=','record_file=')):

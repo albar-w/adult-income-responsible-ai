@@ -1,9 +1,0 @@
-configuration,metric,reference,delta_ci_low,delta_ci_high,bootstrap_repeats,seed,interpretation
-A_tree_multiband,accuracy,A_tree_multiband,0.0,0.0,1000,20261128,paired validation resampling; conditional on trained models; exploratory
-A_tree_multiband,positive_f1,A_tree_multiband,0.0,0.0,1000,20261128,paired validation resampling; conditional on trained models; exploratory
-B_fixed_multiband,accuracy,A_tree_multiband,-0.008637236084452993,0.005950095969289859,1000,20261128,paired validation resampling; conditional on trained models; exploratory
-B_fixed_multiband,positive_f1,A_tree_multiband,-0.01571313005885231,0.019684212715446077,1000,20261128,paired validation resampling; conditional on trained models; exploratory
-C_tree_binary,accuracy,A_tree_multiband,-0.004222648752399194,0.00960172744721693,1000,20261128,paired validation resampling; conditional on trained models; exploratory
-C_tree_binary,positive_f1,A_tree_multiband,-0.004846903661492693,0.027338647900640996,1000,20261128,paired validation resampling; conditional on trained models; exploratory
-D_fixed_binary35,accuracy,A_tree_multiband,-0.006142034548944353,0.004798464491362678,1000,20261128,paired validation resampling; conditional on trained models; exploratory
-D_fixed_binary35,positive_f1,A_tree_multiband,-0.001789198308961634,0.02473498385494824,1000,20261128,paired validation resampling; conditional on trained models; exploratory

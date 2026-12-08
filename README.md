@@ -4,13 +4,13 @@ This project studies an end-to-end machine-learning pipeline using the UCI Adult
 
 ## Read the Q6/Q7 results online
 
-For the final binary-age Q6/Q7 contribution, start with the [presentation guide](docs/explainability/PRESENTATION_GUIDE.md), [final audit](docs/explainability/FINAL_INTEGRATION_AUDIT.md), and [reproduction instructions](explainability/README.md).
+For the final binary-age Q6/Q7 contribution, start with the [presentation guide](docs/explainability/PRESENTATION_GUIDE.md), [final audit](docs/explainability/FINAL_INTEGRATION_AUDIT.md), and [reproduction instructions](explainability/README.md). The [Q7 review guide](docs/explainability/Q7_REVIEW_GUIDE.md) explains the evaluation counts and remaining human review.
 
 1. [Project and final Age](notebooks/review/01_Project_and_Age_executed.ipynb)
 2. [Exercise 6 results and SHAP illustrations](notebooks/review/02_Exercise6_Results_executed.ipynb)
 3. [Exercise 7 actual new Gemma explanations](notebooks/review/03_Exercise7_Language_executed.ipynb)
 
-These executed review copies use upstream `c54a412` with Age **≤37 / >37**. Canonical notebooks in `notebooks/` are output-free. [Historical review notebooks](notebooks/history/57c0b28/) and all previous reproduction evidence remain preserved. Only aggregates and limited reviewed excerpts are published; full auditor records and fitted models stay local. Redaction is not anonymization or a formal privacy guarantee.
+These executed review copies use upstream `c54a412` with Age **≤37 / >37**. Canonical notebooks in `notebooks/` are output-free. Historical notebooks and earlier reproduction evidence are preserved locally and in Git history, while this PR publishes only the current edition. Only aggregates and limited reviewed excerpts are published; full auditor records and fitted models stay local. Redaction is not anonymization or a formal privacy guarantee.
 
 ## Current Project Scope
 

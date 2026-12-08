@@ -96,7 +96,7 @@ def test_local_selection_is_labeled_as_selection_and_rejects_invalid_ids():
 
 
 def test_real_illustration_outcomes_match_their_labels():
-    path=Path('results/walkthrough_57c0b28/restoration_casebook.json')
+    path=Path('results/walkthrough_c54a412/restoration_casebook.json')
     if not path.exists():pytest.skip('Generate local walkthrough diagnostics to replay real examples')
     cases=json.loads(path.read_text())
     for c in cases:

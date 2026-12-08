@@ -87,3 +87,20 @@ def test_final_notebooks_execute_and_do_not_embed_private_records():
         text='\n'.join(texts)
         assert not re.search(r'/Users/|/private/|file://|Traceback|\bsample_id\b|\bsensitive_original\b|\bsensitive_noisy\b|\braw_text\b|\braw_selection\b',text)
         assert not re.search(r'<script\b|<iframe\b',text,re.I)
+
+
+def test_independent_review_packet_escapes_generated_markup_and_starts_pending(tmp_path):
+    from explainability.human_review import build
+    records=[{'payload':{'audience':'user','prediction':'>50K','sample_id':'do-not-publish'},
+        'B_original_prose':{'raw_text':'<script>unsafe()</script>','issues':[]},
+        'reviewed_prose_text':'safe fallback','C_bounded_selection':{'text':'bounded text','fact_ids':['prediction']},
+        'A_template':{'text':'template text'},'assistant_review':{'semantically_faithful':False},
+        'reviewed_prose_delivery_allowed':False}]
+    path=tmp_path/'records.json';path.write_text(json.dumps(records));out=tmp_path/'packet.html'
+    assert build(path,out)==1
+    text=out.read_text()
+    assert '<script>unsafe()</script>' not in text
+    assert '&lt;script&gt;unsafe()&lt;/script&gt;' in text
+    assert 'do-not-publish' not in text
+    assert '<option value="pending">Pending</option>' in text
+    assert 'Independent human review is pending' in text

@@ -3,6 +3,8 @@
   "no_dataset_file": true,
   "no_preexisting_results_or_model_caches": true,
   "separate_fresh_kernel_per_notebook": true,
+  "tracked_files_only": true,
+  "export_tests": "62 passed, 2 skipped in 1.43s",
   "exit_code": 0,
   "executed_code_cells": {
     "03_Exercise7_Language_executed": 3,
@@ -11,8 +13,8 @@
   },
   "scope": "reader notebooks only; consumes committed aggregates and limited reviewed excerpts; no training or LLM generation",
   "source_sha256": {
-    "03_Exercise7_Language.ipynb": "8ce35d7368f06fdfdce1e66fde187ec9fc67bb6d27b86b132932eef05194eb3b",
-    "01_Project_and_Age.ipynb": "2ce498f43b19711c546b9bff5015251ab806dc8a4155f0f32a8bcdd87567db6e",
+    "03_Exercise7_Language.ipynb": "99edc1e93ea4a60d6ab71619207a20497d70a28a711c7851bcd64228956f2557",
+    "01_Project_and_Age.ipynb": "9c6ca2e25734f45cc1f071b7c2b5dc397ec9a2a649dc92bd1e0721407edcd176",
     "02_Exercise6_Results.ipynb": "89bc69cb0f514066d002f52a5cd6c5d3a5e17c28acd873e97547aa21d7bfccc5"
   }
 }

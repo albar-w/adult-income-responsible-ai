@@ -8,11 +8,11 @@ Start with [the presentation guide](../docs/explainability/PRESENTATION_GUIDE.md
 2. [Exercise 6 results](../notebooks/review/02_Exercise6_Results_executed.ipynb)
 3. [Exercise 7 language](../notebooks/review/03_Exercise7_Language_executed.ipynb)
 
-The canonical notebooks one directory above are output-free. They read committed aggregate evidence and limited reviewed excerpts, so clean-kernel reader execution needs neither training caches nor a running LLM. They do not themselves train the upstream classifiers. [Historical notebooks](../notebooks/history/57c0b28/) and evidence remain frozen and explicitly separate.
+The canonical notebooks one directory above are output-free. They read committed aggregate evidence and limited reviewed excerpts, so clean-kernel reader execution needs neither training caches nor a running LLM. They do not themselves train the upstream classifiers. Historical notebooks and evidence remain frozen locally and in Git history; duplicate old editions are excluded from the final PR.
 
 ## Reproduction order
 
-Run from the repository root using Python 3.12 and `requirements-explainability.lock.txt`. Place the original `adult.data` in the root. The verified Python patch version for this edition is 3.12.16; the package manifest is in `evidence/team_c54a412/final_reproduction.json`. No dependency versions or algorithms were changed for this integration.
+Run from the repository root using Python 3.12 and `requirements-explainability.lock.txt`. Place the original `adult.data` in the root. The verified Python patch version for this edition is 3.12.16; the package manifest is in `docs/explainability/evidence/team_c54a412/final_reproduction.json`. No dependency versions or algorithms were changed for this integration.
 
 ```sh
 python -m pip install -r requirements-explainability.lock.txt
@@ -34,7 +34,13 @@ python -m explainability.team_experiments --inputs results/team_c54a412_repeat/i
 python -m explainability.final_audit
 ```
 
-`final_audit` additionally compares against trusted historical caches under `results/team_57c0b28/inputs`; these are intentionally not in Git. Its committed aggregate comparison is readable without those caches. On a new clone, regenerate historical caches in a separate checkout at `75ec8f7` against source `57c0b28`, or use the committed historical aggregate tables. The current three reader notebooks need none of those caches.
+`final_audit` verifies the two current trained runs. Historical model/evidence inputs, when present locally, additionally regenerate the old/new comparisons. Those old inputs are optional and excluded from publication; otherwise the committed compact comparisons remain unchanged. The three reader notebooks need no historical caches.
+
+To verify reader execution from only tracked submission files, without datasets, fitted models, local archives or previous results:
+
+```sh
+python -m explainability.final_reader_check
+```
 
 ## Updated local language generation
 
@@ -61,4 +67,14 @@ The binary joint domain is four categories; one epsilon covers the pair. RNG see
 
 Q1/Q4 reproduce their saved rounded values. Q3’s saved fairness output does not reproduce: this stack selects 0.025 rather than stored 0.05. It does not feed Q6/Q7. Q5 and Q8 still use old age bands and are owner blockers for a whole-project submission. Q5 uses private groups for mitigation and real groups for final evaluation, but its final bound and literal epsilon table still need validation. No teammate notebook was modified to work around these issues.
 
-The [historical workflow](../docs/explainability/HISTORICAL_WORKFLOW_57c0b28.md) describes the old source-qualified experiments. Legacy builders require `--historical` and write to `notebooks/history/57c0b28`; default builder/review commands now build the final edition. Historical experiment modules are retained for use with their original source checkout and explicit versioned paths.
+Earlier exploratory modules remain available for provenance and are not dependencies of the final scientific results. Use the original source checkout for historical experiments. The earlier notebook/evidence editions remain on this machine, with byte-identical backups under ignored `results/publication_archive_9705f11/` and an archive manifest; they are not part of the final submission tree. Current aggregate comparisons retain the relevant old/new results.
+
+## Independent human language review
+
+See [the Q7 review guide](../docs/explainability/Q7_REVIEW_GUIDE.md). Bounded mode has 22 valid fact selections; prose has 9 automatic passes, of which 7 survive assistant factuality review. These are separate methods, not a single 22→9→7 pipeline. The prose pipeline alone is 22→9→7. Thirteen automatic rejections plus two additional assistant rejections produce 15 fallbacks. Seven retained answers are not a full prompt-style compliance score. Independent human review is pending.
+
+```sh
+python -m explainability.human_review
+```
+
+Open local `results/q7_human_review/index.html` for all 22 existing explanations, structured evidence and checklist fields. Download your own review decisions before closing it. The packet contains auditor evidence, has no source-row IDs or original/noisy sensitive input values, and stays outside Git. Only previously selected user-view excerpts and aggregate evaluation results are published.

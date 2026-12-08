@@ -1,9 +1,0 @@
-age_categories,joint_categories,epsilon_pair,true_pair_probability,each_alternative_probability,age_unchanged_probability,sex_unchanged_probability,inversion_denominator_p_minus_q,formal_guarantee
-8,16,1,0.15341678469596018,0.056438881020269324,0.2098556657162295,0.5484889518378454,0.09697790367569085,same epsilon-LDP for this chosen joint domain; not stronger because k is smaller
-8,16,2,0.33002981752694643,0.0446646788315369,0.37469449635848334,0.6426825693477047,0.2853651386954095,same epsilon-LDP for this chosen joint domain; not stronger because k is smaller
-8,16,3,0.5724734088339787,0.02850177274440142,0.6009751815783801,0.7719858180447886,0.5439716360895772,same epsilon-LDP for this chosen joint domain; not stronger because k is smaller
-8,16,5,0.9082081266748885,0.006119458221674099,0.9143275848965626,0.9510443342266072,0.9020886684532143,same epsilon-LDP for this chosen joint domain; not stronger because k is smaller
-2,4,1,0.4753668864186717,0.17487770452710946,0.6502445909457811,0.6502445909457811,0.30048918189156226,same epsilon-LDP for this chosen joint domain; not stronger because k is smaller
-2,4,2,0.7112345942275938,0.09625513525746872,0.8074897294850626,0.8074897294850626,0.6149794589701251,same epsilon-LDP for this chosen joint domain; not stronger because k is smaller
-2,4,3,0.8700485065614078,0.04331716447953073,0.9133656710409385,0.9133656710409385,0.826731342081877,same epsilon-LDP for this chosen joint domain; not stronger because k is smaller
-2,4,5,0.980186662653491,0.006604445782169689,0.9867911084356606,0.9867911084356606,0.9735822168713213,same epsilon-LDP for this chosen joint domain; not stronger because k is smaller

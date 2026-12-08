@@ -1,0 +1,82 @@
+{
+  "base_commit": "c54a4126a52b183b58591bd5b3d5ae48fecdf518",
+  "previous_verified_head": "9705f11",
+  "no_upstream_change_since_verified_source": true,
+  "model_retraining": false,
+  "new_LLM_generations": false,
+  "changed_files": 107,
+  "byte_inventory_excludes": "docs/explainability/evidence/team_c54a412/publication_check.json",
+  "changed_file_bytes_excluding_this_manifest": 2378400,
+  "largest_changed_file": {
+    "path": "notebooks/review/02_Exercise6_Results_executed.ipynb",
+    "bytes": 949157
+  },
+  "retired_local_files": 107,
+  "retired_local_bytes": 2069792,
+  "all_original_and_backup_archive_hashes_match": true,
+  "archive_manifest_sha256": "ab52a8868b9e3bbfe417c0b0b4a1100ea72effdfd0939f2d17c2037f312e1975",
+  "history_blobs_scanned": 291,
+  "publication_flags": [],
+  "broken_markdown_links": [],
+  "teammate_sources_unchanged": [
+    "ProjectNotebook.ipynb",
+    "Question04_Privacy.ipynb",
+    "Question05_PrivacyFairness.ipynb",
+    "Question08_Free_Exploration.ipynb",
+    "requirements-sustainability.txt",
+    "aidocs/planforstep8.md",
+    "aidocs/reference_sheet.md"
+  ],
+  "Q7_saved_record_revalidation": {
+    "counts": {
+      "prose_attempts": 22,
+      "automatic_passes": 9,
+      "assistant_retained": 7,
+      "A_template": 22,
+      "C_bounded_selection": 22
+    },
+    "automatic_issue_occurrences": {
+      "unsupported numerical token": 6,
+      "ambiguous decrease by a negative magnitude": 6,
+      "ambiguous perturbation versus restoration operation": 1,
+      "restores model outputs instead of sensitive inputs": 1,
+      "possible attribution direction mismatch": 1
+    },
+    "no_retraining_or_generation": true,
+    "independent_human_review": "pending",
+    "reviewed_records_sha256": "01bec4c57bd589a5b542f0e951b0c3ea65aece538480eeab5a6296a36f5e9fbf",
+    "notebooks": {
+      "03_Exercise7_Language_executed.ipynb": "code and saved scientific outputs identical to verified edition; Markdown clarified only",
+      "02_Exercise6_Results_executed.ipynb": "code and saved scientific outputs identical to verified edition; Markdown clarified only",
+      "01_Project_and_Age_executed.ipynb": "code and saved scientific outputs identical to verified edition; Markdown clarified only"
+    }
+  },
+  "local_tests": "64 passed in 10.85s",
+  "tracked_export_check": {
+    "no_git_directory": true,
+    "no_dataset_file": true,
+    "no_preexisting_results_or_model_caches": true,
+    "separate_fresh_kernel_per_notebook": true,
+    "tracked_files_only": true,
+    "export_tests": "62 passed, 2 skipped in 1.53s",
+    "exit_code": 0,
+    "executed_code_cells": {
+      "03_Exercise7_Language_executed": 3,
+      "02_Exercise6_Results_executed": 5,
+      "01_Project_and_Age_executed": 5
+    },
+    "scope": "reader notebooks only; consumes committed aggregates and limited reviewed excerpts; no training or LLM generation",
+    "source_sha256": {
+      "03_Exercise7_Language.ipynb": "99edc1e93ea4a60d6ab71619207a20497d70a28a711c7851bcd64228956f2557",
+      "01_Project_and_Age.ipynb": "9c6ca2e25734f45cc1f071b7c2b5dc397ec9a2a649dc92bd1e0721407edcd176",
+      "02_Exercise6_Results.ipynb": "89bc69cb0f514066d002f52a5cd6c5d3a5e17c28acd873e97547aa21d7bfccc5"
+    }
+  },
+  "remaining_independent_human_review": "pending",
+  "history_policy": "all prior commits preserved; retired objects remain in Git history, excluded from final PR tree",
+  "limitations": "Pattern scans and disclosure minimization do not prove anonymity or semantic correctness.",
+  "retained_scientific_evidence_files_unchanged_from_verified_edition": 59,
+  "presentation_table_matches_all_five_model_comparisons": true,
+  "git_whitespace_checks": "passed",
+  "dependency_check": "No broken requirements found"
+}
