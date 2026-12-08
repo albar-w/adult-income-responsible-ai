@@ -55,3 +55,6 @@ umersdocs
 /docs/explainability/review_publication_check.md
 /docs/explainability/team_audit.txt
 /notebooks/history/
+
+# Unused standalone figure retained locally; reader tables/figures remain tracked.
+/docs/explainability/evidence/team_c54a412/epsilon_3_shap_importance.png

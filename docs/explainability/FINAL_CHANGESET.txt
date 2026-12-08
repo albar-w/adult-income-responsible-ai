@@ -29,7 +29,6 @@ docs/explainability/evidence/team_c54a412/epsilon_2_stratified_summary.csv
 docs/explainability/evidence/team_c54a412/epsilon_2_summary.csv
 docs/explainability/evidence/team_c54a412/epsilon_3_sensitivity.png
 docs/explainability/evidence/team_c54a412/epsilon_3_shap_importance.csv
-docs/explainability/evidence/team_c54a412/epsilon_3_shap_importance.png
 docs/explainability/evidence/team_c54a412/epsilon_3_shap_intervention_relationship.json
 docs/explainability/evidence/team_c54a412/epsilon_3_stratified_summary.csv
 docs/explainability/evidence/team_c54a412/epsilon_3_summary.csv

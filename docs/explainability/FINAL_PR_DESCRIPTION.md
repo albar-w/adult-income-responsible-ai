@@ -16,7 +16,7 @@ Remote main has no changes since the verified source, so this publication reuses
 
 Publication checks: **64 tests pass locally**; **62 pass and two cache-dependent tests skip** in an export containing only tracked files, without data or local caches. All three notebooks execute from clean kernels. Their executable cells and scientific outputs are identical to the verified edition; Markdown clarifies Q7 counts and review limitations. Source hashes, dependency consistency, whitespace, archive retention, publication content and links are checked.
 
-The final tree excludes 107 historical/duplicate files, including old notebook copies and evidence editions. Original files remain locally with byte-identical backups and checksums; previous commits are preserved. Current aggregate evidence and required figures remain to support source-only notebook execution and saved online outputs. No dataset, fitted model, raw auditor record, temporary log, secret or machine-specific absolute path is published. **No teammate notebook is changed relative to main.**
+The final tree excludes 108 historical/duplicate files, including old notebook copies and evidence editions. Original files remain locally with byte-identical backups and checksums; previous commits are preserved. Current aggregate evidence and required figures remain to support source-only notebook execution and saved online outputs. No dataset, fitted model, raw auditor record, temporary log, secret or machine-specific absolute path is published. **No teammate notebook is changed relative to main.**
 
 ### Remaining whole-project issues
 

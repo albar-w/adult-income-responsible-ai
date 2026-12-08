@@ -4,18 +4,18 @@
   "no_upstream_change_since_verified_source": true,
   "model_retraining": false,
   "new_LLM_generations": false,
-  "changed_files": 107,
+  "changed_files": 106,
   "byte_inventory_excludes": "docs/explainability/evidence/team_c54a412/publication_check.json",
-  "changed_file_bytes_excluding_this_manifest": 2378400,
+  "changed_file_bytes_excluding_this_manifest": 2321246,
   "largest_changed_file": {
     "path": "notebooks/review/02_Exercise6_Results_executed.ipynb",
     "bytes": 949157
   },
-  "retired_local_files": 107,
-  "retired_local_bytes": 2069792,
+  "retired_local_files": 108,
+  "retired_local_bytes": 2127031,
   "all_original_and_backup_archive_hashes_match": true,
-  "archive_manifest_sha256": "ab52a8868b9e3bbfe417c0b0b4a1100ea72effdfd0939f2d17c2037f312e1975",
-  "history_blobs_scanned": 291,
+  "archive_manifest_sha256": "97b0c1d21eb6dc821209df91f594e0b2782d8529d0f669ac88f20c64e24d6499",
+  "history_blobs_scanned": 316,
   "publication_flags": [],
   "broken_markdown_links": [],
   "teammate_sources_unchanged": [
@@ -58,7 +58,7 @@
     "no_preexisting_results_or_model_caches": true,
     "separate_fresh_kernel_per_notebook": true,
     "tracked_files_only": true,
-    "export_tests": "62 passed, 2 skipped in 1.53s",
+    "export_tests": "62 passed, 2 skipped in 1.43s",
     "exit_code": 0,
     "executed_code_cells": {
       "03_Exercise7_Language_executed": 3,
@@ -75,7 +75,7 @@
   "remaining_independent_human_review": "pending",
   "history_policy": "all prior commits preserved; retired objects remain in Git history, excluded from final PR tree",
   "limitations": "Pattern scans and disclosure minimization do not prove anonymity or semantic correctness.",
-  "retained_scientific_evidence_files_unchanged_from_verified_edition": 59,
+  "retained_scientific_evidence_files_unchanged_from_verified_edition": 58,
   "presentation_table_matches_all_five_model_comparisons": true,
   "git_whitespace_checks": "passed",
   "dependency_check": "No broken requirements found"
