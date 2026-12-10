@@ -4,9 +4,16 @@ This project studies an end-to-end machine-learning pipeline using the UCI Adult
 
 ## Q6/Q7
 
-Read the three executed, rerunnable notebooks in `notebooks/`: [dependencies and Age](notebooks/01_Project_and_Age.ipynb), [Q6 explainability](notebooks/02_Exercise6_Results.ipynb), and [Q7 language](notebooks/03_Exercise7_Language.ipynb). See [reproduction and review instructions](explainability/README.md).
+Open [the final Q6/Q7 notebook](notebooks/Q6_Q7_integration.ipynb). Its default frozen-evidence mode displays the final results from public evidence without a dataset, fitted snapshots, private records or an LLM server. Install the recorded environment and use its Python kernel:
 
-Q1/Q4 source is c54a412, byte-identical to latest inspected main 7de15c4. Age is ≤37/>37. Q5/Q8 binary-age updates are present on main and do not feed Q6/Q7.
+```sh
+python -m pip install -r requirements-explainability.lock.txt
+python -m explainability.final_walkthroughs --execute
+```
+
+See [execution and reproduction instructions](explainability/README.md) for Jupyter use, optional fitted-object analysis and upstream rebuilding. Frozen replay presents saved results; it is not end-to-end computational reproduction.
+
+Q1/Q4 source edition `c54a412` is byte-identical to inspected main `c75989c`. Age is **≤37/>37**, using Q1's training median. Q5/Q8 do not feed Q6/Q7. At epsilon 3, 909 test errors include 115 high-confidence errors; restoring both sensitive inputs fixes none of those 115. Q7 prose has 9/22 automatic passes, 7/22 retained after coding-assistant factuality review and 15 labeled fallbacks. Separately, bounded fact selection passes 22/22 with deterministic wording. Independent human review remains pending.
 
 ## Current Project Scope
 
@@ -25,8 +32,7 @@ The baseline `ProjectNotebook.ipynb` implements:
 - Demographic-parity mitigation with Fairlearn
 - Comparison of the baseline and fairness-aware classifiers
 
-`Question04_Privacy.ipynb` implements privacy. The `explainability/` module and
-walkthroughs implement versioned Q6/Q7 analysis and local language interfaces.
+`Question04_Privacy.ipynb` implements privacy. The `explainability/` modules and integrated Q6/Q7 notebook implement versioned analysis and local language interfaces.
 The final Age threshold is 37. Q5/Q8 binary-age updates are present on main through 7de15c4.
 
 The sustainability analysis is at the end of the main notebook. Questions 4, 5, and 8 have separate notebooks.
@@ -133,6 +139,6 @@ The main dependencies are:
 
 ## Project Status
 
-Q1/Q3 classification and fairness, Q2 sustainability, Q4 privacy, Q5 private+fair, Q6/Q7 explainability and language, and Q8 exploration implementations are present. Q1/Q3/Q4 share the final binary Age contract. Updated Q6/Q7 contributions have been reproduced with two fresh training runs and clean-kernel reader execution.
+Q1/Q3 classification and fairness, Q2 sustainability, Q4 privacy, Q5 private+fair, Q6/Q7 explainability and language, and Q8 exploration implementations are present. Q1/Q3/Q4 share the final binary Age contract. The published Q6/Q7 evidence records two earlier same-stack training runs; the integrated notebook supports fresh-kernel frozen replay and optional analysis of existing fitted objects.
 
 Q3 saved fairness output differs from repeated local fits; Q3 does not supply the Q6/Q7 trees. Independent human language review remains pending. Q5/Q8 correctness is outside this contribution's validation. The required short group report must include the Q6/Q7 methods, results and limitations.

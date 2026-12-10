@@ -1,0 +1,8 @@
+illustration,noisy_prediction,noisy_confidence,P_positive_noisy,P_positive_restore_age,P_positive_restore_sex,P_positive_restore_both,joint_corrected,joint_introduced_error
+Error corrected after restoration,>50K,0.7407407407407407,0.7407407407407407,0.12,0.7407407407407407,0.12,True,False
+New error after restoration,<=50K,0.88,0.12,0.7142857142857143,0.12,0.7142857142857143,False,True
+"Lower confidence, same wrong prediction",<=50K,1.0,0.0,0.16666666666666666,0.057692307692307696,0.30434782608695654,False,False
+Higher confidence in a wrong prediction,>50K,0.5925925925925926,0.5925925925925926,0.9230769230769231,0.5925925925925926,0.9230769230769231,False,False
+No change for this error,>50K,0.6046511627906976,0.6046511627906976,0.6046511627906976,0.6046511627906976,0.6046511627906976,False,False
+High-confidence false positive,>50K,1.0,1.0,1.0,1.0,1.0,False,False
+High-confidence false negative,<=50K,1.0,0.0,0.0,0.0,0.0,False,False
