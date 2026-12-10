@@ -1,0 +1,15 @@
+{
+  "source_commit": "c54a4126a52b183b58591bd5b3d5ae48fecdf518",
+  "n_cases": 22,
+  "model": "gemma-4-e2b-it",
+  "temperature": 0,
+  "max_tokens": 1800,
+  "context_length": 4096,
+  "original_prompt_sha256": "1c3f71f40e7ef6423ce13d4eb6072adfb5775325a33500c17ab36cba0a76aeab",
+  "bounded_prompt_sha256": "8e477d47299fdbe40871770078e59525cae32fa37757be700dbec70bdf6649a3",
+  "local_records_sha256": "bc9b330c140a6939f712e7f781b04f3ba89c0d5a04a96676041c324efe40434e",
+  "selection": "unchanged policies reapplied to new models; no new tuning; inspected test data, not independent evaluation",
+  "independent_human_review": "pending",
+  "assistant_review": "completed; separate from independent human review",
+  "local_review_sha256": "5d112a22e5ec871f5a1d7c253d327e2fa427cf0e42ee05cb1af59b75fb03457e"
+}

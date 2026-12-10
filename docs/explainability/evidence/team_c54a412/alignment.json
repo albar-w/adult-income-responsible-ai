@@ -1,0 +1,30 @@
+{
+  "team_commit": "c54a4126a52b183b58591bd5b3d5ae48fecdf518",
+  "dataset_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+  "privacy_notebook_sha256": "30922db8adeb05eb439a5c2dce9dfd6991b87d999b4b561d2c2b535eb9ea638c",
+  "baseline_notebook_sha256": "b65fec5e870f986f75ca6fb377e7e7e884f54ad2ff67b3b984158b5b157d5d40",
+  "status": "final binary Age <=37/>37",
+  "source_verification": "git blobs plus notebook hashes",
+  "sample_id": "zero-based source adult.data row index",
+  "split_seed": 42,
+  "split_sizes": [
+    20838,
+    5210,
+    6513
+  ],
+  "ordered_split_sha256": {
+    "train": "1c2faf908131f074bf73150615541dca40dfc22fdd3e8247d1fd7ab58d154d5e",
+    "val": "0f70940721417bbf25540d9d2650fff10c7433a85766851528c7b10ca9506bb9",
+    "test": "9478b348adf8cea87295eb15a7b748cf6d95e6d962915fcd0e9153bdaa516a8b"
+  },
+  "test_id_order_sha256": "9478b348adf8cea87295eb15a7b748cf6d95e6d962915fcd0e9153bdaa516a8b",
+  "verified": {
+    "train_val_test_order": true,
+    "source_labels": true,
+    "n_test_ids": 6513,
+    "unchanged_non_sensitive_source_features": true,
+    "both_age_encodings_from_source": true,
+    "all_private_reports_by_source_id": true,
+    "pipeline_adapter_predictions": true
+  }
+}

@@ -1,0 +1,17 @@
+condition,error_type,age_perturbed,sex_perturbed,n,corrected,mean_delta_p,mean_delta_confidence,correction_rate
+age,FN,False,False,101,0,0.0,0.0,0.0
+age,FN,True,False,1,0,-0.03225806451612903,0.032258064516129004,0.0
+age,FN,True,True,1,0,0.33281733746130027,-0.33281733746130027,0.0
+age,FP,False,False,17,0,0.0,0.0,0.0
+both,FN,False,False,101,0,0.0,0.0,0.0
+both,FN,True,False,1,0,-0.03225806451612903,0.032258064516129004,0.0
+both,FN,True,True,1,0,0.33281733746130027,-0.33281733746130027,0.0
+both,FP,False,False,17,0,0.0,0.0,0.0
+noisy,FN,False,False,101,0,0.0,0.0,0.0
+noisy,FN,True,False,1,0,0.0,0.0,0.0
+noisy,FN,True,True,1,0,0.0,0.0,0.0
+noisy,FP,False,False,17,0,0.0,0.0,0.0
+sex,FN,False,False,101,0,0.0,0.0,0.0
+sex,FN,True,False,1,0,0.0,0.0,0.0
+sex,FN,True,True,1,0,0.0,0.0,0.0
+sex,FP,False,False,17,0,0.0,0.0,0.0

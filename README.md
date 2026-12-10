@@ -2,15 +2,21 @@
 
 This project studies an end-to-end machine-learning pipeline using the UCI Adult dataset. The objective is to predict whether a person earns more than `$50K` per year and evaluate responsible-AI considerations, particularly model fairness.
 
+## Q6/Q7
+
+Read the three executed, rerunnable notebooks in `notebooks/`: [dependencies and Age](notebooks/01_Project_and_Age.ipynb), [Q6 explainability](notebooks/02_Exercise6_Results.ipynb), and [Q7 language](notebooks/03_Exercise7_Language.ipynb). See [reproduction and review instructions](explainability/README.md).
+
+Q1/Q4 source is c54a412, byte-identical to latest inspected main 7de15c4. Age is ≤37/>37. Q5/Q8 binary-age updates are present on main and do not feed Q6/Q7.
+
 ## Current Project Scope
 
-The notebook currently implements:
+The baseline `ProjectNotebook.ipynb` implements:
 
 - Exploratory data analysis and visualizations
 - Missing and unknown-value handling
 - Removal of redundant features
 - Stratified train, validation, and test splitting
-- Training-only age binning
+- Training-median binary Age representation
 - One-hot encoding of categorical features
 - Decision-tree classification
 - Hyperparameter tuning with five-fold stratified cross-validation
@@ -18,6 +24,10 @@ The notebook currently implements:
 - Fairness measurement for age and sex
 - Demographic-parity mitigation with Fairlearn
 - Comparison of the baseline and fairness-aware classifiers
+
+`Question04_Privacy.ipynb` implements privacy. The `explainability/` module and
+walkthroughs implement versioned Q6/Q7 analysis and local language interfaces.
+The final Age threshold is 37. Q5/Q8 binary-age updates are present on main through 7de15c4.
 
 The sustainability analysis is at the end of the main notebook. Questions 4, 5, and 8 have separate notebooks.
 
@@ -52,7 +62,7 @@ The data is divided into:
 - 16% validation data
 - 20% test data
 
-A decision tree learns the age-bin boundaries using only the training set. Categorical variables are then one-hot encoded.
+The training-set median age, 37, defines exactly two groups: age ≤37 and age >37. Categorical variables are then one-hot encoded. The supervised threshold trial is exploratory and overwritten before fitting.
 
 The classifier’s parameters are selected using five-fold stratified cross-validation, optimized for the positive-class F1-score. The validation set is used for fairness-model selection, while the test set is reserved for final evaluation.
 
@@ -123,17 +133,6 @@ The main dependencies are:
 
 ## Project Status
 
-This repository is a work in progress.
+Q1/Q3 classification and fairness, Q2 sustainability, Q4 privacy, Q5 private+fair, Q6/Q7 explainability and language, and Q8 exploration implementations are present. Q1/Q3/Q4 share the final binary Age contract. Updated Q6/Q7 contributions have been reproduced with two fresh training runs and clean-kernel reader execution.
 
-Completed:
-
-- Classification pipeline
-- Cross-validation and parameter tuning
-- Baseline fairness assessment
-- Fairness-aware classifier
-- Sustainability experiment in the main notebook
-
-Not yet completed:
-
-- Explainability analysis
-- Natural-language explanation interface
+Q3 saved fairness output differs from repeated local fits; Q3 does not supply the Q6/Q7 trees. Independent human language review remains pending. Q5/Q8 correctness is outside this contribution's validation. The required short group report must include the Q6/Q7 methods, results and limitations.

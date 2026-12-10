@@ -1,0 +1,15 @@
+{
+  "checkpoint_filename": "gemma-4-E2B-it-Q4_K_M.gguf",
+  "checkpoint_bytes": 3427880384,
+  "checkpoint_sha256": "71e6e8cb64a76da1a734fb8f6ba389d2784950d9902f5e87244fca0a15190c94",
+  "quantization": "Q4_K_M",
+  "cli_commit": "43d4b26",
+  "serving": "LM Studio loopback, no remote generation",
+  "context_length": 4096,
+  "temperature": 0,
+  "max_output_tokens": 1800,
+  "selected_gguf_engine": "llama.cpp-mac-arm64-apple-metal-advsimd@2.83.0",
+  "loaded_model_parallel_slots": 4,
+  "LM_Studio_version": "0.4.28+2",
+  "LM_Studio_build": "0.4.28+2"
+}
