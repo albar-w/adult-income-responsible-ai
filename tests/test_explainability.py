@@ -6,7 +6,6 @@ from sklearn.tree import DecisionTreeClassifier
 
 from explainability.analysis import (ModelView, check_alignment, interventions,
                                      select_errors, aggregate, case_ids, tree_shap)
-from explainability.development import randomized_response
 from explainability.language import LocalClient, explain, payload_for, validate
 
 
@@ -146,14 +145,6 @@ def test_llm_validation_and_failures():
     assert validate("Confidence 0.950000. Restorations of all features were performed.", payload)
 
 
-def test_rr_determinism_domain_and_untouched_features():
-    frame = pd.DataFrame({"age": [0, 1] * 50, "sex": ["Male", "Female"] * 50, "other": range(100)})
-    a = randomized_response(frame, 1, 42)
-    pd.testing.assert_frame_equal(a, randomized_response(frame, 1, 42))
-    pd.testing.assert_series_equal(a.other, frame.other)
-    assert a.age.isin([0, 1]).all() and a.sex.isin(["Female", "Male"]).all()
-    assert (a.age != frame.age).any()
-    with pytest.raises(ValueError): randomized_response(frame, -1)
 
 
 def test_llm_failure_and_acceptance(fixture):

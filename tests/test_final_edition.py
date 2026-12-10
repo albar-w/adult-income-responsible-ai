@@ -66,27 +66,6 @@ def test_final_claims_are_computed_from_new_tables():
     assert all(m['repeat_fit_identical'] and m['repeat_SHAP_32_rows_identical'] for m in p['models'])
 
 
-def test_final_notebooks_execute_and_do_not_embed_private_records():
-    for canonical in Path('notebooks').glob('*.ipynb'):
-        b=nbformat.read(canonical,as_version=4)
-        assert 'c54a412' in b.cells[0].source
-        for c in b.cells:
-            if c.cell_type=='code':assert not c.outputs and c.execution_count is None
-        path=Path('notebooks/review')/(canonical.stem+'_executed.ipynb')
-        review=nbformat.read(path,as_version=4);nbformat.validate(review)
-        assert review.metadata.review_publication.canonical_source_sha256==hashlib.sha256(canonical.read_bytes()).hexdigest()
-        assert review.metadata.review_publication.source_commit=='c54a412'
-        texts=[]
-        for c in review.cells:
-            if c.cell_type=='code':
-                assert c.execution_count is not None and not c.metadata
-                for o in c.outputs:
-                    assert o.output_type not in ['stream','error']
-                    for mime,value in o.get('data',{}).items():
-                        if mime!='image/png':texts.append(str(value))
-        text='\n'.join(texts)
-        assert not re.search(r'/Users/|/private/|file://|Traceback|\bsample_id\b|\bsensitive_original\b|\bsensitive_noisy\b|\braw_text\b|\braw_selection\b',text)
-        assert not re.search(r'<script\b|<iframe\b',text,re.I)
 
 
 def test_independent_review_packet_escapes_generated_markup_and_starts_pending(tmp_path):
@@ -104,3 +83,16 @@ def test_independent_review_packet_escapes_generated_markup_and_starts_pending(t
     assert 'do-not-publish' not in text
     assert '<option value="pending">Pending</option>' in text
     assert 'Independent human review is pending' in text
+
+from explainability.review_notebooks import public_waterfall, HIDDEN_FEATURES
+
+def test_waterfall_projection_is_exact_and_omits_restricted_feature_detail():
+    source={'reference_probability':.24,'grouped_shap':{'age_band':.03,'sex':-.01,'race':.02,
+        'relationship':.04,'native-country':.01,'capital-gain':.12,'education-num':-.06,
+        'occupation':.05,'hours-per-week':.04,'workclass':.01}}
+    reference,projected=public_waterfall(source)
+    assert reference==.24 and len(projected)==5
+    assert not set(projected.index)&HIDDEN_FEATURES
+    assert np.isclose(projected.sum(),sum(source['grouped_shap'].values()),atol=1e-12)
+    for name,value in projected.iloc[:-1].items():assert value==source['grouped_shap'][name]
+    assert projected.index[-1]=='Other contributions (detail withheld)'

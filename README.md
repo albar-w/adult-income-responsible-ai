@@ -2,15 +2,11 @@
 
 This project studies an end-to-end machine-learning pipeline using the UCI Adult dataset. The objective is to predict whether a person earns more than `$50K` per year and evaluate responsible-AI considerations, particularly model fairness.
 
-## Read the Q6/Q7 results online
+## Q6/Q7
 
-For the final binary-age Q6/Q7 contribution, start with the [presentation guide](docs/explainability/PRESENTATION_GUIDE.md), [final audit](docs/explainability/FINAL_INTEGRATION_AUDIT.md), and [reproduction instructions](explainability/README.md). The [Q7 review guide](docs/explainability/Q7_REVIEW_GUIDE.md) explains the evaluation counts and remaining human review.
+Read the three executed, rerunnable notebooks in `notebooks/`: [dependencies and Age](notebooks/01_Project_and_Age.ipynb), [Q6 explainability](notebooks/02_Exercise6_Results.ipynb), and [Q7 language](notebooks/03_Exercise7_Language.ipynb). See [reproduction and review instructions](explainability/README.md).
 
-1. [Project and final Age](notebooks/review/01_Project_and_Age_executed.ipynb)
-2. [Exercise 6 results and SHAP illustrations](notebooks/review/02_Exercise6_Results_executed.ipynb)
-3. [Exercise 7 actual new Gemma explanations](notebooks/review/03_Exercise7_Language_executed.ipynb)
-
-These executed review copies use upstream `c54a412` with Age **≤37 / >37**. Canonical notebooks in `notebooks/` are output-free. Historical notebooks and earlier reproduction evidence are preserved locally and in Git history, while this PR publishes only the current edition. Only aggregates and limited reviewed excerpts are published; full auditor records and fitted models stay local. Redaction is not anonymization or a formal privacy guarantee.
+Q1/Q4 source is c54a412, byte-identical to latest inspected main 7de15c4. Age is ≤37/>37. Q5/Q8 binary-age updates are present on main and do not feed Q6/Q7.
 
 ## Current Project Scope
 
@@ -31,7 +27,7 @@ The baseline `ProjectNotebook.ipynb` implements:
 
 `Question04_Privacy.ipynb` implements privacy. The `explainability/` module and
 walkthroughs implement versioned Q6/Q7 analysis and local language interfaces.
-The final Age threshold is 37. Q5/Q8 still require owner updates to match it.
+The final Age threshold is 37. Q5/Q8 binary-age updates are present on main through 7de15c4.
 
 The sustainability analysis is at the end of the main notebook. Questions 4, 5, and 8 have separate notebooks.
 
@@ -139,4 +135,4 @@ The main dependencies are:
 
 Q1/Q3 classification and fairness, Q2 sustainability, Q4 privacy, Q5 private+fair, Q6/Q7 explainability and language, and Q8 exploration implementations are present. Q1/Q3/Q4 share the final binary Age contract. Updated Q6/Q7 contributions have been reproduced with two fresh training runs and clean-kernel reader execution.
 
-Whole-project blockers remain: Q5/Q8 still use the old age bands; Q5’s final bound and manually entered epsilon table need owner validation; Q3’s saved fairness output differs from two reproducible local fits. Independent human review of new language examples remains pending. See the final audit for exact scope and results.
+Q3 saved fairness output differs from repeated local fits; Q3 does not supply the Q6/Q7 trees. Independent human language review remains pending. Q5/Q8 correctness is outside this contribution's validation. The required short group report must include the Q6/Q7 methods, results and limitations.

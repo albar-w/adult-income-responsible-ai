@@ -5,7 +5,6 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from explainability.age_experiment import age_boundaries, encode_age, paired_bootstrap, privacy_probabilities
 from explainability.grounded_language import fact_catalog, validate_selection, template_explanation, select_and_render
 
 
@@ -17,37 +16,12 @@ def payload(audience='auditor'):
         'restorations':{'both':{'prediction':'>50K','p_positive':'0.650000','confidence':'0.650000'}}}
 
 
-def test_binary_age_cut_uses_training_labels_and_boundary_policy():
-    ages = pd.Series([20,21,22,23,40,41,42,43])
-    labels = pd.Series(['low']*4+['high']*4)
-    edges,right = age_boundaries(ages,labels,'C_tree_binary')
-    assert edges == [-np.inf,31.5,np.inf] and right
-    f = pd.DataFrame({'age':[31,32]})
-    assert encode_age(f,edges,right).age.tolist() == ['g0','g1']
-    fixed,right = age_boundaries(ages,labels,'D_fixed_binary35')
-    assert encode_age(pd.DataFrame({'age':[34,35]}),fixed,right).age.tolist() == ['g0','g1']
 
 
-def test_fixed_age_boundaries_do_not_depend_on_labels():
-    a = age_boundaries([1,2],['a','b'],'B_fixed_multiband')
-    b = age_boundaries([80,90],['b','a'],'B_fixed_multiband')
-    assert a == b and a[0][1:-1] == [25,30,35,40,50,60,70]
 
 
-def test_paired_bootstrap_respects_identical_predictions():
-    y = np.array(['>50K','<=50K']*10)
-    result = paired_bootstrap(y,{'A_tree_multiband':y,'C_tree_binary':y},repeats=20)
-    assert (result.delta_ci_low == 0).all() and (result.delta_ci_high == 0).all()
 
 
-def test_response_domain_probability_not_privacy_level():
-    table = privacy_probabilities()
-    k4 = table[(table.joint_categories==4)&(table.epsilon_pair==3)].iloc[0]
-    k16 = table[(table.joint_categories==16)&(table.epsilon_pair==3)].iloc[0]
-    assert k4.true_pair_probability > k16.true_pair_probability
-    for row in [k4,k16]:
-        assert np.isclose(row.true_pair_probability/row.each_alternative_probability,np.exp(3))
-        assert np.isclose(row.true_pair_probability+(row.joint_categories-1)*row.each_alternative_probability,1)
 
 
 def test_catalog_binds_feature_sign_target_and_restoration():

@@ -111,11 +111,8 @@ def run(bundle, out, thresholds, client=None, audience="auditor", language_mode=
 
 def main():
     parser = argparse.ArgumentParser(description="Exercises 6/7. All result directories contain auditor data; do not publish them wholesale.")
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--demo-data", type=Path, help="Adult data: use an explicitly temporary RR/tree model")
-    source.add_argument("--bundle", type=Path, help="Trusted local joblib bundle; pickle can execute code. Never load an untrusted file.")
+    parser.add_argument("--bundle", required=True, type=Path, help="Trusted local joblib bundle; pickle can execute code. Never load an untrusted file.")
     parser.add_argument("--output", type=Path, default=Path("results/explainability"))
-    parser.add_argument("--epsilons", type=float, nargs="+", default=[.5, 1, 2, 4])
     parser.add_argument("--thresholds", type=float, nargs="+", default=[.8, .9, .95, .99])
     parser.add_argument("--llm", action="store_true")
     parser.add_argument('--llm-mode',choices=['prose','bounded'],default='bounded',help='Default: bounded LLM fact selection with deterministic wording; prose reproduces the original interface')
@@ -126,20 +123,11 @@ def main():
     client = LocalClient(args.endpoint, args.model) if args.llm else None
     args.output.mkdir(parents=True, exist_ok=True)
     summaries = []
-    if args.demo_data:
-        from .development import development_bundle
-        for epsilon in args.epsilons:
-            bundle = development_bundle(args.demo_data, epsilon)
-            bundle["metadata"]["dataset_sha256"] = hashlib.sha256(args.demo_data.read_bytes()).hexdigest()
-            summary = run(bundle, args.output / f"epsilon_{epsilon:g}", args.thresholds, client, args.audience,args.llm_mode)
-            summary["epsilon_total"] = epsilon
-            summaries.append(summary)
-    else:
-        import joblib
-        bundle = joblib.load(args.bundle)
-        if "provenance" not in bundle["metadata"]:
-            raise ValueError("Bundle metadata must state provenance")
-        summaries.append(run(bundle, args.output, args.thresholds, client, args.audience,args.llm_mode))
+    import joblib
+    bundle = joblib.load(args.bundle)
+    if "provenance" not in bundle["metadata"]:
+        raise ValueError("Bundle metadata must state provenance")
+    summaries.append(run(bundle, args.output, args.thresholds, client, args.audience,args.llm_mode))
     pd.concat(summaries).to_csv(args.output / "comparison.csv", index=False)
     print(pd.concat(summaries).query("threshold == 0.9").to_string(index=False))
 
