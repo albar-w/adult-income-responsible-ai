@@ -1,6 +1,6 @@
 # Q6/Q7: running and reproducing the final results
 
-The final entry point is [notebooks/Q6_Q7_integration.ipynb](../notebooks/Q6_Q7_integration.ipynb).
+The final entry point is [Question06_07_Explainability.ipynb](../Question06_07_Explainability.ipynb).
 
 ## Install and run frozen replay
 
@@ -16,7 +16,7 @@ python -m pip check
 python -m explainability.final_walkthroughs --execute
 ```
 
-The execution helper saves outputs in the submitted notebook. Alternatively, open the notebook in Jupyter or VS Code, select the installed environment's Python kernel, and Restart and Run All. It works with a kernel started in the repository root or `notebooks/`. To save a separate executed copy, use `--output /path/to/copy.ipynb`.
+The execution helper saves outputs in the submitted notebook. Alternatively, open the notebook in Jupyter or VS Code, select the installed environment's Python kernel, and Restart and Run All. It works with a kernel started in the repository root. To save a separate executed copy, use `--output /path/to/copy.ipynb`.
 
 Keep `ANALYSIS_MODE="frozen"`, `RUN_FRESH_LLM=False` and `Q7_PRIVATE_REPLAY_DIR=None` for public replay. No dataset, fitted model, private generation record, API key or network request is required. Q6 reads public aggregate tables and figures; Q7 checks prompt hashes and displays published summaries and four selected user-view excerpts. Frozen replay presents saved results; it does not rebuild models or independently verify every original experiment.
 

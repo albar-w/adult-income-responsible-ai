@@ -37,7 +37,7 @@ def main():
     from nbclient import NotebookClient
     from jupyter_client import KernelManager
     root = Path(__file__).resolve().parents[1]
-    for path in [root / 'notebooks/Q6_Q7_integration.ipynb']:
+    for path in [root / 'Question06_07_Explainability.ipynb']:
         book=nbformat.read(path,as_version=4)
         for cell in book.cells:
             if cell.cell_type=='code':cell.outputs=[];cell.execution_count=None

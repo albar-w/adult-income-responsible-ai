@@ -4,7 +4,7 @@ This project studies an end-to-end machine-learning pipeline using the UCI Adult
 
 ## Q6/Q7
 
-Open [the final Q6/Q7 notebook](notebooks/Q6_Q7_integration.ipynb). Its default frozen-evidence mode displays the final results from public evidence without a dataset, fitted snapshots, private records or an LLM server. Install the recorded environment and use its Python kernel:
+Open [the final Q6/Q7 notebook](Question06_07_Explainability.ipynb). Its default frozen-evidence mode displays the final results from public evidence without a dataset, fitted snapshots, private records or an LLM server. Install the recorded environment and use its Python kernel:
 
 ```sh
 python -m pip install -r requirements-explainability.lock.txt
